@@ -81,9 +81,9 @@ Therefore the **Byte Address** of this **Word** = $N \times X = 8 \times 16 = 12
 - N = 1 (One line per set)
 - Each memory address is mapped to exactly one line in the cache
 - $b = log_2(B)$
+- $R = C/B$
 - $s = log_2(R)$
-- $R \in \lbrace{\mathbb{N} - \lbrace{0\rbrace}\rbrace}$
-- $t = m - b$
+- $t = m - s - b$
 
 **Fully Associative**:
 
@@ -122,4 +122,146 @@ Non-underlined bits are the set (so which of the 4 sets to go to)
 Oh! Lets see an example for a **Direct-Mapped Cache**
 
 ![DirectMappedCacheExample](assets/DirectMappedCacheExample.png)
+
+The cache starts empty. $B = 1$, $R = 4$, so the set index is the low 2 bits and the tag is the high 2 bits. The addresses are $0, 1, 2, 3, 4, 3, 4, 15$.
+
+| Address | Binary | Set | Tag | Result |
+| --- | --- | --- | --- | --- |
+| 0 | 0000 | 00 | 00 | miss, install Mem(0) |
+| 1 | 0001 | 01 | 00 | miss, install Mem(1) |
+| 2 | 0010 | 10 | 00 | miss, install Mem(2) |
+| 3 | 0011 | 11 | 00 | miss, install Mem(3) |
+| 4 | 0100 | 00 | 01 | miss, evict Mem(0), install Mem(4) |
+| 3 | 0011 | 11 | 00 | hit |
+| 4 | 0100 | 00 | 01 | hit |
+| 15 | 1111 | 11 | 11 | miss, evict Mem(3) |
+
+8 requests, 2 hits, 6 misses. Hit rate $2/8 = 25\%$.
+
+## Bigger Blocks
+
+Same addresses, but now the line holds two bytes, so $B = 2$ and the block offset is 1 bit. $R = 2$, so the set index is 1 bit, and the tag is still 2 bits.
+
+Address 0 and address 1 sit in the same block. The miss on 0 brings in both, and the next access, 1, is a hit. The same thing happens for 2 and 3, and again for 3 and 4.
+
+8 requests, 4 hits, 4 misses. Hit rate $50\%$. Spatial locality paid for the wider line: the second byte of a block was already there when the program asked for it.
+
+A line can get too wide. For a fixed cache size, a bigger block means fewer blocks. Once the block is a large fraction of the cache, the miss rate goes up because capacity misses go up.
+
+### Circuit sizes from the slides
+
+- $B = 4$ (one 32-bit word per line) and $2^{10} = 1024$ sets, so the set index is 10 bits.
+- $B = 16$ (four 32-bit words per line) and $2^8 = 256$ sets, so the set index is 8 bits. Cache size is 1K words: 256 blocks, 4KB of data.
+
+## Thrashing
+
+Direct mapped, $B = 1$, $R = 4$, 2-bit tag. The access stream is
+
+$$
+0, 4, 0, 4, 0, 4, 0, 4
+$$
+
+$0 = 0000$ and $4 = 0100$. Both have set index 00 and different tags. Each access evicts the block the next access wants. 8 requests, 8 misses, 100% miss rate. That is **thrashing**: conflict misses, because two addresses map to the same line and the program keeps alternating between them.
+
+### The 2-way fix
+
+Make the cache 2-way set associative. $N = 2$, $B = 1$, and now $R = 2$, so the set index is 1 bit. Addresses 0 and 4 still land in the same set, but that set has two ways, so both blocks can stay.
+
+The first access to 0 misses. The first access to 4 misses. After that, every 0 and every 4 hits. 8 requests, 2 misses, 75% hit rate. Associativity solved the conflict.
+
+A 4-way example on the slides uses $2^8 = 256$ sets, four ways each, one word per block.
+
+## What Associativity Costs
+
+On a miss, a set with more than one way has to choose a victim.
+
+- **LRU** (least recently used) evicts the block unused for the longest time. Hardware tracks which way was used more recently. For 2-way, that is one bit per set: set it when a block is referenced, and clear the other way's bit.
+- **FIFO** (first in, first out) can be a circular buffer or a counter.
+
+An $N$-way cache also pays for $N$ comparators and for the MUX that picks the matching way. That MUX sits on the path before the data is available. In a direct-mapped cache the block is already selected while the tag is being checked. In a set-associative cache you cannot assume a hit and recover later. The comparisons have to finish first.
+
+Doubling the associativity, for a fixed cache size and a fixed line size:
+
+- doubles the blocks per set
+- halves the number of sets
+- drops 1 bit from the set index
+- adds 1 bit to the tag
+
+The jump that pays off most is direct mapped to 2-way, which the slides put at more than a 20% reduction in miss rate.
+
+## Two Processors
+
+| | Intel Nehalem | AMD Barcelona |
+| --- | --- | --- |
+| L1 | 32KB per core, 64B blocks, split I$ and D$ | 64KB per core, 64B blocks, split I$ and D$ |
+| L1 associativity | 4-way I, 8-way D, ~LRU | 2-way, LRU |
+| L1 write policy | write-back, write-allocate | write-back, write-allocate |
+| L2 | 256KB per core, 64B blocks, unified | 512KB per core, 64B blocks, unified |
+| L2 associativity | 8-way, ~LRU | 16-way, ~LRU |
+| L2 write policy | write-back, write-allocate | write-back, write-allocate |
+| L3 | 8MB shared, 64B blocks, unified | 2MB shared, 64B blocks, unified |
+| L3 associativity | 16-way | 32-way, evict the block shared by the fewest cores |
+| L3 write policy | write-back, write-allocate | write-back, write-allocate |
+
+## Handling Hits
+
+A read hit, for an instruction or for data, is the case we want. Do nothing special.
+
+A write hit has two policies.
+
+**Write-through** keeps the cache and the backing memory consistent. The write goes into the cache and also on to the next lower level. A naive write-through is slow, because every store waits for that lower level. A **write buffer** sits between the levels, and the processor stalls only when the buffer is full.
+
+**Write-back** lets the cache and memory disagree. The write updates the cache block and marks it **dirty**. The lower level is updated only when that dirty block is evicted. The slides say this takes two cycles, one for the write and one to check for eviction and the dirty bit, and a write buffer is still required.
+
+## Handling Misses
+
+A read miss stalls the processor, fetches the block from the next lower level, installs it in the cache, passes the word up, and then resumes.
+
+A write miss stalls and then follows one of two policies.
+
+- **Write allocate**: fetch the block, install it, and write the new word into it. The install and the write can happen together.
+- **No-write allocate**: do not fetch the block. Write straight to the lower level, or to a write buffer, then resume.
+
+## Three Kinds of Misses
+
+- **Compulsory** (cold) misses are the first reference to a block, including cold starts and process migration. A larger block reduces them, but the miss penalty grows and the miss rate can rise.
+- **Capacity** misses happen when the cache cannot hold every block the program is using. A larger cache reduces them, and may increase access time.
+- **Conflict** misses happen when several addresses map to the same line. More associativity, or a larger cache or block, reduces them, and may increase access time. A larger cache has more sets, so fewer addresses share a line.
+
+## Reducing the Effect of a Miss
+
+$$
+\text{AMAT} = \text{hit time} + \text{miss rate} \times \text{miss penalty}
+$$
+
+The slides reuse the earlier numbers: 1 cycle L1 hit, 2% L1 miss rate, 5 cycle L2 hit, 5% L2 miss rate, 100 cycle memory.
+
+Without L2: $1 + 0.02 \times 100 = 3$.
+
+With L2: $1 + 0.02 \times (5 + 0.05 \times 100) = 1.2$.
+
+L1 has been around for a long time. L2 showed up on Intel Celeron in 1999, at 128KB. L3 appeared in 2003, expensive then, and became standard with Nehalem in 2008.
+
+L1 and L2 are designed for different jobs.
+
+- L1 minimizes hit time, so the clock can be fast. Smaller capacity, smaller blocks.
+- L2 reduces the miss penalty of L1 by missing to memory less often. Larger capacity, larger blocks, higher associativity.
+- The L2 hit time *is* the L1 miss penalty, so L2 hit time still matters, just less than L2 miss rate.
+- L3 makes the L2 miss rate a bit less important, because an L2 miss often hits in L3.
+
+### Three ways to improve AMAT
+
+1. Reduce hit time: smaller cache, smaller block, direct mapped. On a write miss, no-write-allocate skips the cache and writes the buffer, which makes a later read awkward. Write-allocate uses the write buffer to write the lower cache.
+2. Reduce miss rate: larger cache, larger block (16 to 64 bytes is typical), more associativity, and a **victim cache**, a small buffer of blocks that were just evicted.
+3. Reduce miss penalty: smaller blocks, a write buffer, checking the write buffer or the victim cache on a read miss, multiple cache levels, faster main memory, and more bandwidth between levels.
+
+The design space is cache size, block size, associativity, replacement policy, write-through versus write-back, and write allocation. The right point depends on the program and on the cost of the hardware. Simplicity often wins.
+
+## The Questions, Again
+
+1. Where can a block go? Direct mapped: one line, found by the index, one tag compare. Set associative: one set, found by the index, then compare every tag in the set. Fully associative: anywhere, so compare every tag in the cache.
+2. Which block is replaced on a miss? Direct mapped has one choice. Otherwise: random, LRU, or FIFO. LRU is easy and ideal for 2-way. Past about 4-way, the LRU comparisons get expensive.
+3. What happens on a write? Write-through or write-back on a hit, write-allocate or no-write-allocate on a miss, usually with a write buffer.
+
+A typical exam question gives a list of memory references and asks for the cache state after each one. Walk the trace the way the $B = 1$ example does: split the address into tag, set, and offset, then record hit or miss.
 

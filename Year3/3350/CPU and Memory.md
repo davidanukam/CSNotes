@@ -201,7 +201,13 @@ Consider the following questions:
 
 The performance of a program depends on the algorithm, the language, the compiler, the architecture, and the actual hardware
 
-![image.png](attachment:403d43dc-8733-49ec-8a98-93e2901da817:image.png)
+| | Instruction count | CPI | Clock cycle |
+| --- | --- | --- | --- |
+| Algorithm | X | X | |
+| Programming language | X | X | |
+| Compiler | X | X | |
+| ISA | X | X | X |
+| Processor organization | | X | X |
 
 algorithm, programming language, and compiler are all software level things. whereas isa and processor organization are hardware level things.
 
@@ -302,7 +308,9 @@ In order to get a quantitative value for that program’s performance, you take 
 - a **reference machine** is a standard computer system chosen to be the fixed baseline for comparison. Its performance provides the benchmark for "normal" speed
     - so, if you got a ratio of 2.5, that means the machine is 2.5 faster than the reference machine
 
-![image.png](attachment:58e8a3fc-7fee-49f4-a748-10f6dae4b72d:image.png)
+![Cint2006CoreI7](assets/Cint2006CoreI7.png)
+
+The slide scores an Intel Core i7 920 on CINT2006. Each row is one benchmark: instruction count, CPI, execution time, the reference machine's time, and the ratio of those two times. The geometric mean of the ratios is 25.7, so this machine is about 25.7 times as fast as the reference machine on that suite.
 
 This gives us a broad understanding of this CPUs performance on a variety of tasks
 
@@ -361,7 +369,9 @@ perf stat -e cycles -e cache-misses ./copymatrix2
 
 and got these results
 
-![image.png](attachment:9abcb804-5be3-4f28-9a02-311d1dee8676:image.png)
+![CopymatrixPerfResults](assets/CopymatrixPerfResults.png)
+
+The first run is the row-by-row copy: 557,458,379 cycles and 2,071,981 cache misses, in 0.211 seconds. After the loops are swapped, the same program takes 1,418,374,698 cycles and 3,980,687 cache misses, in 0.534 seconds.
 
 here, we can see that copymatrix1 has far fewer cycles and cache misses in comparison to matrix2
 
@@ -401,7 +411,9 @@ perf stat -e cycles -e cache-misses ./lower2
 
 and got these results:
 
-![image.png](attachment:9d4044c2-7789-485d-91ac-141b1b61341a:image.png)
+![LowerPerfResults](assets/LowerPerfResults.png)
+
+Calling `strlen` on every trip costs 131,658,606,345 cycles and 43.2 seconds. Computing the length once costs 24,846,861 cycles and 0.011 seconds. The cache-miss counts, 19,799 and 12,013, barely move. The slowdown is the repeated scan, not the cache.
 
 here, we can clearly see that lower1 has WAY more cycles and cache misses in comparison to lower2
 

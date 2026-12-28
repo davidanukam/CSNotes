@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { Components } from "react-markdown";
 
 function parseObsidianAlt(alt?: string): { alt: string; width?: number } {
@@ -40,18 +41,20 @@ export const MarkdownImage: NonNullable<Components["img"]> = ({ alt, src }) => {
           style={parsed.width ? { maxWidth: `min(100%, ${parsed.width}px)` } : undefined}
         />
       </button>
-      {preview ? (
-        <div
-          className="lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image preview"
-          onClick={() => setPreview(false)}
-        >
-          <img src={imageSrc} alt={parsed.alt} onClick={(event) => event.stopPropagation()} />
-        </div>
-      ) : null}
+      {preview
+        ? createPortal(
+            <div
+              className="lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Image preview"
+              onClick={() => setPreview(false)}
+            >
+              <img src={imageSrc} alt={parsed.alt} onClick={(event) => event.stopPropagation()} />
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 };
-
