@@ -26,7 +26,7 @@ The times are a guide for spending the two hours. They are not enforced.
 
 ## What to study
 
-[Lecture 1](Lecture%2001%20-%20Introduction%20to%20ML.md), [Lecture 2](Lecture%2002%20-%20Multiple%20Linear%20Regression.md), and Labs 1 and 2. Nothing from Lecture 3 onward is on the paper.
+[Chapter 1](Chapter%2001%20-%20Introduction%20to%20Machine%20Learning.md), [Chapter 2](Chapter%2002%20-%20Multiple%20Linear%20Regression.md), and Labs 1 and 2. Nothing from Chapter 3 onward is on the paper.
 
 1. AI, machine learning, and deep learning, and the three ingredients every problem needs.
 2. Supervised learning (regression and classification), unsupervised learning, and reinforcement learning.
@@ -49,11 +49,11 @@ The times are a guide for spending the two hours. They are not enforced.
 >
 > $$\theta = (X^{\top} X)^{-1} X^{\top} y$$
 
-That $X$ is the design matrix. In the Lecture 2 slides the same table is called $H$, and $X$ there is $H$ turned on its side, so the formula is written $\theta = (XX^{\top})^{-1} Xy$. On the paper, use the Lab 1 version above.
+That $X$ is the design matrix. Chapter 2 uses the same layout, so the formula on the paper matches the notes.
 
 ## How to study
 
-Redo the questions at the end of Lectures 1 and 2, and the live questions from class. Then rerun the Lab 1 and Lab 2 notebooks. Sections B and C use that same code.
+Redo the questions at the end of Chapters 1 and 2, and the live questions from class. Then rerun the Lab 1 and Lab 2 notebooks. Sections B and C use that same code.
 
 ## What you may bring
 

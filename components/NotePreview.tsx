@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown";
 import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { remarkGithubAlerts } from "@/lib/remarkAlerts";
 
 const components: Components = {
   a: ({ children }) => <span>{children}</span>,
@@ -13,7 +14,7 @@ export function NotePreview({ markdown }: { markdown: string }) {
   if (!markdown) return null;
   return (
     <div className="note-preview markdown" aria-hidden="true">
-      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]} components={components}>
+      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath, remarkGithubAlerts]} rehypePlugins={[rehypeKatex]} components={components}>
         {markdown}
       </ReactMarkdown>
     </div>

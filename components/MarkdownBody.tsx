@@ -5,11 +5,12 @@ import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
+import { remarkGithubAlerts } from "@/lib/remarkAlerts";
 import { MarkdownHashScroll, MarkdownLink } from "./MarkdownLink";
 import { MarkdownImage } from "./MarkdownImage";
 import "highlight.js/styles/github-dark.css";
 
-const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkMath];
+const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkMath, remarkGithubAlerts];
 const rehypePlugins: Options["rehypePlugins"] = [
   rehypeSlug,
   rehypeKatex,
