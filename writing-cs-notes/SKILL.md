@@ -13,6 +13,7 @@ Surveyed from `Year2/` and `Year3/` except `Year3/3000/`. Match that corpus. Do 
 
 - One topic or lecture per `.md` file, in the course folder (`Year3/3000/`).
 - The course `README.md` lists the notes in study order, using the same relative links the site already uses.
+- Each year, course, and nested notes folder has an `ORDER.md` numbered list of file and folder names. That list is the site card order. Update it when a note or subfolder is added, renamed, or moved.
 - Screenshots go in `assets/` beside the note, or in `assets/<NoteName>/` when the course already uses that layout. File names are PascalCase (`CacheCapacityFormula.png`). Link them as `![CacheCapacityFormula](assets/CacheCapacityFormula.png)`.
 - Internal links are normal Markdown links to the `.md` file, not wiki links.
 
@@ -112,3 +113,4 @@ In these notes, a `TIP` is also the right place for "this figure still needs to 
 - [ ] Screenshots, if any, are from the current slides and have a sentence underneath
 - [ ] At most one or two alerts, not stacked
 - [ ] The course README links the note
+- [ ] The folder `ORDER.md` lists the note or subfolder in study order

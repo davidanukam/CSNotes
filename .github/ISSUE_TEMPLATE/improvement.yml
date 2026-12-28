@@ -10,7 +10,7 @@ body:
       options:
         - Markdown / GitHub rendering
         - Rename image files
-        - Folder or README structure
+        - Folder, README, or ORDER.md structure
         - Other
     validations:
       required: true

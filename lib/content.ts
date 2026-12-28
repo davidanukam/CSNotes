@@ -4,6 +4,7 @@ import { cache } from "react";
 import type { SearchEntry } from "@/lib/search";
 
 const SKIP = new Set(["assets"]);
+const HIDDEN_MD = new Set(["readme.md", "order.md"]);
 const YEAR_SLUGS = ["Year1", "Year2", "Year3", "Year4"] as const;
 type YearSlug = (typeof YEAR_SLUGS)[number];
 
@@ -91,6 +92,68 @@ function fileSlug(fileName: string): string {
   return fileName.replace(/\.md$/i, "");
 }
 
+function readOptionalFile(dir: string, fileName: string): string {
+  const exact = join(dir, fileName);
+  if (existsSync(exact)) return readFileSync(exact, "utf8");
+  const match = readdirSync(dir).find((name) => name.toLowerCase() === fileName.toLowerCase());
+  return match ? readFileSync(join(dir, match), "utf8") : "";
+}
+
+function parseOrderList(markdown: string): string[] {
+  const names: string[] = [];
+  for (const line of markdown.split(/\r?\n/)) {
+    const match = line.match(/^\s*\d+[.)]\s+(.+?)\s*$/);
+    if (!match) continue;
+    let name = match[1].trim();
+    const link = name.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (link) {
+      const rawTarget = link[2].trim().split(/[?#]/)[0] ?? "";
+      let target = rawTarget;
+      try {
+        target = decodeURIComponent(rawTarget);
+      } catch {
+        target = rawTarget;
+      }
+      const base = target.replace(/\\/g, "/").split("/").filter(Boolean).pop() ?? "";
+      name = fileSlug(base) || link[1].trim();
+    } else {
+      name = name.replace(/^`+|`+$/g, "").trim();
+      name = fileSlug(name);
+    }
+    if (name) names.push(name);
+  }
+  return names;
+}
+
+function readOrder(dir: string): string[] {
+  return parseOrderList(readOptionalFile(dir, "ORDER.md"));
+}
+
+function orderNames(entry: DirEntry): string[] {
+  if (entry.kind === "folder") return [entry.slug, entry.title];
+  return [entry.slug, entry.fileName, fileSlug(entry.fileName), entry.title];
+}
+
+function applyOrder(entries: DirEntry[], order: string[]): DirEntry[] {
+  if (order.length === 0) {
+    return [...entries].sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
+  }
+
+  const remaining = [...entries];
+  const ordered: DirEntry[] = [];
+  for (const name of order) {
+    const want = fileSlug(name).toLowerCase();
+    const index = remaining.findIndex((entry) =>
+      orderNames(entry).some((value) => value.toLowerCase() === want),
+    );
+    if (index < 0) continue;
+    ordered.push(remaining.splice(index, 1)[0]);
+  }
+
+  remaining.sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
+  return [...ordered, ...remaining];
+}
+
 function noteRelPath(raw: string): string | undefined {
   const trimmed = raw.trim().split(/[?#]/)[0]?.replace(/\\/g, "/") ?? "";
   if (!trimmed || /^(https?:|mailto:|data:)/i.test(trimmed) || trimmed.startsWith("/")) return undefined;
@@ -169,7 +232,7 @@ function readEntries(dir: string, inherited: Map<string, string>, relDir: string
       folderNames.push(name);
       continue;
     }
-    if (name.toLowerCase().endsWith(".md") && name.toLowerCase() !== "readme.md") {
+    if (name.toLowerCase().endsWith(".md") && !HIDDEN_MD.has(name.toLowerCase())) {
       fileBySlug.set(fileSlug(name).toLowerCase(), name);
     }
   }
@@ -207,7 +270,7 @@ function readEntries(dir: string, inherited: Map<string, string>, relDir: string
     folders.push({ kind: "folder", title: name, slug: name, entries });
   }
 
-  return [...folders, ...notes];
+  return applyOrder([...folders, ...notes], readOrder(dir));
 }
 
 export const getYears = cache(function getYears(): YearMeta[] {
@@ -215,7 +278,7 @@ export const getYears = cache(function getYears(): YearMeta[] {
     const yearDir = yearRoot(slug);
     const courses: CourseMeta[] = [];
 
-    for (const entry of readdirSync(yearDir).sort()) {
+    for (const entry of readdirSync(yearDir)) {
       if (SKIP.has(entry) || entry.startsWith(".")) continue;
       const courseDir = join(yearDir, entry);
       if (!statSync(courseDir).isDirectory()) continue;
@@ -237,6 +300,27 @@ export const getYears = cache(function getYears(): YearMeta[] {
         entries,
         comingSoon: !hasNotes,
       });
+    }
+
+    const courseOrder = readOrder(yearDir);
+    if (courseOrder.length > 0) {
+      const remaining = [...courses];
+      const ordered: CourseMeta[] = [];
+      for (const name of courseOrder) {
+        const want = fileSlug(name).toLowerCase();
+        const index = remaining.findIndex(
+          (course) =>
+            course.folder.toLowerCase() === want ||
+            course.code.toLowerCase() === want ||
+            course.title.toLowerCase() === want,
+        );
+        if (index < 0) continue;
+        ordered.push(remaining.splice(index, 1)[0]);
+      }
+      remaining.sort((a, b) => a.folder.localeCompare(b.folder, undefined, { numeric: true }));
+      courses.splice(0, courses.length, ...ordered, ...remaining);
+    } else {
+      courses.sort((a, b) => a.folder.localeCompare(b.folder, undefined, { numeric: true }));
     }
 
     return {
