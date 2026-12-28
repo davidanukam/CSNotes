@@ -1,0 +1,511 @@
+PAGES: 34
+
+===== PAGE 1 =====
+1 / 34
+Finite State Machines
+State Minimization
+Chapter 5
+
+===== PAGE 2 =====
+2 / 34
+State Minimization
+Consider:
+Is this a minimal machine?
+
+===== PAGE 3 =====
+3 / 34
+State Minimization
+Step (1): Get rid of unreachable states.
+State 3 is unreachable.
+Step (2): Get rid of redundant states.
+States 2 and 3 are redundant.
+Terless
+·
+merige
+
+===== PAGE 4 =====
+4 / 34
+Getting Rid of Unreachable States
+We can’t easily find the unreachable states directly.  
+But we can find the reachable ones and determine the 
+unreachable ones from there.
+An algorithm for finding the reachable states:
+Grahalle
+O-unrachable
+
+===== PAGE 5 =====
+5 / 34
+Getting Rid of Redundant States
+Intuitively, two states are equivalent to each other (and 
+thus one is redundant) if all strings in S* have the same 
+fate, regardless of which of the two states the machine 
+is in.  But how can we tell this? 
+The simple case:
+Two states have identical sets of transitions out.
+2
+Es
+can merge
+: ,
+⑮
+
+===== PAGE 6 =====
+6 / 34
+Getting Rid of Redundant States
+The harder case:
+The outcomes in states 2 and 3 are the same, even 
+though the states aren’t.
+2233
+3832
+
+===== PAGE 7 =====
+7 / 34
+Finding a Minimal DFSM
+Two problems:
+1. Given a regular language, find a minimal DFSM for it.
+2. Given a DFSM, find a minimal DFSM equivalent to it.
+We focus first on 1. Given a language:
+• Capture the notion of equivalence classes of strings with 
+respect to that language.
+• Prove that we can always find a (unique up to state 
+naming) deterministic FSM with a number of states 
+equal to the number of equivalence classes of strings.
+• Describe an algorithm for finding that DFSM.
+
+===== PAGE 8 =====
+8 / 34
+Defining Equivalence for Strings
+We want to capture the notion that two strings are equivalent or 
+indistinguishable with respect to a language L if, no matter what 
+is tacked on to them on the right, either they will both be in L or 
+neither will.  Why is this the right notion?  Because it corresponds 
+naturally to what the states of a recognizing FSM have to 
+remember.  
+Example:
+(1)
+a
+b
+a
+b
+a
+b
+(2)
+b
+a
+a
+b
+a
+b
+Suppose L = {w Î {a, b}* : |w| is even}.  Are (1) and (2) equivalent?
+Suppose L = {w Î {a, b}* : every a is immediately followed by b}.  
+Are (1) and (2) equivalent?
+↳
+Ge
+2
+Base el,
+⑩
+bachobe 2
+
+===== PAGE 9 =====
+9 / 34
+Defining Equivalence for Strings
+Equivalent, or indistinguishable, string with respect to L:
+"x,y Î S*:      x »L y
+iff     "z Î S* (xz Î L iff yz Î L).
+
+===== PAGE 10 =====
+10 / 34
+»L is an Equivalence Relation
+• Reflexive:  "x Î S* (x »L x), because:
+"x, z Î S* (xz Î L « xz Î L).
+• Symmetric: "x, y Î S* (x »L y ® y »L x), because:
+"x, y, z Î S* ((xz Î L « yz Î L) «
+(yz Î L « xz Î L)).
+• Transitive: "x, y, z Î S* (((x »L y) Ù (y »L w)) ® (x »L w)), 
+because:
+"x, y, z Î S* 
+(((xz Î L « yz Î L) Ù (yz Î L « wz Î L)) ®
+(xz Î L « wz Î L)).
+»L is an equivalence relation because it is:
+
+===== PAGE 11 =====
+11 / 34
+»L is an Equivalence Relation
+• No equivalence class of »L is empty.
+• Each string in S* is in exactly one equivalence class of »L.
+Because  »L is an equivalence relation:
+=> it defines
+a partition·
+
+===== PAGE 12 =====
+12 / 34
+An example of »L
+S = {a, b}
+L = {w Î S* : |w| is even}
+The equivalence classes of »L:
+[e, aa, ab, ba, bb, aaaa, aaab, …] – even length
+[a, b, aaa, aab, aba, abb, …] – odd length
+
+===== PAGE 13 =====
+13 / 34
+Another example
+S = {a, b}
+L = {w Î S*: every a is immediately followed by b}
+The equivalence classes of »L:  
+[e, b, abb, …]
+[all strings in L].
+[a, abbba, …]
+[all strings that end in a and
+have no prior a that is not 
+followed by a b].
+[aa, abaa, …]
+[all strings that contain at least 
+one instance of aa].
+24Q
+[
+*
+=35Ss
+a ,
+zabel
+[E , B,
+...
+aabL
+[a,
+...
+Saa,
+...
+2
+b
+
+===== PAGE 14 =====
+14 / 34
+Yet Another Example of »L
+S = {a, b}
+L = aab*a
+The equivalence classes of »L:
+
+===== PAGE 15 =====
+15 / 34
+When More Than One Class Contains 
+Strings in L
+S = {a, b}
+L = {w Î S* : no two adjacent characters are the same}
+The equivalence classes of »L:
+[0]
+[e]
+[1]
+[a, aba, ababa, …]
+[2]
+[b, ab, bab, abab, …]
+[3]
+[aa, abaa, ababb…]
+CL
+za
+-L
+zP-
+
+===== PAGE 16 =====
+16 / 34
+Does »L Always Have a Finite 
+Number of Equivalence Classes?
+S = {a, b}
+L = {anbn, n ³ 0}
+e
+aa
+aaaa
+a
+aba
+aaaaa
+b
+aaa
+The equivalence classes of »L:
+ntm anBT
+[E
+sa
+222
+sa
+i
+&
+
+===== PAGE 17 =====
+17 / 34
+The Best We Can Do
+Theorem 5.4: Let L be a regular language and let M be 
+a DFSM that accepts L. Then, the number of states in M
+is greater than or equal to the number of equivalence 
+classes of »L.
+Proof: Suppose that the number of states in M were 
+less than the number of equivalence classes of »L.  
+Then, by the pigeonhole principle, there must be at 
+least one state q that contains strings from at least two 
+equivalence classes of »L. But then M’s future behavior 
+on those strings will be identical, which is not consistent 
+with the fact that they are in different equivalence 
+classes of »L.  
+
+===== PAGE 18 =====
+18 / 34
+The Best Is Unique
+Theorem 5.5: Let L be a regular language over some alphabet 
+S.  Then there is a DFSM M that accepts L and that has 
+precisely n states where n is the number of equivalence 
+classes of »L.  Any other FSM that accepts L must either have 
+more states than M or it must be equivalent to M except for 
+state names. 
+Proof:  (by construction)
+M = (K, S, d, s, A), where: 
+●K contains n states, one for each equivalence class of  »L.
+●s = [e], the equivalence class of e under »L.
+●A = {[x] : x Î L}.
+●d([x], a) = [xa].  In other words, if M is in the state that
+contains some string x, then, after reading the next
+symbol, a, it will be in the state that contains xa.
+5.
+
+===== PAGE 19 =====
+19 / 34
+Proof, Continued
+• K is finite.  Since L is regular, it is accepted by some 
+DFSM M¢.  M¢ has some finite number of states m.  By 
+Theorem 5.4 (see above), n £ m.  So K is finite.
+• d is a function.  In other words, it is defined for all (state, 
+input) pairs and it produces, for each of them, a unique 
+value.  The construction defines a value of d for all 
+(state, input) pairs.  The fact that the construction 
+guarantees a unique such value follows from the 
+definition of »L.
+We must show that:
+↳
+ariz
+
+===== PAGE 20 =====
+20 / 34
+Proof, Continued
+• L(M) = L. 
+We prove first that, for any string w in S*:
+([e], w) |-M* ([w], e).  
+([e], w) = ([e], w1w2…wm) 
+wi Î S, 1 £ i £ m
+|- M ([w1], w2w3 …wm) 
+|- M ([w1w2], w3w4 …wm) 
+|- M … 
+|- M ([w1w2…wm], e) = ([w], e) 
+M accepts w
+iff   [w] Î A = {[x] : x Î L}    iff    w Î L
+So M accepts precisely the strings in L, that is, L(M) = L.
+
+===== PAGE 21 =====
+21 / 34
+Proof, Continued
+• There exists no smaller machine M# that also accepts L.  
+This follows directly from Theorem 5.4 (see above), 
+which says that the number of equivalence classes of »L
+imposes a lower bound on the number of states in any 
+DFSM that accepts L. 
+• There is no different machine M# that also has n states 
+and that accepts L.  
+
+===== PAGE 22 =====
+22 / 34
+Example
+• L = {w Î {a,b}* : no adjacent characters are the same}
+• equivalence classes of »L:
+• [0] [e] = start state
+• [1] [a, ba, aba, baba, …]
+• [2] [b, ab, bab, abab, …]
+• [3] [aa, bb, abaa, ababb…]
+a
+0
+1
+3
+2
+b
+a
+b
+a
+b
+a,b
+d([x], a) = [xa]
+D
+So
+[2] => (2]
+[say)
+
+===== PAGE 23 =====
+23 / 34
+The Myhill-Nerode Theorem
+Theorem 5.6 (Myhill-Nerode): A language is regular iff the 
+number of equivalence classes of »L is finite.  
+Proof: Show the two directions of the implication:
+L regular ® the number of equivalence classes of »L is 
+finite: If L is regular, then there exists some FSM M that 
+accepts L.  M has some finite number of states m.  The 
+cardinality of »L £ m.  So the cardinality of »L is finite.
+The number of equivalence classes of »L is finite ® L 
+regular: If the cardinality of »L is finite, then the construction 
+that was described in the proof of the previous theorem will 
+build an FSM that accepts L.  So L must be regular.  
+
+===== PAGE 24 =====
+24 / 34
+So Where Do We Stand?
+1. We know that for any regular language L there exists a minimal 
+accepting machine ML.
+2. We know that |K| of ML equals the number of equivalence 
+classes of »L.
+3. We know how to construct ML from »L.
+4. We know that ML is unique up to the naming of its states.
+But is this good enough?
+Consider:
+
+===== PAGE 25 =====
+25 / 34
+•
+Begin with M and collapse redundant states, getting rid 
+of one at a time until the resulting machine is minimal.
+•
+Begin by overclustering the states of L into just two 
+groups, accepting and nonaccepting.  Then iteratively 
+split those groups apart until all the distinctions that L
+requires have been made.
+Minimizing an Existing DFSM 
+(Without Knowing »L)
+Two approaches:
+DFA
+
+===== PAGE 26 =====
+26 / 34
+The Overclustering Approach
+We need a definition for “equivalent”, i.e., mergeable
+states.
+Define q º p iff for all strings w Î S*, either w drives M to 
+an accepting state from both q and p or it drives M to 
+a rejecting state from both q and p.
+Y
+W
+①
+↑-o
+es
+x
+②
+①0
+· and I blare the
+some
+I
+for
+any
+~z
+
+===== PAGE 27 =====
+27 / 34
+An Example
+S = {a, b}   
+L = {w Î S* : |w| is even}
+q2 º q3
+②
+③
+②
+S
+⑭
+⑮
+
+===== PAGE 28 =====
+28 / 34
+Constructing º as the Limit of a Sequence of 
+Approximating Equivalence Relations ºn
+(Where n is the length of the input strings that have 
+been considered so far)
+Consider input strings, starting with e, and increasing in 
+length by 1 at each iteration.  Start by way 
+overgrouping states.  Then split them apart as it 
+becomes apparent (with longer and longer strings) 
+that their behavior is not identical.
+o
+-
+
+===== PAGE 29 =====
+29 / 34
+Constructing  ºn
+• p º0 q iff they behave equivalently when they read e.  In 
+other words, if they are both accepting or both 
+rejecting states.
+• p º1 q iff they behave equivalently when they read any 
+string of length 1, i.e., if any single character sends both 
+of them to an accepting state or both of them to a 
+rejecting state.  Note that this is equivalent to saying that 
+any single character sends them to states that are º0 to 
+each other. 
+• p º2 q iff they behave equivalently when they read any 
+string of length 2, which they will do if, when they read 
+the first character, they land in states that are º1 to each 
+other.  By the definition of º1, they will then yield the 
+same outcome when they read the single remaining 
+character.
+• And so forth.
+(lengthn)
+
+===== PAGE 30 =====
+30 / 34
+Constructing º (cont’d)
+More precisely, "p,q Î K and any n ³ 1, 
+q ºn p
+iff
+1. q ºn-1 p, and
+2. "a Î S (d(p, a) ºn-1 d(q, a))
+(wehaly
+①=0
+En-1
+③0
+
+===== PAGE 31 =====
+31 / 34
+MinDFSM
+MinDFSM(M: DFSM) =
+1.
+classes := {A, K-A};
+2. While $E Î classes, p,q Î E, c Î S with [d(p,c)] ≠ [d(q,c)] do
+3.
+split E such that [p] ≠ [q]
+4.
+remove E from classes
+5.
+add the subclasses of E to classes
+6. return M* = (classes, S, d, [sM], {[q]: q Î AM]}), where dM* is 
+constructed as follows:
+if dM(q, c) = p, then dM*([q], c) = [p]-
+Tols
+- mergas
+the some class
+in
+of the end
+m
+
+===== PAGE 32 =====
+32 / 34
+An Example
+S = {a, b} 
+º0 = {[1,3,5,6], [2,4]} 
+º1 = {[1,3,5], [6], [2,4]}
+º2 = {[1,3,5], [2], [4], [6]}
+#
+an
+and
+36
+micutting acception
+entr
+-
+
+===== PAGE 33 =====
+33 / 34
+The Result
+min
+. DFA
+
+===== PAGE 34 =====
+34 / 34
+Summary
+●Given any regular language L, there exists a 
+minimal DFSM M that accepts L.
+●M is unique up to the naming of its states.
+●Given any DFSM M, the algorithm minDFSM 
+constructs a minimal DFSM that also accepts 
+L(M).

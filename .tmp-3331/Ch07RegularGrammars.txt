@@ -1,0 +1,175 @@
+PAGES: 11
+
+===== PAGE 1 =====
+Regular Grammars
+Chapter 7
+1
+
+===== PAGE 2 =====
+Grammars
+A grammar G is a quadruple (V, S, R, S), where:
+●V is the rule alphabet, which contains nonterminals
+and terminals, 
+●S (the set of terminals) is a subset of V,
+●R is a finite set of rules of the form:
+X ® Y,    X,Y Î V*
+●S Î V - S -- the start symbol
+2
+~ reventing systems
+-Eppercare
+f) / form
+the final strings
+do the work
+-
+2 S - E
+I
+&
+:
+1 . S - Sa
+-
+X can Se rewritten
+as Y
+nontermina : S
+- uminds :
+a
+le
+①
+①
+-
+devivingso
+= Sa = Saa
+O
+②
+=PCrac
+LH As a
+=> Saca = aaa
+
+===== PAGE 3 =====
+Regular Grammars
+In a regular grammar, all rules in R must:
+●have a left hand side that is a single nonterminal
+●have a right hand side that is:
+●e, or 
+●a single terminal, or 
+●a single terminal followed by a single nonterminal.
+Legal:  S ® a, S ® e, and T ® aS
+Not legal:  S ® aSa and aSa ® T
+The language defined by a grammar: all terminal strings 
+that can be obtained starting from S and applying the 
+rules
+3
+
+===== PAGE 4 =====
+Regular Grammar Example
+L = {w Î {a, b}* : |w| is even}     ((aa) È (ab) È (ba) È (bb))*
+4
+
+===== PAGE 5 =====
+Regular Grammar Example
+L = {w Î {a, b}* : |w| is even}     ((aa) È (ab) È (ba) È (bb))*
+Grammar:
+S ® e
+S ® aT    
+S ® bT
+T ® a
+T ® b
+T ® aS
+T ® bS
+Language:
+S Þ bT Þ bb
+S Þ aT Þ abS Þ abbT 
+Þ abbaS Þ abba
+S Þ e
+5
+even ·
+grammar
+:
+
+===== PAGE 6 =====
+Regular Languages and Regular Grammars
+Theorem: The class of languages that can be defined 
+with regular grammars is exactly the regular 
+languages. 
+Proof: By two constructions.
+6
+
+===== PAGE 7 =====
+Regular Languages and Regular Grammars
+Regular grammar ® FSM:
+grammartofsm(G = (V, S, R, S)) = 
+1. Create in M a separate state for each nonterminal in V.
+2. Start state is the state corresponding to S .
+3. If there are any rules in R of the form X ® a, for some
+a Î S, create a new state labeled #.
+4. For each rule of the form X ® a Y, add a transition from
+X to Y labeled a.
+5. For each rule of the form X ® a, add a transition from X
+to # labeled a.
+6. For each rule of the form X ® e, mark state X as
+accepting.
+7. Mark state # as accepting.
+FSM ® Regular grammar: Similarly. 
+7
+①
+⑪
+④
+
+===== PAGE 8 =====
+Strings that End with aaaa
+L = {w Î {a, b}* : w ends with the pattern aaaa}. 
+S ® aS
+S ® bS
+S ® aB
+B ® aC
+C ® aD
+D ® a
+8
+
+===== PAGE 9 =====
+Strings that End with aaaa
+L = {w Î {a, b}* : w ends with the pattern aaaa}. 
+S ® aS
+S ® bS
+S ® aB
+B ® aC
+C ® aD
+D ® a
+9
+
+===== PAGE 10 =====
+Example 2 – One Character Missing
+S ® e
+A ® bA
+C ® aC
+S ® aB
+A ® cA
+C ® bC
+S ® aC
+A ® e
+C ® e
+S ® bA
+B ® aB
+S ® bC
+B ® cB
+S ® cA
+B ® e
+S ® cB
+10
+
+===== PAGE 11 =====
+Conversions
+DFSM
+NDFSM
+Reg. Expressions
+Reg. grammars
+Minimal DFSM
+º
+subset constr.
+Thompson
+rip
+Regular language
+»L
+11
+DFA
+DFA
+NFA

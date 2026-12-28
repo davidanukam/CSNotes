@@ -1,0 +1,526 @@
+PAGES: 32
+
+===== PAGE 1 =====
+Undecidability
+Sections 21.1 – 21.3
+
+===== PAGE 2 =====
+Problems /  Languages
+The Problem View
+The Language View
+Does TM M halt on w?
+H = {<M, w> :
+M halts on w}
+Does TM M not halt on w?
+¬H = {<M, w> :
+M does not halt on w}
+Does TM M halt on the empty tape?
+He = {<M> : M halts on e}
+Is there any string on which TM M halts?
+HANY = {<M> : there exists at least one
+string on which TM M halts }
+Does TM M accept all strings?
+AALL =   {<M> : L(M) = S*}
+Do TMs Ma and Mb accept the same
+languages?
+EqTMs = {<Ma, Mb> : L(Ma) = L(Mb)}
+Is the language that TM M accepts
+regular?
+TMREG = {<M>:L(M) is regular}
+the decision problem becomes sofring the membership prothm for the
+Answering
+language
+.
+contains those
+soflem-8
+thelanguage
+Decision /
+Ino
+the answer
+instances for thicle
+is yes
+=
+-
+g
+ro
+
+===== PAGE 3 =====
+Reduction
+• Example: Computing a function
+multiply(x, y) = 
+1. answer := 0.
+2. For i := 1 to y do:
+answer = sum(answer + x).
+3. Return answer.
+• Computing multiply reduces to computing sum.
+or
+• If we can do sum then we can do multiply.
+6x4
+= 24
+24
+-
+E
+-+
+
+===== PAGE 4 =====
+Using Reduction for Undecidability
+Theorem: There exists no general procedure to solve the following
+problem:
+Given an angle A, divide A into sixths using only a straightedge 
+and a compass.  
+Proof: Suppose that there were such a procedure, which we’ll call
+sixth.  Then we could trisect an arbitrary angle:
+trisect(a: angle) =
+1. Divide a into six equal parts by invoking sixth(a).
+2. Ignore every other line, thus dividing a into thirds.
+trisect(a)
+sixth(a) 
+ignore lines
+sixth exists ® trisect exists.
+But we know that trisect does not exist. So, sixth cannot exist either.
+#
+
+===== PAGE 5 =====
+Turing Reduction
+A reduction R from L1 to L2 is one or more Turing 
+machines such that: 
+If there exists a Turing machine Oracle that decides (or 
+semidecides) L2, then the Turing machines in R can be
+composed with Oracle to build a deciding (or a
+semideciding) Turing machine for L1. 
+L1 £ L2 means that L1 is reducible to L2. 
+
+===== PAGE 6 =====
+Assume:
+(L1 £ L2 )  Ù (L2 is in D) ® (L1 is in D)
+If (L1 is in D) is false, then at least one of the two 
+antecedents of that implication must be false.  So:
+If 
+(L1 £ L2) is true, 
+then 
+(L2 is in D) must be false.
+Using Reduction for Undecidability
+
+===== PAGE 7 =====
+Showing that L2 is not in D:
+L1
+(known not to be in D)      L1 in D          But L1 not in D
+R
+L2
+(a new language whose   if L2 in D         So L2 not in D
+decidability we are
+trying to determine)
+Using Reduction for Undecidability
+L1
+L2
+Hard
+(known)
+“hard” = difficult, 
+e.g., not in D or SD
+Harder
+(unknown)
+“harder” = more difficult,
+because L1 reduces to it
+(may be equally difficult)
+
+===== PAGE 8 =====
+0. Assume Oracle that decides L2 exists
+1. Choose a language L1:
+•
+that is already known not to be in D, and  
+•
+that can be reduced to L2.
+2. Define the reduction R.
+3. Describe the composition C of R with Oracle: 
+C(x) = Oracle(R(x))
+4. Show that C does correctly decide L1 if Oracle exists.  We 
+do this by showing:
+•
+R can be implemented by Turing machines,
+•
+C is correct:
+•
+If x Î L1, then C(x) accepts, and
+•
+If x Ï L1, then C(x) rejects.
+To Use Reduction for Undecidability
+
+===== PAGE 9 =====
+Mapping Reductions
+L1 is mapping reducible to L2 (L1 £M L2) iff there exists 
+some computable function f such that:
+"xÎS* (x Î L1 « f(x) Î L2).
+To decide whether x is in L1, we transform it, using f, 
+into a new object and ask whether that object is in L2.
+Note: mapping reduction is a particular case of Turing 
+reduction. 
+- 4
+·
+↳
+Orache
+
+===== PAGE 10 =====
+He is in SD. T semidecides it:
+T(<M>) = 
+1. Run M on e.
+2. Accept.
+T accepts <M> iff M halts on e, so T semidecides He.
+He = {<M> : TM M halts on e} 
+
+===== PAGE 11 =====
+Theorem: He = {<M> : TM M halts on e} is not in D.
+Proof: by reduction from H:
+H = {<M, w> : TM M halts on input string w}
+R 
+(?Oracle) 
+He = {<M> : TM M halts on e}
+R is a mapping reduction from H to He:
+R(<M, w>) = 
+1. Construct <M#>, where M#(x) operates as follows:
+1.1. Erase the tape (ignore its input)
+1.2. Write w on the tape.
+1.3. Run M on w.
+2. Return <M#>.
+He = {<M> : TM M halts on e}
+
+===== PAGE 12 =====
+R(<M, w>) = 
+1. Construct <M#>, where M#(x) operates as follows:
+1.1. Erase the tape.
+1.2. Write w on the tape.
+1.3. Run M on w.
+2. Return <M#>.
+If Oracle exists, C = Oracle(R(<M, w>)) decides H:
+•
+C is correct: M# ignores its own input.  It halts on everything or 
+nothing.  So:
+•
+<M, w> Î H: M halts on w, so M# halts on everything.  In 
+particular, it halts on e.  Oracle accepts.
+•
+<M, w> Ï H: M does not halt on w, so M# halts on nothing and 
+thus not on e.  Oracle rejects.
+Proof, Continuedi
+
+===== PAGE 13 =====
+A Block Diagram of C
+
+===== PAGE 14 =====
+R must construct <M#> from <M, w>.  Suppose w = aba.  
+M# will be:
+So the procedure for constructing M# is:
+1. Write:
+2. For each character x in w do:
+2.1. Write x.
+2.2. If x is not the last character in w, write R.
+3. Write L! M.
+R Can Be Implemented as a Turing Machine
+
+===== PAGE 15 =====
+R can be implemented as a Turing machine.
+C is correct.
+So, if Oracle exists:
+C = Oracle(R(<M, w>)) decides H.
+But no machine to decide H can exist.
+So neither does Oracle. 
+Conclusion
+
+===== PAGE 16 =====
+If we could decide whether M halts on the specific string e, we
+could solve the more general problem of deciding whether M
+halts on an arbitrary input.  
+Clearly, the other way around is true: If we could solve H we 
+could decide whether M halts on any one particular string.  
+But doing a reduction in that direction would tell us nothing 
+about whether He was decidable.  
+The significant thing that we just saw in this proof is that there 
+also exists a reduction in the direction that does tell us that He is
+not decidable.
+We proved that He is “harder” than H. Clearly, H is also “harder” 
+than He (He is a subproblem of H), so they are equally “hard”.
+This Result is Somewhat Surprising
+
+===== PAGE 17 =====
+• A clear declaration of the reduction “from” and “to”
+languages.
+• A clear description of R.
+• If R is doing anything nontrivial, argue that it can be    
+implemented as a TM.
+• Run through the logic that demonstrates how the “from”
+language is being decided by the composition of R and 
+Oracle.  You must do both accepting and rejecting cases.
+• Declare that the reduction proves that your “to”
+language is not in D.
+Important Elements in a Reduction Proof
+
+===== PAGE 18 =====
+•
+Right way: to show that L2 is not in D:
+1. Reduce a known hard one, L1, to L2:    L1                L2
+2. Given that L1 is not in D,
+3. Reduce L1 to L2, i.e., show how to solve L1
+(the known one) in terms of L2 (the unknown one)
+•
+Wrong way: reduce L2 (the unknown one) to L1 (the known hard):  
+Example (wrong): 
+If there exists a machine MH that solves H, then we could build a 
+machine that solves He as follows:
+1. Return (MH(<M, e>)).
+This proves nothing.  It’s an argument of the form:
+If False then …
+(We show that a known hard one is harder than our language …)
+The Most Common Mistake:
+Doing the Reduction Backwards
+
+===== PAGE 19 =====
+Theorem: HANY is in SD.
+Proof: by exhibiting a TM T that semidecides it.  
+What about simply trying all the strings in S* one at a time
+until one halts?
+HANY = {<M> : there exists at least one string 
+on which TM M halts} 
+
+===== PAGE 20 =====
+T(<M>) = 
+1. Use dovetailing to try M on all of the elements of S*: 
+e
+[1]
+e
+[2]
+a
+[1]
+e
+[3]
+a
+[2] b
+[1]
+e
+[4]
+a
+[3] b
+[2] aa
+[1]
+e
+[5]
+a
+[4] b
+[3] aa
+[2]   ab
+[1]
+2. If any instance of M halts, halt and accept.
+T will accept iff M halts on at least one string.  So T
+semidecides HANY.
+HANY is in SD
+
+===== PAGE 21 =====
+H = {<M, w> : TM M halts on input string w}
+R 
+(?Oracle)    HANY = {<M> : there exists at least one string on which TM M halts}
+R(<M, w>) = 
+1. Construct <M#>, where M#(x) operates as follows:
+1.1. Examine x.
+1.2. If x = w, run M on w, else loop.
+2. Return <M#>.
+If Oracle exists, then C = Oracle(R(<M, w>)) decides H:
+•
+R can be implemented as a Turing machine.  
+•
+C is correct: The only string on which M# can halt is w.  So:
+•
+<M, w> Î H: M halts on w.  So M# halts on w.  There exists at least one 
+string on which M# halts.  Oracle accepts.
+•
+<M, w> Ï H: M does not halt on w, so neither does M#. So there exists no 
+string on which M# halts.  Oracle rejects.
+But no machine to decide H can exist, so neither does Oracle. 
+HANY is not in D
+
+===== PAGE 22 =====
+HANY is not in D: another reduction
+Proof: We show that HANY is not in D by reduction from H:
+H = {<M, w> : TM M halts on input string w}
+R 
+(?Oracle)    HANY = {<M> : there exists at least one string on which TM M halts}
+R(<M, w>) = 
+1. Construct the description <M#>, where M#(x) operates as follows:
+1.1. Erase the tape.
+1.2. Write w on the tape.
+1.3. Run M on w.
+2. Return <M#>.
+If Oracle exists, then C = Oracle(R(<M, w>)) decides H:
+•
+C is correct:  M# ignores its own input.  It halts on everything or nothing.  So:
+•
+<M, w> Î H: M halts on w, so M# halts on everything.  So it halts on at 
+least one string.  Oracle accepts.
+•
+<M, w> Ï H: M does not halt on w, so M# halts on nothing. So it does not 
+halt on at least one string.  Oracle rejects.
+But no machine to decide H can exist, so neither does Oracle. 
+
+===== PAGE 23 =====
+1. Assume Oracle exists.
+2. Choose an undecidable language to reduce from.
+3. Define the reduction R.
+4. Show that C (the composition of R with Oracle) is 
+correct.
+The Steps in a Reduction Proof
+
+===== PAGE 24 =====
+We show that HALL is not in D by reduction from He. 
+He = {<M> : TM M halts on e}
+R 
+(?Oracle)
+HALL = {<M> : TM M halts on all inputs }
+R(<M>) = 
+1. Construct the description <M#>, where M#(x) operates as follows:
+1.1. Erase the tape.
+1.2. Run M.
+2. Return <M#>.
+If Oracle exists, then C = Oracle(R(<M>)) decides He:
+•
+R can be implemented as a Turing machine.
+•
+C is correct:  M# halts on everything or nothing, depending on whether M
+halts on e.  So:
+•
+<M> Î He: M halts on e, so M# halts on all inputs.  Oracle accepts.
+•
+<M> Ï He: M does not halt on e, so M# halts on nothing.  Oracle rejects.
+But no machine to decide He can exist, so neither does Oracle. 
+HALL = {<M> : TM M halts on all inputs}
+
+===== PAGE 25 =====
+We next define a new language:
+A = {<M, w> : M accepts w}.
+Note that A is different from H since it is possible that M
+halts but does not accept.  An alternative definition of A is:
+A = {<M, w> : w Î L(M)}.
+The Membership Question for TMs
+
+===== PAGE 26 =====
+We show that A is not in D by reduction from H. 
+H = {<M, w> : TM M halts on input string w}
+R 
+(?Oracle)
+A = {<M, w > : w Î L(M) }
+R(<M, w>) = 
+1. Construct the description <M#>, where M#(x)  operates as follows:
+1.1. Erase the tape.
+1.2. Write w on the tape.
+1.3. Run M on w. 
+1.4. Accept
+2. Return <M#, w>.
+If Oracle exists, then C = Oracle(R(<M, w>)) decides H:
+•
+R can be implemented as a Turing machine.
+•
+C is correct:  M# accepts everything or nothing.  So:
+•
+<M, w> Î H: M halts on w, so M# accepts everything.  In particular, it 
+accepts w.  Oracle accepts.
+•
+<M, w > Ï H: M does not halt on w.  M# gets stuck in step 1.3 and so 
+accepts nothing.  Oracle rejects.
+But no machine to decide H can exist, so neither does Oracle. 
+A = {<M, w> : w Î L(M)}
+
+===== PAGE 27 =====
+Theorem: Ae = {<M> : TM M accepts e} is not in D.  
+Proof: Analogous to that for He.  
+Theorem: AANY = {<M> :TM M accepts at least one string} 
+is not in D.  
+Proof: Analogous to that for HANY.  
+Theorem: AALL = {<M> : L(M) = S*} is not in D.  
+Proof: Analogous to that for HALL. 
+Ae, AANY, and AALL
+
+===== PAGE 28 =====
+AALL =    {<M> : L(M) = S*}
+R 
+(Oracle) 
+EqTMs = {<Ma, Mb>: L(Ma) = L(Mb)}
+R(<M>) = 
+1. Construct the description of M#(x):
+1.1. Accept. (M# accepts everything)
+2. Return <M, M#>.
+If Oracle exists, then C = Oracle(R(<M>)) decides AALL:
+•
+C is correct:  M# accepts everything.  So if L(M) = L(M#), M must 
+also accept everything.  So:
+•
+<M> Î AALL: L(M) = L(M#).  Oracle accepts.
+•
+<M> Ï AALL: L(M) ¹ L(M#).  Oracle rejects.
+But no machine to decide AALL can exist, so neither does Oracle. 
+EqTMs={<Ma, Mb>: L(Ma)=L(Mb)}
+
+===== PAGE 29 =====
+Recall that a mapping reduction from L1 to L2 is a 
+computable function f where:
+"xÎS* (x Î L1 « f(x) Î L2).
+When we use a mapping reduction, we return:
+Oracle(f(x))
+Sometimes we need a more general ability to use Oracle
+as a subroutine and then to do other computations after it
+returns.
+Sometimes Mapping Reducibility Isn’t Right
+
+===== PAGE 30 =====
+H = {< M, w> : TM M halts on input string w}
+R 
+(?Oracle) 
+L2 = {<M> : M accepts no even length strings}
+R(<M, w>) = 
+1. Construct the description <M#>, where M#(x) operates as follows:
+1.1. Erase the tape. 
+1.2. Write w on the tape.
+1.3. Run M on w.
+1.4. Accept.
+2. Return <M#>.
+If Oracle exists, then C = Oracle(R(<M, w>)) decides H:
+•
+C is correct:  M# ignores its own input.  It accepts everything or nothing,  
+depending on whether it makes it to step 1.4.  So:
+•
+<M, w> Î H: M halts on w.
+Oracle:
+•
+<M, w> Ï H: M does not halt on w.    Oracle: 
+Problem:
+{<M> : M accepts no even length strings}
+E
+
+===== PAGE 31 =====
+H = {< M, w> : TM M halts on input string w}
+R 
+(?Oracle) 
+L2 = {<M> : M accepts no even length strings}
+R(<M, w>) = 
+1. Construct the description <M#>, where M#(x) operates as follows:
+1.1. Erase the tape. 
+1.2. Write w on the tape.
+1.3. Run M on w.
+1.4. Accept.  
+2. Return <M#>.
+If Oracle exists, then C = ¬Oracle(R(<M, w>)) decides H:
+•
+R and ¬ can be implemented as Turing machines.
+•
+C is correct:  
+•
+<M, w> Î H: M halts on w. M# accepts everything, including some 
+even length strings.  Oracle rejects so C accepts.
+•
+<M, w> Ï H: M does not halt on w.  M# gets stuck.  So it accepts 
+nothing, so no even length strings.  Oracle accepts.  So C rejects.
+But no machine to decide H can exist, so neither does Oracle. 
+{<M> : M accepts no even length strings}
+T
+
+===== PAGE 32 =====
+L = {<M> : TM M contains an even number of states}
+Are All Questions about TMs Undecidable?
+L = {<M, w> : M halts on w within 3 steps}. 
+Lq = {<M, q> : there is some configuration (p, uav) of M, 
+with p ¹ q, that yields a configuration whose state is q}.  

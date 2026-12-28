@@ -1,0 +1,545 @@
+PAGES: 30
+
+===== PAGE 1 =====
+Pushdown Automata
+Chapter 12
+1
+
+===== PAGE 2 =====
+We need a device similar to an FSM except that it 
+needs more power.
+The insight:  Precisely what it needs is a stack, which 
+gives it an unlimited amount of memory with a 
+restricted structure.
+Example: Bal (the balanced parentheses language)
+(((()))
+Recognizing Context-Free Languages
+2
+FA
+#
+-
+PDA
+= FA
++ stainlimited
+-
+finttory
+- poplpush
+chea pairs
+:
+-> star
+3- pop (from stone
+
+===== PAGE 3 =====
+Definition of a Pushdown Automaton
+M = (K, S, G, D, s, A), where:
+K is a finite set of states
+S is the input alphabet
+G is the stack alphabet
+s Î K is the initial state
+A Í K is the set of accepting states, and
+D is the transition relation.  It is a finite subset of 
+(K
+´
+(S È {e})  ´
+G*)    ´
+(K
+´
+G*)  
+state      input or e
+string         state
+string of
+to pop                
+to push
+from top                   on top
+of stack                
+of stack
+3
+⑳
+#
+⑳
+nea
+neu
+to
+↓
+
+===== PAGE 4 =====
+Definition of a Pushdown Automaton
+A configuration of M is an element of K ´ S* ´ G*. 
+The initial configuration of M is (s, w, e). 
+4
+state
+stear
+input
+*Ian
+ph
+inputput push
+ab"
+- not regular
+↓
+-FalslaBu
+
+===== PAGE 5 =====
+Yields
+Let c Î S È {e}, g1, g2, g Î G*, and w Î S*.  
+Then:
+(q1, cw, g1g) |-M (q2, w, g2g)   iff   ((q1, c, g1), (q2, g2)) Î D.
+Let |-M* be the reflexive, transitive closure of |-M.
+C1 yields configuration C2
+iff   C1 |-M* C2
+5
+infet topus
+
+===== PAGE 6 =====
+Computations
+A computation by M is a finite sequence of configurations 
+C0, C1, …, Cn for some n ³ 0 such that:
+●C0 is an initial configuration,
+●Cn is of the form (q, e, g), for some state q Î KM and   
+some string g in G*, and
+●C0 |-M C1 |-M C2 |-M … |-M Cn.
+6
+
+===== PAGE 7 =====
+Nondeterminism
+If M is in some configuration (q1, s, g) it is possible that:
+●D contains exactly one transition that matches.  
+●D contains more than one transition that matches.  
+●D contains no transition that matches. 
+7
+-O Transitious possible
+
+===== PAGE 8 =====
+Accepting
+A computation C of M is an accepting computation iff: 
+●C = (s, w, e) |-M* (q, e, e), and
+(empty stack)
+●q Î A. 
+(accepting state)
+M accepts a string w iff at least one of its computations accepts.
+Other paths may:
+●Read all the input and halt in a nonaccepting state, 
+●Read all the input and halt in an accepting state with the stack 
+not 
+empty, 
+●Loop forever and never finish reading the input, or
+●Reach a dead end where no more input can be read.
+The language accepted by M, denoted L(M), is the set of all strings 
+accepted by M. 
+8
+T
+accep
+to
+*
+↑
+sL
+dove staty
+· nut
+em
+M-
+
+===== PAGE 9 =====
+Rejecting
+A computation C of M is a rejecting computation iff: 
+●C = (s, w, e) |-M* (q, w¢, a), 
+●C is not an accepting computation, and 
+●M has no moves that it can make from (q, w’, a).  
+M rejects a string w iff all of its computations reject.
+So note that it is possible that, on input w, M neither 
+accepts nor rejects.
+9
+-
+
+===== PAGE 10 =====
+A PDA for Balanced Parentheses
+M = (K, S, G, D, s, A), where:
+K = {s}
+the states
+S = { (, ) } 
+the input alphabet
+G = { ( }
+the stack alphabet
+A = {s}
+D contains:
+((s, (, e¶), (s, ( ))
+((s, ), ( ), (s, e))
+¶ This does not mean that the stack is empty 
+10
+imp-top push
+to to
+((() (7
+Pp4999/*
+se
+↳
+
+===== PAGE 11 =====
+A PDA for AnBn = {anbn: n ³ 0}
+11
+
+===== PAGE 12 =====
+M = (K, S, G, D, s, A), where:
+K = {s, f}
+the states
+S = {a, b, c} 
+the input alphabet
+G = {a, b}
+the stack alphabet
+A = {f}
+the accepting states
+D contains: ((s, a, e), (s, a))
+((s, b, e), (s, b))
+((s, c, e), (f, e))
+((f, a, a), (f, e))
+((f, b, b), (f, e)) 
+A PDA for {wcwR: w Î {a, b}*}
+12
+abcba
+p
+E
+
+===== PAGE 13 =====
+A PDA for {anb2n: n ³ 0}
+13
+
+===== PAGE 14 =====
+A PDA for PalEven ={wwR: w Î {a, b}*}
+S ® e
+S ® aSa
+S ® bSb
+A PDA:
+14
+es
+
+===== PAGE 15 =====
+A PDA for {w Î {a, b}* : #a(w) = #b(w)}
+15
+atpush
+a
+↳pop
+b
+empty ack
+=##b
+
+===== PAGE 16 =====
+Accepting Mismatches
+L = {ambn : m ¹ n; m, n > 0}
+Start with the case where n = m:
+a/e/a
+b/a/e
+b/a/e
+●If stack and input are empty, halt and reject.
+●If input is empty but stack is not (m > n) (accept):
+●If stack is empty but input is not (m < n) (accept):
+1
+2
+16
+
+===== PAGE 17 =====
+Accepting Mismatches
+L = {ambn : m ¹ n; m, n > 0}
+a/e/a
+b/a/e
+b/a/e
+●If input is empty but stack is not (m > n) (accept):
+a/e/a
+b/a/e
+b/a/e
+e/a/e
+e/a/e
+1
+2
+2
+1
+3
+17
+pas
+
+===== PAGE 18 =====
+Accepting Mismatches
+L = {ambn : m ¹ n; m, n > 0}
+a/e/a
+b/a/e
+b/a/e
+●If stack is empty but input is not (m < n) (accept):
+a/e/a
+b/a/e
+b/a/e
+1
+2
+2
+1
+4
+b/e/e
+b/e/e
+18
+~
+ad s frimput
+
+===== PAGE 19 =====
+Putting It Together
+L = {ambn : m ¹ n; m, n > 0}
+●Jumping to the input clearing state 4:
+Need to detect bottom of stack.
+●Jumping to the stack clearing state 3:
+Need to detect end of input. 
+19
+more as
+mess
+
+===== PAGE 20 =====
+AnBnCn
+vs   ¬AnBnCn
+Consider AnBnCn = {anbncn: n ³ 0}.
+PDA for AnBnCn?
+Now consider L = ¬AnBnCn.  L is the union of two 
+languages:
+1. {w Î {a, b, c}* : the letters are out of order}, and
+2. {aibjck: i, j, k ³ 0 and (i ¹ j or j ¹ k)}  (in other words, 
+unequal numbers of a’s, b’s, and c’s).
+20
+*b**
+1a
+T
+alic
+Lizj
+= x
+:
+itj vj
+= k
+
+===== PAGE 21 =====
+A PDA for L = ¬AnBnCn
+21
+7
+a***
+CREG)
+#B
+#g
+LABc
+- context-face
+I re need
+UDA ECFG
+Aric"
+-
+not untist-fre a
+pumping
+femme
+
+===== PAGE 22 =====
+Are the Context-Free Languages 
+Closed Under Complement?
+¬AnBnCn is context free. 
+If the CF languages were closed under complement, 
+then
+¬¬AnBnCn
+=  AnBnCn
+would also be context-free.
+But we will prove that it is not.
+22
+
+===== PAGE 23 =====
+L = {anbmcp: n, m, p ³ 0 and n ¹ m or m ¹ p}
+S ® NC
+/* n ¹ m, then arbitrary c's
+S ® QP
+/* arbitrary a's, then p ¹ m
+N ® A
+/* more a's than b's
+N ® B
+/* more b's than a's
+A ® a
+A ® aA
+A ® aAb
+B ® b
+B ® Bb
+B ® aBb
+C ® e | cC
+/* add any number of c's
+P ® B'
+/* more b's than c's
+P ® C'
+/* more c's than b's
+B' ® b
+B' ® bB'
+B' ® bB'c
+C' ® c | C'c
+C' ® C'c
+C' ® bC'c
+Q ® e | aQ
+/* prefix with any number of a's
+23
+
+===== PAGE 24 =====
+PDAs and Context-Free Grammars
+Theorem 12.3:  The class of languages accepted by 
+PDAs is exactly the class of context-free languages.
+Recall: context-free languages are languages that 
+can be defined with context-free grammars.
+Restate theorem: 
+Can describe with context-free grammar
+Can accept by PDA
+24
+
+===== PAGE 25 =====
+Going One Way
+Theorem 12.1: Each context-free language is accepted 
+by some PDA.
+Proof (by construction) (not required for midterm !!)
+The idea:  Let the stack do the work.
+Two approaches:
+• Top down
+• Bottom up
+25
+
+===== PAGE 26 =====
+Top Down
+The idea:  Let the stack keep track of expectations.
+Example: Arithmetic expressions
+E ® E + T
+E ® T
+T ® T * F
+T ® F
+F ® (E)
+F ® id
+(1)   (q, e, E), (q, E+T)
+(7)   (q, id, id), (q, e)
+(2)   (q, e, E), (q, T)
+(8)   (q, (, (  ), (q, e)
+(3)   (q, e, T), (q, T*F)
+(9)   (q, ), )  ), (q, e)
+(4)   (q, e, T), (q, F)
+(10) (q, +, +), (q, e)
+(5)   (q, e, F), (q, (E) )
+(11) (q, *, *), (q, e)
+(6)   (q, e, F), (q, id) 
+26
+puche-
+
+===== PAGE 27 =====
+A Top-Down Parser
+The construction in general:
+M = ({p, q}, S, V, D, p, {q}), where D contains:
+●The start-up transition ((p, e, e), (q, S)).
+●For each rule X ® s1s2…sn. in R, the transition: 
+((q, e, X), (q, s1s2…sn)).
+●For each character c Î S, the transition:
+((q, c, c), (q, e)).
+27
+
+===== PAGE 28 =====
+Example: L = {anb*an}
+CF grammar:
+(p, e, e), (q, S)
+(q, e, S), (q, e)
+S ® e
+(q, a, a), (q, e)
+(q, e, S), (q, B) 
+S ® B
+(q, b, b), (q, e)
+(q, e, S), (q, aSa) 
+S ® aSa
+(q, e, B), (q, e)
+B ® e
+(q, e, B), (q, bB) 
+B ® bB
+input = a a b b a a
+Trans
+state
+unread input
+stack
+p   
+a a b b a a
+e
+0
+q
+a a b b a a
+S
+3
+q
+a a b b a a
+aSa
+6
+q
+a b b a a
+Sa
+3
+q
+a b b a a
+aSaa
+6
+q
+b b a a
+Saa
+2
+q
+b b a a
+Baa
+5
+q
+b b a a
+bBaa
+7
+q
+b a a
+Baa
+5
+q
+b a a
+bBaa
+7
+q
+a a
+Baa
+4
+q
+a a
+aa
+6
+q
+a
+a
+6
+q
+e
+e
+28
+S = aba
+= acsaa
+= cabaa
+-
+-
+= a abbaa
+-
+-
+=> aa BSBa
+-
+-
+=> calf ca
+-
+-
+-
+-
+-
+-
+
+===== PAGE 29 =====
+Going The Other Way
+Theorem 12.2: If a language is accepted by a pushdown automaton 
+M, it is context-free (i.e., it can be described by a context-free 
+grammar).
+The proof is by construction - very complicated, not required !!
+29
+
+===== PAGE 30 =====
+Nondeterminism, minimality
+A PDA M is deterministic iff:
+●DM contains no pairs of transitions that compete with each other
+●Whenever M is in an accepting configuration it has no available 
+moves.  
+1. Determinism is strictly less powerful: There are context-free 
+languages for which no deterministic PDA exists. 
+2. It is possible that a PDA may
+●not halt, 
+●not ever finish reading its input.   
+3. There exists no algorithm to minimize a PDA.  It is undecidable 
+whether a PDA is minimal.
+30

@@ -1,0 +1,499 @@
+PAGES: 34
+
+===== PAGE 1 =====
+Turing Machines
+Chapter 17
+
+===== PAGE 2 =====
+Languages and Machines
+SD
+D
+Context-Free
+Languages
+Regular
+Languages
+reg exps
+FSMs
+cfgs        
+PDAs
+unrestricted grammars
+Turing Machines
+
+===== PAGE 3 =====
+SD Language
+Unrestricted 
+Grammar
+Turing  
+Machine
+L
+Accepts
+Grammars, SD Languages, and Turing Machines
+
+===== PAGE 4 =====
+Turing Machines
+Can we come up with a new kind of automaton that 
+has two properties:
+●powerful enough to describe all computable things
+unlike FSMs and PDAs.
+●simple enough that we can reason formally about it
+like FSMs and PDAs,
+unlike real computers.
+
+===== PAGE 5 =====
+Turing Machines
+At each step, the machine must:
+●choose its next state, 
+●write on the current square, and
+●move left or right.
+-
+- Tape
+is unbounded
+- non-blance part
+is finite
+
+===== PAGE 6 =====
+A Formal Definition
+A Turing machine M is a sixtuple (K, S, G, d, s, H):
+●K is a finite set of states;
+●S is the input alphabet, which does not contain !;
+●G is the tape alphabet, which must contain ! and have S as a 
+subset.  
+●s Î K is the initial state;
+●H Í K is the set of halting states;
+●d is the transition function:
+(K - H)          ´ G
+to              K
+´
+G
+´
+{®, ¬}
+non-halting   ´ tape
+state ´ tape    ´
+action 
+state              char
+char
+(R or L)
+~
+Theeting
+J: (4
+-H)xT kxNx(5 , -)
+-
+(deterministic)
+e
+
+===== PAGE 7 =====
+Notes on the Definition
+1. The input tape is infinite in both directions.
+2. d is a function, not a relation.  So this is a definition for 
+deterministic Turing machines.
+3. d must be defined for all (state, input) pairs unless the state 
+is a halting state.
+4. Turing machines do not necessarily halt (unlike FSM's and  
+PDAs).  Why?  To halt, they must enter a halting state.  
+Otherwise they loop.
+5. Turing machines generate output so they can compute 
+functions.
+
+===== PAGE 8 =====
+An Example
+M takes as input a string in the language:
+{aibj, 0 £ j £ i}, 
+and adds b’s as required to make the number of b’s equal the 
+number of a’s.  
+The input to M will look like this:
+The output should be:
+
+===== PAGE 9 =====
+The Details
+K = {1, 2, 3, 4, 5, 6}, S = {a, b}, G = {a, b, !, $, #}, 
+s = 1, H = {6}, d =
+
+===== PAGE 10 =====
+Halting
+●A DFSM M, on input w, is guaranteed to halt in |w| steps.
+●A PDA M, on input w, is not guaranteed to halt.  To see 
+why, consider again M =
+But there exists an algorithm to construct an equivalent PDA 
+M¢ that is guaranteed to halt.
+A TM M, on input w, is not guaranteed to halt. And there exists 
+no algorithm to construct one that is guaranteed to do so.
+
+===== PAGE 11 =====
+Formalizing the Operation
+A configuration of a Turing machine 
+M = (K, S, G, s, H) is an element of:
+K     ´
+((G- {!}) G*) È {e}   ´
+G
+´
+(G* (G- {!}))  È {e}
+state
+up   
+scanned
+after
+to scanned
+square              scanned 
+square
+square
+-
+-
+blokklet---
+(s, an , b
+, xxc)
+a
+S
+
+===== PAGE 12 =====
+Example Configurations
+(1)
+(q, ab, b, b)
+=
+(q, abbb)
+(2)
+(q, e, !, aabb)
+=
+(q, !aabb)   
+Initial configuration is (s, !w).
+(2 , 224a)
+(2 , 242)
+-
+Itirputul
+-
+#
+S
+
+===== PAGE 13 =====
+Yields
+(q1, w1) |-M (q2, w2) iff (q2, w2) is derivable, via d, in one step.
+For any TM M, let |-M* be the reflexive, transitive closure of |-M.
+Configuration C1 yields configuration C2 if: C1 |-M* C2.
+A path through M is a sequence of configurations C0, C1, …, Cn
+for some n ³ 0 such that C0 is the initial configuration and:
+C0 |-M C1 |-M C2 |-M … |-M Cn.
+A computation by M is a path that halts.
+If a computation is of length n or has n steps, we write:
+C0 |-Mn Cn
+
+===== PAGE 14 =====
+A Notation for Turing Machines
+(1) Define some basic machines
+●Symbol writing machines
+For each x Î G, define Mx, written just x, to be a machine 
+that writes x, then halts.
+●Head moving machines
+R:
+for each x Î G, d(s, x) = (s, x, ®)
+L:
+for each x Î G, d(s, x) = (s, x, ¬)
+●Machines that simply halt: 
+h, 
+which simply halts.  
+n, 
+which halts and rejects.
+y, 
+which halts and accepts.
+
+===== PAGE 15 =====
+Next we need to describe how to:
+●Check the tape and branch based on what character 
+we see, and 
+●Combine the basic machines to form larger ones.
+To do this, we need two forms:
+●M1M2
+• Begin in start state of M1, run M1 until halts, begin 
+M2 in start state, run M2 until halts, then halt. If either 
+fails to halt, then M1M2 fails to halt.
+●M1
+M2
+• The same, except that <condition> is checked to 
+move from M1 to M2.
+Checking Inputs and Combining Machines
+<condition>
+
+===== PAGE 16 =====
+A Notation for Turing Machines, Cont'd
+Example:
+>M1
+a
+M2
+b
+M3
+●Start in the start state of M1. (“>” marks the beginning) 
+●Compute until M1 reaches a halt state.
+●Examine the tape and take the appropriate transition.
+●Start in the start state of the next machine, etc.
+●Halt if any component reaches a halt state and has no place 
+to go.
+●If any component fails to halt, then the entire machine may 
+fail to halt.
+
+===== PAGE 17 =====
+a
+M1
+M2
+becomes
+M1
+a, b
+M2
+b
+M1
+all elems of G M2
+becomes
+M1
+M2
+or
+M1M2
+Variables
+M1
+all elems of G M2
+becomes
+M1
+x ¬ ¬a
+M2
+except a
+and x takes on the value of 
+the current square
+M1
+a, b
+M2
+becomes
+M1
+x ¬ a, b
+M2
+and x takes on the value of 
+the current square
+M1
+x = y
+M2
+if x = y then take the transition
+e.g.,    > x ¬ ¬!
+Rx
+if the current square is not blank, go right and copy it.
+Shorthands
+
+===== PAGE 18 =====
+Some Useful Machines
+Find the first blank square to 
+the right of the current square.
+Find the first blank square to 
+the left of the current square.
+Find the first nonblank square to 
+the right of the current square.
+Find the first nonblank square to 
+the left of the current square 
+R!
+L¬!
+R¬!
+L!
+
+===== PAGE 19 =====
+More Useful Machines
+La
+Find the first occurrence of a to 
+the left of the current square.
+Ra,b
+Find the first occurrence of a or b
+to the right of the current square.
+La,b
+a
+M1
+Find the first occurrence of a or b
+to the left of the current square, 
+b
+then go to M1 if the detected
+character is a; go to M2 if the 
+M2
+detected character is b.
+Lx¬a,b
+Find the first occurrence of a or b
+to the left of the current square 
+and set x to the value found.
+Lx¬a,bRx
+Find the first occurrence of a or b
+to the left of the current square, 
+set x to the value found, move one 
+square to the right, and write x (a or b).
+
+===== PAGE 20 =====
+An Example
+Input:  
+!w
+w Î {1}*
+Output:
+!w3
+Example: 
+!111!!!!!!!!!!!!!!
+
+===== PAGE 21 =====
+A Shifting Machine S¬
+Input:  
+!u!w!
+Output:
+!uw!
+Example:   
+!ba!abba!!!!!!!!!!!!
+
+===== PAGE 22 =====
+Turing Machines as Language Recognizers
+Convention:  We will write the input on the tape as:
+!w!, w contains no !’s
+The initial configuration of M will then be:
+(s, !w)
+Let M = (K, S, G, d, s, {y, n}). 
+●M accepts a string w iff (s, !w) |-M*  (y, w¢) for some 
+string w¢.
+●M rejects a string w iff (s, !w) |-M*  (n, w¢) for some 
+string w¢.
+
+===== PAGE 23 =====
+Turing Machines as Language Recognizers
+M decides a language L Í S* iff:
+For any string w Î S* it is true that:
+if w Î L then M accepts w, and
+if w Ï L then M rejects w.
+A language L is decidable iff there is a Turing machine M
+that decides it.  In this case, we will say that L is in D.
+
+===== PAGE 24 =====
+A Deciding Example
+AnBnCn = {anbncn : n ³ 0}
+Example: !aabbcc!!!!!!!!!
+Example:  !aaccb!!!!!!!!!
+
+===== PAGE 25 =====
+Another Deciding Example
+WcW = {wcw : w Î {a, b}*}
+Example: !abbcabb!!! 
+Example:  !acabb!!!
+
+===== PAGE 26 =====
+Semideciding a Language
+Let SM be the input alphabet to a TM M.  Let L Í SM*.  
+M semidecides L iff, for any string w Î SM*:
+●w Î L ® M accepts w
+●w Ï L ® M does not accept w.  
+M may either: 
+reject or 
+fail to halt.
+A language L is semidecidable iff there is a Turing 
+machine that semidecides it.  We define the set SD to 
+be the set of all semidecidable languages.  
+
+===== PAGE 27 =====
+Example of Semideciding
+Let L = b*a(a È b)*
+We can build M to semidecide L:
+1. Loop
+1.1 Move one square to the right.  If the character under  
+the read head is an a, halt and accept.
+In our macro language, M is:
+
+===== PAGE 28 =====
+Example of Semideciding
+L = b*a(a È b)*.   We can also decide L:
+Loop:
+1.1 Move one square to the right.  
+1.2 If the character under the read/write head is 
+an a, halt and accept.  
+1.3 If it is !, halt and reject.
+In our macro language, M is:
+
+===== PAGE 29 =====
+Computing Functions
+Let M = (K, S, G, d, s, {h}).  Its initial configuration is (s, !w).
+Define M(w) = z
+iff   (s, !w) |-M*  (h, !z).  
+Let S¢ Í S be M’s output alphabet (i.e., the set of symbols that 
+M may leave on its tape when it halts)  
+Let f be any function from S* to S¢*.  
+M computes f
+iff   for all w Î S*, M(w) = f(w).
+A function f is recursive or computable  iff   there is a Turing 
+machine M that computes it.
+(Note that M always halts.)
+
+===== PAGE 30 =====
+Example of Computing a Function
+Let S = {a, b}.  Let f(w) = ww.
+Input: !w!!!!!!
+Output: !ww!
+Define the copy machine C:  
+!w!!!!!!
+à
+!w!w!
+Remember the S¬ machine:
+!u!w!
+à
+!uw!
+Then the machine to compute f is just      >C S¬ L!
+
+===== PAGE 31 =====
+Computing Numeric Functions
+For any positive integer k, valuek(n) returns the nonnegative 
+integer that is encoded, base k, by the string n.  
+For example:
+●value2(101) = 5.
+●value8(101) = 65.  
+TM M computes a function f from ℕm to ℕiff, for some k:
+valuek(M(n1;n2;…nm)) = f(valuek(n1), … valuek(nm)).
+
+===== PAGE 32 =====
+Computing Numeric Functions
+Example:  succ(n) = n + 1
+We will represent n in binary.  So n Î 0 È 1{0, 1}*
+Input: !n!!!!!!
+Output: !n+1!
+!1111!!!!
+Output: !10000!
+
+===== PAGE 33 =====
+Not All Functions Are Computable
+Let T be the set of all TMs that:
+●Have tape alphabet G = {!, 1}, and
+●Halt on a blank tape.
+Define the busy beaver functions S(n) and S(n):
+●S(n): the maximum number of steps that are executed by any element of 
+T with n-nonhalting states, when started on a blank tape, before it halts. 
+●S(n): the maximum number of 1’s left on the tape by any element 
+of T with n-nonhalting states, when it halts. 
+n
+S(n)
+S(n)
+1
+1
+1
+2
+6
+4
+3
+21
+6
+4
+107
+13
+5
+³ 47,176,870
+4098
+6
+³ 3×101730
+³ 1.29×10865
+
+===== PAGE 34 =====
+Why Are We Working with Our Hands 
+Tied Behind Our Backs?
+Turing machines
+Are more powerful than any of
+the other formalisms we have
+studied so far.
+J
+Turing machines
+Are a lot harder to work with than
+all the real computers we have
+available.
+L
+Why bother?
+The very simplicity that makes it hard to program Turing machines 
+makes it possible to reason formally about what they can do.  If we 
+can, once, show that anything a real computer can do can be done 
+(albeit clumsily) on a Turing machine, then we have a way to 
+reason about what real computers can do.

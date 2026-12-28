@@ -1,0 +1,70 @@
+PAGES: 8
+
+===== PAGE 1 =====
+Chapter 5
+Finite State Machines
+Transducers
+1
+
+===== PAGE 2 =====
+Deterministic Finite State Transducers
+A Moore machine M = (K, S, O, d, D, s, A), where:
+●K is a finite set of states
+●S is an input alphabet
+●O is an output alphabet
+●s Î K is the initial state
+●A Í K is the set of accepting states, 
+●d is the transition function from K ´ S to K, 
+●D is the output function from K to O*.
+M outputs each time it lands in a state.
+A Moore machine M computes a function f(w) iff, when it 
+reads the input string w, its output sequence is f(w). 
+2
+I
+
+===== PAGE 3 =====
+A Simple US Traffic Light Controller
+3
+
+===== PAGE 4 =====
+Deterministic Finite State Transducers 
+A Mealy machine M = (K, S, O, d, s, A), where:
+●K is a finite set of states
+●S is an input alphabet
+●O is an output alphabet
+●s Î K is the initial state
+●A Í K is the set of accepting states
+●d is the transition function from K ´ S to K ´ O*
+M outputs each time it takes a transition.
+A Mealy machine M computes a function f(w) iff, when it 
+reads the input string w, its output sequence is f(w).
+4
+①
+
+===== PAGE 5 =====
+An Odd Parity Generator
+After every four bits, output a fifth bit such that 
+each group of four bits has odd parity. 
+0 0 1 0     1 1 0 0     0 0 0 0     1 1 1 1
+input / output
+5
+&
+#
+ever
+odd
+-
+
+===== PAGE 6 =====
+0
+5
+1 2 3 4 5 6 7 8 9 0
+A Bar Code Scanner
+6
+
+===== PAGE 7 =====
+A Bar Code Scanner
+7
+
+===== PAGE 8 =====
+English Morphology
+8

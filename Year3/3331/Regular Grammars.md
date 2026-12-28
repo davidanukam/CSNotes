@@ -1,80 +1,123 @@
+# Regular Grammars
+
 ## Grammars
 
-- Grammars are rewriting systems (that produce strings)
-- **Non-terminals** will do the work (Upper case)
-- **Terminals** form the final strings (Lower case)
+- Grammars are **rewriting systems** that produce strings
+- **Non-terminals** do the work. The lecture writes them in upper case
+- **Terminals** form the final strings. The lecture writes them in lower case
 
 E.g.
 
-$S \rightarrow Sa$
+$S \rightarrow Sa$  
 $S \rightarrow \epsilon$
 
-1. Non-terminal: S
-2. Terminal: a
+1. Non-terminal: $S$
+2. Terminal: $a$
 
-A Grammar G is a quadruple of the form (V, $\Sigma$, R, S)
-- **V** is the rule alphabet (it contains the Non-terminals and Terminals)
-- $\Sigma$ is the set of terminals which is a subset of **V**
-- **R** has a finite set of **rules** of the form: $X \rightarrow Y, X Y \in V^{*}$ where **X** can be rewritten as **y**
-- $S \in V - \Sigma$ which just means that it is the **start symbol**.
+A **grammar** $G$ is a quadruple $(V, \Sigma, R, S)$:
 
-## How to Derive Strings
+- $V$ is the rule alphabet, which contains the non-terminals and the terminals
+- $\Sigma$, the set of terminals, is a subset of $V$
+- $R$ is a finite set of **rules** of the form $X \rightarrow Y$, with $X, Y \in V^{*}$. $X$ can be rewritten as $Y$
+- $S \in V - \Sigma$ is the **start symbol**
 
-Start with **S** and then apply rules (rewrite left hand side with the right hand side) until you have ONLY **terminals**.
+### How to Derive Strings
 
-$S \overset{1}{\Rightarrow} Sa \overset{1}{\Rightarrow} Saa \overset{1}{\Rightarrow} Saaa \overset{2}{\Rightarrow} aaa$
+Start with $S$ and apply rules, rewriting the left-hand side by the right-hand side, until only terminals remain.
 
-In a Regular Grammar, all rules in **R** must:
-- Have a left hand side that is a **single nonterminal**
-- Have a right hand side that is:
-	- $\epsilon$ or
-	- a **single terminal** or
-	- a **single terminal** followed by a **single nonterminal**
+$$
+S \overset{1}{\Rightarrow} Sa \overset{1}{\Rightarrow} Saa \overset{1}{\Rightarrow} Saaa \overset{2}{\Rightarrow} aaa
+$$
 
-Legal: $S \rightarrow a, S \rightarrow \epsilon, \ \text{and} \ T \rightarrow aS$
+## Regular Grammars
 
-Not Legal: $S \rightarrow aSa \ \text{and} \ aSa \rightarrow T$
+In a **regular grammar**, every rule in $R$ must:
 
-The **language** defined by a grammar: all terminal strings that can be obtained starting from S and applying the rules.
+- have a left-hand side that is a single non-terminal
+- have a right-hand side that is:
+	- $\epsilon$, or
+	- a single terminal, or
+	- a single terminal followed by a single non-terminal
+
+Legal: $S \rightarrow a$, $S \rightarrow \epsilon$, and $T \rightarrow aS$
+
+Not legal: $S \rightarrow aSa$ and $aSa \rightarrow T$
+
+The **language** defined by a grammar is the set of all terminal strings that can be obtained by starting from $S$ and applying the rules.
 
 ## Regular Grammar Example
 
 ![RegularGrammarExample](assets/RegularGrammarExample.png)
 
-> Note $S \rightarrow \epsilon$ is a part of the Grammar because the empty string has a length of 0, which is even.
+$S \rightarrow \epsilon$ is in the grammar because the empty string has length 0, which is even.
 
-Also notice that in **FSA**, when $S$ (state) goes to $T$ (another state) by $a$, you have the Grammar rule: $S \rightarrow aT$
+An FSM transition from state $S$ to state $T$ on $a$ becomes the grammar rule $S \rightarrow aT$.
 
-The reason $T \rightarrow a$ and $T \rightarrow b$ is because from State $T$ (a string of odd length) to successfully end the string (go to an accepting state), you need to add either an $a$ or a $b$ to make it even.
+$T \rightarrow a$ and $T \rightarrow b$ exist because $T$ means the string so far has odd length, and one more $a$ or $b$ finishes an even-length string. State $S$ is accepting, so after an even-length string the grammar can stop with $S \rightarrow \epsilon$. Reading another $a$ or $b$ from $S$ goes to $T$ instead, which is why the grammar has $S \rightarrow aT$ and $S \rightarrow bT$ rather than $S \rightarrow a$ and $S \rightarrow b$.
 
-However when at State $S$, the accepting state, if you add just an $a$ or a $b$, then you won't be at an accepting state (you would have a string of odd length). That's why $S \rightarrow a$ and $S \rightarrow b$ and not a part of the Grammar.
+## Regular Languages and Regular Grammars
 
-## Some More Examples
+**Theorem:** The class of languages that can be defined with regular grammars is exactly the regular languages.
+
+**Proof:** By two constructions.
+
+### Regular Grammar to FSM
+
+`grammartofsm`($G = (V, \Sigma, R, S)$) builds an NDFSM $M$:
+
+1. Create in $M$ a separate state for each non-terminal in $V$
+2. The start state is the state corresponding to $S$
+3. If any rule in $R$ has the form $X \rightarrow a$ for some $a \in \Sigma$, create a new state labelled $\#$
+4. For each rule of the form $X \rightarrow aY$, add a transition from $X$ to $Y$ labelled $a$
+5. For each rule of the form $X \rightarrow a$, add a transition from $X$ to $\#$ labelled $a$
+6. For each rule of the form $X \rightarrow \epsilon$, mark state $X$ as accepting
+7. Mark state $\#$ as accepting
+
+The result can be nondeterministic. Rules $S \rightarrow aS$ and $S \rightarrow aB$ both leave $S$ on $a$, so $M$ can stay in $S$ or move to $B$.
+
+### FSM to Regular Grammar
+
+The other direction is similar. Each state becomes a non-terminal. A transition $q \xrightarrow{a} p$ becomes the rule $q \rightarrow ap$. An accepting state $q$ also gets the rule $q \rightarrow \epsilon$. If a rule of the form $X \rightarrow a$ was used to reach the extra state $\#$, the corresponding grammar rule is just $X \rightarrow a$.
+
+## Strings that End with aaaa
+
+$$
+L = \{w \in \{a, b\}^{*} : w \text{ ends with the pattern } aaaa\}
+$$
+
+Grammar:
+
+$$
+\begin{align*}
+S &\rightarrow aS \\
+S &\rightarrow bS \\
+S &\rightarrow aB \\
+B &\rightarrow aC \\
+C &\rightarrow aD \\
+D &\rightarrow a
+\end{align*}
+$$
 
 ![StringsThatEndWithAAAA](assets/StringsThatEndWithAAAA.png)
 
+`grammartofsm` makes a state for $S$, $B$, $C$, and $D$, plus the extra accepting state $\#$ because $D \rightarrow a$. From $S$, an $a$ can either stay in $S$ or start the suffix in $B$. $S \rightarrow bS$ is the $b$ loop on the start state. The machine drawn on the slide has no $b$ edges out of $B$, $C$, or $D$: a $b$ in the middle of a candidate suffix fails that guess. Another copy of the same language can restart from $S$ on a later $a$.
+
+## One Character Missing
+
 ![OneCharacterMissingExample](assets/OneCharacterMissingExample.png)
+
+This grammar is over $\{a, b, c\}$. $S$ can start a string that never uses one of the three letters:
+
+- $A$ never reads $a$, so strings that reach $A$ are missing $a$
+- $B$ never reads $b$
+- $C$ never reads $c$
+
+$S$, $A$, $B$, and $C$ all have $\epsilon$ rules, so all four states are accepting. The empty string is missing every character.
+
 ## Conversions
 
 ![CompleteConversionMap](assets/CompleteConversionMap.png)
 
-This is arguably the **most important part** of this chapter or unit or section, or whatever. So summary time!
+Regular grammars and NDFSMs convert into each other, as `grammartofsm` just showed. Thompson's construction turns a regular expression into an NDFSM, and ripping states turns an NDFSM back into a regular expression.
 
-## Summary
-
-Given a **Regular Grammar** you can kind of see exactly what the NDFSM will look like.
-
-Given a **Regular Expression**, you can make the NDFSM by using Thompson Construction (Take the expression, break it down into sets: L(a) = $\lbrace{a\rbrace}$, L(a*) = $\lbrace{a\rbrace}^{*}$, etc. and then use the building blocks). 
-
-Now, to make the DFSM you need to first create the **Epsilon Closure** of every state:
-
-eps($q_i$) = $\lbrace{q_{i}\rbrace} \ \cup \ \lbrace{p_{1} : p_{1} \ \text{is a state that can be reached by} \ \epsilon \ \text{from} \ q_{i} \rbrace} \ \cup \ \lbrace{p_{2} : p_{2} \ \text{is a state that can be reached by} \ \epsilon \ \text{from} \ p_{1} \rbrace}$, and so on
-
-From there you can start from the first state, add it to a set, and then add all the states in its epsilon closure to the same set. Then by once character in the alphabet (e.g. by $a$), you see where each state in the set goes to. For each one, you add it and its epsilon closure to the new set. Then you connect the sets with an arrow with a transition function equal to the character used to get there (e.g. $\lbrace{0, 1, 2, 3\rbrace} \overset{a}{\rightarrow} \lbrace{4, 5, 6\rbrace}$).
-
-Now we need to minimize the DFSM. To do so, we need to create two sets and use **Subset Construction**. Create one set for the **Accepting States** and one for the **Rejecting States**. Then you want to try and see which transition functions lead elements from one set to a different set:
-- {{1, 2, 3, 4, 5}, {6}} ({1, 2, 3, 4, 5} are Rejecting and {6} is Accepting)
-- By $a$, 1 and 2 go to 6 but the others don't. So split: {{1, 2}, {3, 4, 5}, {6}}
-- Repeat this until each element in a subset behaves the same as the other elements in its subset (So 1 and 2 should behave the same, 3, 4, and 5 should behave the same and 6 should behave the same)
-
-After, you can use the **equivalence classes** (basically the subsets used to make the Minimial DFSM) to create $\approx_{L}$ which is the **Regular Language**.
+The resulting NDFSM can be converted onward: subset construction gives a DFSM, minimization gives a minimal DFSM, and the equivalence classes of that machine are the regular language, written $\approx_L$ on the slide. Those later steps belong in the notes on FSMs and state minimization. The chapter's conversion map is the reminder that grammars, FSMs, and regular expressions all describe the same class.
