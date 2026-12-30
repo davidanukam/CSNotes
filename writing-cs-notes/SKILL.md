@@ -60,7 +60,8 @@ Use:
 
 - Tags work inside paragraphs, list items, headings, table cells and alerts. Open and close each tag in the same one.
 - Bold, italics, inline code and inline math can go inside a tag. Nest tags to combine them: `<hl-yellow><red>text</red></hl-yellow>`.
-- Use color sparingly and give each color a consistent meaning within a note, such as green for correct and red for wrong. Do not rely on color alone to carry meaning, because GitHub readers do not see it.
+- Inside math, use the same color names: `\textcolor{red}{x}` colors part of a formula and `\colorbox{green}{2.1}` highlights it. The site treats the contents of `\colorbox` as math. Avoid hex codes, which do not adapt to the theme.
+- Use color sparingly and give each color a consistent meaning within a note, such as green for correct and red for wrong. Do not rely on color alone to carry meaning, because GitHub readers do not see the text colors.
 
 ## Screenshots
 

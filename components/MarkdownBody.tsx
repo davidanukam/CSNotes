@@ -1,11 +1,11 @@
 import type { Components, Options } from "react-markdown";
 import ReactMarkdown from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
-import rehypeKatex from "rehype-katex";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import { rehypeMathEscapes } from "@/lib/rehypeMathEscapes";
+import { rehypeThemedKatex } from "@/lib/rehypeThemedKatex";
 import { rehypeWrapMath } from "@/lib/rehypeWrapMath";
 import { remarkGithubAlerts } from "@/lib/remarkAlerts";
 import { remarkColors } from "@/lib/remarkColors";
@@ -18,7 +18,7 @@ const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkMath, remarkGi
 const rehypePlugins: Options["rehypePlugins"] = [
   rehypeSlug,
   rehypeMathEscapes,
-  rehypeKatex,
+  rehypeThemedKatex,
   rehypeWrapMath,
   [rehypeHighlight, { ignoreMissing: true }],
 ];

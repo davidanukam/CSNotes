@@ -27,7 +27,7 @@ Each word is a feature, valued by its count in the review. A weight is learned f
 Review: "Chicken shawarma was <hl-green>awesome</hl-green>, the food was <hl-blue>good</hl-blue>, but the service was <hl-red>terrible</hl-red>."
 
 $$
-z = 2.1 + 1.0 - 2.7 = 0.40 > 0
+z = \colorbox{green}{2.1} + \colorbox{blue}{1.0} - \colorbox{red}{2.7} = 0.40 > 0
 $$
 
 so the predicted label is 1. A second "terrible" adds another $-2.7$, and the score becomes $-2.30$, which is below 0, so the predicted label flips to 0.

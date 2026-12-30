@@ -1283,6 +1283,12 @@ html[data-theme="light"] {
   background: color-mix(in srgb, currentColor 14%, transparent);
   color: inherit;
 }
+
+/* Theme-aware \colorbox highlights inside formulas. */
+.markdown .katex .colorbox[style*="--md-"] {
+  border-radius: 4px;
+}
+
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 1rem);
