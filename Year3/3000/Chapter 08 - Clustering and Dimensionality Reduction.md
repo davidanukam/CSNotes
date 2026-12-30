@@ -207,12 +207,12 @@ $$
 The variance along this line is $1{,}597.1 / 9 = 177.45$. The second component is at a right angle, $v_2 = (-0.755,\ 0.656)$, and its variance is 3.31. The two original variances add to 180.77, and so do the two component variances.
 
 $$
-\frac{177.45}{180.77} = 98.2\%, \qquad \frac{3.31}{180.77} = 1.8\%
+\frac{177.45}{180.77} = 98.2\\\%, \qquad \frac{3.31}{180.77} = 1.8\\\%
 $$
 
 Drop the second component and one number per person keeps 98.2% of the variation. The scores on the two components have covariance 0. A new person is placed by the same formula, after subtracting the same mean.
 
-With three features, height, arm span and weight, two numbers keep $87.4\% + 11.6\% = 99.0\%$ of the variance. The third axis holds 1.0%.
+With three features, height, arm span and weight, two numbers keep $87.4\\\% + 11.6\\\% = 99.0\\\%$ of the variance. The third axis holds 1.0%.
 
 ### Digits
 

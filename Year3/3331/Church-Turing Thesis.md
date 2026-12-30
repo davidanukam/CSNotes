@@ -171,21 +171,21 @@ $Markovalgorithm(M, w) =$
 
 Markov algorithms are deterministic. The ordered list and the leftmost-match rule leave no choice.
 
-### A Markov algorithm for $A^nB^nC^n$
+### A Markov algorithm for AnBnCn
 
 The lecture gives this decider for $A^nB^nC^n = \{a^n b^n c^n : n \ge 0\}$:
 
-1. $\#a \rightarrow \%$
-2. $\#b \rightarrow \bullet\ Reject$
-3. $\#c \rightarrow \bullet\ Reject$
-4. $\%a \rightarrow a\%$
-5. $\%b \rightarrow ?$
-6. $\% \rightarrow \bullet\ Reject$
+1. $\\\#a \rightarrow \\\%$
+2. $\\\#b \rightarrow \bullet\ Reject$
+3. $\\\#c \rightarrow \bullet\ Reject$
+4. $\\\%a \rightarrow a\\\%$
+5. $\\\%b \rightarrow ?$
+6. $\\\% \rightarrow \bullet\ Reject$
 7. $?b \rightarrow b?$
 8. $?c \rightarrow \varepsilon$
 9. $? \rightarrow \bullet\ Reject$
-10. $\# \rightarrow \bullet\ Accept$
-11. $\varepsilon \rightarrow \#$
+10. $\\\# \rightarrow \bullet\ Accept$
+11. $\varepsilon \rightarrow \\\#$
 
 Rule 11 is last, so it fires only when nothing else matches. It plants a `#` at the front of the current string. After that, the machine tries to cancel one $a$, one $b$, and one $c$, then repeats.
 

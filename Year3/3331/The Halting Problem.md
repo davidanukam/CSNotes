@@ -22,7 +22,7 @@ A language $L$ is **semidecidable** (in **SD**) iff there is a Turing machine th
 
 Before we talk about complements of languages of machines, look at two examples from the lecture.
 
-For $A^nB^n = \{a^n b^n : n \ge 0\}$, the alphabet is $\{a, b\}^*$. The complement is the strings in $\{a, b\}^*$ that are not of that form: $abb$, $bab$, $a^n b^n$ with leftover letters, and so on.
+For $A^nB^n = \{a^n b^n : n \ge 0\}$, the alphabet is $\{a, b\}$. The complement is the strings in $\{a, b\}^*$ that are not of that form, such as $abb$, $bab$, and $aba$.
 
 For $\{\langle M, w \rangle : \text{TM } M \text{ halts on input string } w\}$, the strings are encodings. The alphabet of those encodings includes symbols such as `(`, `)`, `,`, `q`, `a`, `0`, `1`, and the punctuation of the machine description. A random string over that alphabet may fail to be a valid $\langle M, w \rangle$ pair at all.
 
@@ -157,7 +157,7 @@ On input $x$:
 
 ![TroubleMachine](assets/TroubleMachine.png)
 
-The picture is the same machine in the usual TM shorthand: copy the input with $C_\#$, hand $\langle x, x\rangle$ to $M_H$, loop on accept, halt on reject.
+The picture is the same machine in the usual TM shorthand: copy the input with $C_\\\#$, hand $\langle x, x\rangle$ to $M_H$, loop on accept, halt on reject.
 
 Now run $Trouble(\langle Trouble\rangle)$. This runs $M_H$ on $\langle Trouble, Trouble\rangle$, which decides the behavior of $Trouble$ on $\langle Trouble\rangle$. There are two possibilities:
 
@@ -189,7 +189,7 @@ $Trouble$ is built to disagree with the table on its own row. Any machine that c
 
 **Proof:** Let $L$ be any SD language. There exists a TM $M_L$ that semidecides it.
 
-The slide writes $H = \{\langle M\rangle, w : \text{TM } M \text{ halts on input string } w\}$. If $H$ were in D, then there would exist a TM $O$ that decides it. The $O$ is from **Oracle**.
+If $H$ were in D, then there would exist a TM $O$ that decides it. The $O$ is from **Oracle**.
 
 To decide whether $w$ is in $L(M_L)$:
 
@@ -204,7 +204,7 @@ M'(w:\ \text{string}) &= \\
 \end{align*}
 $$
 
-If $O$ says $M_L$ will halt, we can safely run $M_L$: it will either accept or reject, and we copy that answer. If $O$ says $M_L$ will not halt, we reject, because a semidecider only withholds acceptance by looping, and a looping run is a no.
+If $O$ says $M_L$ will halt, we can safely run $M_L$: it will either accept or reject, and we copy that answer. If $O$ says $M_L$ will not halt, we reject, because a semidecider only loops on strings outside its language.
 
 So, if $H$ were in D, all SD languages would be. We already know $H$ itself is in SD and not in D, so this collapse does not happen.
 
@@ -230,10 +230,10 @@ The first two steps turn printing-0 into a stand-in for halting. The next steps 
 
 The lecture closes with the nested picture and the usual tools:
 
-| Class | Example | How we get in | How we stay out of the next class |
+| Class | Example | Show a language is in | Show a language is out |
 | --- | --- | --- | --- |
 | Regular | $a^*b^*$ | regular expression, FSM | pumping, closure |
-| Context-free | $A^nB^n$ | CF grammar, PDA | pumping, closure |
+| Context-free | $A^nB^n$ | CF grammar, PDA, closure | pumping, closure |
 | D | $A^nB^nC^n$ | deciding TM | diagonalize |
 | SD | $H$ | semideciding TM | |
 

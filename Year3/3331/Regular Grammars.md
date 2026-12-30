@@ -8,11 +8,10 @@
 
 E.g.
 
-$S \rightarrow Sa$  
-$S \rightarrow \epsilon$
+1. $S \rightarrow Sa$
+2. $S \rightarrow \epsilon$
 
-1. Non-terminal: $S$
-2. Terminal: $a$
+$S$ is the non-terminal and $a$ is the terminal.
 
 A **grammar** $G$ is a quadruple $(V, \Sigma, R, S)$:
 
@@ -47,6 +46,13 @@ The **language** defined by a grammar is the set of all terminal strings that ca
 
 ## Regular Grammar Example
 
+For $L = \{w \in \{a, b\}^{*} : |w| \text{ is even}\}$:
+
+```text
+S → ε | aT | bT
+T → a | b | aS | bS
+```
+
 ![RegularGrammarExample](assets/RegularGrammarExample.png)
 
 $S \rightarrow \epsilon$ is in the grammar because the empty string has length 0, which is even.
@@ -67,17 +73,17 @@ $T \rightarrow a$ and $T \rightarrow b$ exist because $T$ means the string so fa
 
 1. Create in $M$ a separate state for each non-terminal in $V$
 2. The start state is the state corresponding to $S$
-3. If any rule in $R$ has the form $X \rightarrow a$ for some $a \in \Sigma$, create a new state labelled $\#$
+3. If any rule in $R$ has the form $X \rightarrow a$ for some $a \in \Sigma$, create a new state labelled $\\\#$
 4. For each rule of the form $X \rightarrow aY$, add a transition from $X$ to $Y$ labelled $a$
-5. For each rule of the form $X \rightarrow a$, add a transition from $X$ to $\#$ labelled $a$
+5. For each rule of the form $X \rightarrow a$, add a transition from $X$ to $\\\#$ labelled $a$
 6. For each rule of the form $X \rightarrow \epsilon$, mark state $X$ as accepting
-7. Mark state $\#$ as accepting
+7. Mark state $\\\#$ as accepting
 
 The result can be nondeterministic. Rules $S \rightarrow aS$ and $S \rightarrow aB$ both leave $S$ on $a$, so $M$ can stay in $S$ or move to $B$.
 
 ### FSM to Regular Grammar
 
-The other direction is similar. Each state becomes a non-terminal. A transition $q \xrightarrow{a} p$ becomes the rule $q \rightarrow ap$. An accepting state $q$ also gets the rule $q \rightarrow \epsilon$. If a rule of the form $X \rightarrow a$ was used to reach the extra state $\#$, the corresponding grammar rule is just $X \rightarrow a$.
+The other direction is similar. Each state becomes a non-terminal. A transition $q \xrightarrow{a} p$ becomes the rule $q \rightarrow ap$. An accepting state $q$ also gets the rule $q \rightarrow \epsilon$. The state for the start state becomes the start symbol. Optionally, a transition $q \xrightarrow{a} p$ into an accepting state $p$ can also be written as $q \rightarrow a$.
 
 ## Strings that End with aaaa
 
@@ -100,7 +106,7 @@ $$
 
 ![StringsThatEndWithAAAA](assets/StringsThatEndWithAAAA.png)
 
-`grammartofsm` makes a state for $S$, $B$, $C$, and $D$, plus the extra accepting state $\#$ because $D \rightarrow a$. From $S$, an $a$ can either stay in $S$ or start the suffix in $B$. $S \rightarrow bS$ is the $b$ loop on the start state. The machine drawn on the slide has no $b$ edges out of $B$, $C$, or $D$: a $b$ in the middle of a candidate suffix fails that guess. Another copy of the same language can restart from $S$ on a later $a$.
+`grammartofsm` makes a state for $S$, $B$, $C$, and $D$, plus the extra accepting state $\\\#$ because $D \rightarrow a$. From $S$, an $a$ can either stay in $S$ or start the suffix in $B$. $S \rightarrow bS$ is the $b$ loop on the start state. There are no $b$ edges out of $B$, $C$, or $D$, so a $b$ in the middle of a candidate suffix kills that path. The path that stayed in $S$ can still start a new guess on a later $a$.
 
 ## One Character Missing
 
@@ -120,4 +126,4 @@ $S$, $A$, $B$, and $C$ all have $\epsilon$ rules, so all four states are accepti
 
 Regular grammars and NDFSMs convert into each other, as `grammartofsm` just showed. Thompson's construction turns a regular expression into an NDFSM, and ripping states turns an NDFSM back into a regular expression.
 
-The resulting NDFSM can be converted onward: subset construction gives a DFSM, minimization gives a minimal DFSM, and the equivalence classes of that machine are the regular language, written $\approx_L$ on the slide. Those later steps belong in the notes on FSMs and state minimization. The chapter's conversion map is the reminder that grammars, FSMs, and regular expressions all describe the same class.
+Subset construction turns an NDFSM into a DFSM, and the $\equiv$ relation minimizes that DFSM. A minimal DFSM can also be built straight from a regular language using the equivalence classes of $\approx_L$. Those steps are in [Finite State Machines](Finite%20State%20Machines.md) and [State Minimization](State%20Minimization.md).

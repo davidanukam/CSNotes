@@ -415,7 +415,7 @@ The target is always multiplied by 4 before being applied to the program counter
 
 The next value of PC is `target × 4` combined with the upper 4 bits of the current PC:
 
-$$nPC = (PC\ \&\ 0xf0000000)\ |\ (target << 2)$$
+$$nPC = (PC\ \\\&\ 0xf0000000)\ |\ (target << 2)$$
 
 ![AddressingInstructionMemory](assets/AddressingInstructionMemory.png)
 

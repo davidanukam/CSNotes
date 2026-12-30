@@ -22,16 +22,14 @@ Those two are the membership questions. The rest of the lecture asks questions a
 
 We can answer the membership question by running an FSM.
 
-We must be careful. The lecture's NDFSM, with start state $q_0$, is:
+We must be careful. Take this NDFSM, which starts in $q_0$:
 
 | From | Read | To |
 | --- | --- | --- |
-| $q_0$ | $a$ | $q_0$ |
 | $q_0$ | $\epsilon$ | $q_1$ |
 | $q_0$ | $b$ | $q_2$ |
 | $q_1$ | $\epsilon$ | $q_0$ |
 | $q_2$ | $a, \epsilon$ | $q_1$ |
-| $q_2$ | $b$ | $q_2$ |
 
 There is an $\epsilon$-cycle $q_0 \rightarrow q_1 \rightarrow q_0$. A simulator that keeps following $\epsilon$-transitions without remembering where it has already been can loop forever on that cycle, even though the input string is finite. Membership is decidable only if the simulator itself is a decision procedure: it has to halt.
 
@@ -134,13 +132,7 @@ The procedure returns True when $L(M)$ **is** finite. Cycles mean infinite, so t
 ### Simulation
 
 1. $M' = ndfsmtodfsm(M)$.
-2. For each string $w$ in $\Sigma^{*}$ such that
-
-$$
-|K_{M'}| \leq |w| \leq 2 \cdot |K_{M'}| - 1
-$$
-
-   do:
+2. For each string $w$ in $\Sigma^{*}$ such that $|K_{M'}| \leq |w| \leq 2 \cdot |K_{M'}| - 1$ do:
 3. Run `decideFSM(M', w)`.
 4. If $M'$ accepts at least one such string, return False. Else return True.
 
@@ -253,7 +245,7 @@ These answer questions about languages defined by FSMs. Each one halts and retur
 | Question | Procedure |
 | --- | --- |
 | Given an FSM $M$ and a string $s$, is $s$ accepted by $M$? | `decideFSM(M, s)` |
-| Given a regular expression $\alpha$ and a string $w$, does $\alpha$ generate $w$? | `decideregex(\alpha, w)` |
+| Given a regular expression $\alpha$ and a string $w$, does $\alpha$ generate $w$? | `decideregex(α, w)` |
 | Given an FSM $M$, is $L(M)$ empty? | graph reachability, or simulate strings with $\|w\| < \|K\|$ |
 | Given an FSM $M$, is $L(M) = \Sigma_M^{*}$? | complement, then emptiness |
 | Given an FSM $M$, is $L(M)$ finite? | look for a useful cycle, or simulate the pumping window |

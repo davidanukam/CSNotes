@@ -181,7 +181,7 @@ A coin decides who gets the coupon. 2,000 customers, half loyal and half new, sp
 - No coupon: $500 \times 0.19 + 500 \times 0.09 = 140$ of 1,000, so 14%.
 - Coupon: $500 \times 0.20 + 500 \times 0.20 = 200$ of 1,000, so 20%.
 
-The effect is $20\% - 14\% = 6$ percentage points. Half the customers are loyal, with a 1 point effect, and half are new, with an 11 point effect: $(1 + 11) / 2 = 6$.
+The effect is $20\\\% - 14\\\% = 6$ percentage points. Half the customers are loyal, with a 1 point effect, and half are new, with an 11 point effect: $(1 + 11) / 2 = 6$.
 
 Randomization makes the two arms alike, including in variables you did not measure. The gap is then the coupon's effect.
 

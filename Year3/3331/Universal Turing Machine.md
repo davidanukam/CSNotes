@@ -48,10 +48,6 @@ Example: $(q000, a000, q110, a000, \rightarrow)$
 
 ## An Encoding Example
 
-![EncodingExample](assets/EncodingExample.png)
-
-The left table is $\delta$, and the right table is the encoding of each state and tape symbol. The string under those tables is $\langle M \rangle$.
-
 The lecture machine is $M = (\{s, q, h\}, \{a, b, c\}, \{\square, a, b, c\}, \delta, s, \{h\})$. There are 3 states, so $i = 2$, and 4 tape symbols, so $j = 2$.
 
 The representation table is:
@@ -70,12 +66,17 @@ The transitions are:
 - $(q, b) \rightarrow (q, b, \leftarrow)$
 - $(q, c) \rightarrow (h, a, \leftarrow)$
 
-The printed encoding is:
+The encoding is one string with those eight transitions in the same order:
 
-$$\langle M \rangle = (q00, a00, q01, a00, \rightarrow),\ (q00, a01, q00, a10, \rightarrow),\ (q00, a10, q01, a01, \leftarrow),\ (q00, a11, q01, a10, \leftarrow),\ (q01, a00, q00, a01, \rightarrow),\ (q01, a01, q01, a10, \rightarrow),\ (q01, a10, q01, a11, \leftarrow),\ (q01, a11, h11, a01, \leftarrow)$$
+```text
+<M> = (q00,a00,q01,a00,→), (q00,a01,q00,a10,→),
+      (q00,a10,q01,a01,←), (q00,a11,q01,a10,←),
+      (q01,a00,q00,a01,→), (q01,a01,q01,a10,→),
+      (q01,a10,q01,a10,←), (q01,a11,h10,a01,←)
+```
 
 > [!NOTE]
-> The representation table writes $h$ as $h10$. The last quintuple in the printed $\langle M \rangle$ writes $h11$ instead. Follow the table for the state encoding, and be ready for that last tuple to be written as $h10$ if you encode the machine yourself.
+> The slides have two typos in this encoding. They print `(q01,a10,q01,a11,←)` and `(q01,a11,h11,a01,←)`. The version above matches the transition table: $(q, b) \rightarrow (q, b, \leftarrow)$ writes $b = a10$, and $h$ is $h10$.
 
 ## Enumerating Turing Machines
 
@@ -146,9 +147,9 @@ After initialization, tape 1 holds $\langle w \rangle$ with the head on the firs
 
 Simulate the steps of $M$:
 1. Until $M$ would halt do:
-	1.1 Scan tape 2 for a quintuple that matches the (current state, input) pair.
-	1.2 Perform the associated action, by changing tapes 1 and 3. If necessary, extend the tape.
-	1.3 If no matching quintuple found, halt. Else loop.
+	1. Scan tape 2 for a quintuple that matches the (current state, input) pair.
+	2. Perform the associated action, by changing tapes 1 and 3. If necessary, extend the tape.
+	3. If no matching quintuple found, halt. Else loop.
 2. Report the same result $M$ would report.
 
 So $U$ is just looking up $M$'s next move in the encoded program, then updating the simulated tape and the simulated state. If $M$ would halt, $U$ reports the same accept, reject, or output that $M$ would have reported.

@@ -52,6 +52,7 @@ Use:
 - Tables for comparisons (metrics, losses, classifier families).
 - Fenced code blocks with a language tag (`python`, `cpp`, `bash`) when the course is about code. Keep the example short enough to read.
 - Inline math `$...$` and display math `$$...$$`.
+- For a literal `#`, `%` or `&` inside math, write `\\\#`, `\\\%` or `\\\&` (for example `$M\\\#$` or `$25\\\%$`). GitHub drops the backslash from `\#`, `\%` and `\&`. The site accepts both forms.
 
 ## Screenshots
 

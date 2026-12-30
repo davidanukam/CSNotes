@@ -13,7 +13,7 @@ The language picture is now four nested classes: regular languages inside contex
 
 So the context-free languages are a proper subset of D.
 
-A CFG can be converted to a PDA, and a PDA can be simulated by a Turing machine that always finishes. $A^nB^nC^n$ needs a machine that counts three blocks, which a stack cannot do, but a TM can. We already built that TM, and we also built a Markov algorithm for the same language.
+A CFG can be converted to a PDA, and a PDA can be simulated by a Turing machine that always finishes. $A^nB^nC^n$ needs a machine that counts three blocks, which a stack cannot do, but a TM can. We built that TM in [Turing Machines](Turing%20Machines.md).
 
 ## Languages That Look Obvious
 
@@ -35,7 +35,7 @@ But there are languages that are in SD but not in D:
 The lecture draws SD as a disk, D as a smaller disk inside it, $H$ in the leftover ring, and $\neg$SD as the gray outside. Three claims go with that picture:
 
 1. D is a subset of SD. In other words, every decidable language is also semidecidable.
-2. There exists at least one language that is in SD/D, the donut in the picture.
+2. There exists at least one language that is in $SD \setminus D$, the ring between the two disks.
 3. There exist languages that are not in SD. In other words, the gray area of the figure is not empty.
 
 ## Subset Relationships between D and SD
@@ -93,7 +93,7 @@ Then we could decide $L$. How? Run them together. One of the two languages conta
 
 If SD were closed under complement, every SD language would have both semideciders, so every SD language would also be in D. But we know that there is at least one language, $H$, that is in SD but not in D. Contradiction.
 
-The handwritten chain on the slide is the same argument:
+In short:
 
 $$L, \neg L \in SD \ \Rightarrow\ L \in D \ \Rightarrow\ \neg L \in D$$
 
@@ -123,7 +123,13 @@ $$L \in D \ \Leftrightarrow\ L, \neg L \in SD$$
 
 If $M_1$ accepts, then $w \in L$, so accept. If $M_2$ accepts, then $w \notin L$, so reject. The two machines cannot both accept, and they cannot both loop, because $w$ is in exactly one of $L$ and $\neg L$. Parallel here means dovetailing the two simulations so a loop on one side cannot freeze the other side.
 
-The slide marks the mixed cases as impossible: $L$ and $\neg L$ cannot both sit outside SD, and they cannot split across the D boundary in a way that leaves one in SD and the other outside. Either both are in SD, in which case $L$ is in D, or at least one of them is outside SD.
+So for any language $L$ and its complement $\neg L$:
+
+- Possible: both in D
+- Possible: one in $SD \setminus D$ and the other outside SD, like $H$ and $\neg H$
+- Possible: both outside SD
+- Impossible: both in $SD \setminus D$
+- Impossible: one in D and the other outside D
 
 ## A Language That Is Not in SD
 
@@ -161,7 +167,7 @@ A language is **Turing-enumerable** iff there is a Turing machine that enumerate
 
 ### Example of enumeration
 
-Consider a **printing** subroutine: $P$ is a Turing machine that enters state $p$ and then continues.
+Consider a **printing** subroutine: $P$ is a Turing machine that enters state $p$ and then halts. When $P$ is used inside a larger machine, control passes on to the next step.
 
 Let $L = a^*$. $M_1$ and $M_2$ both enumerate $L$:
 
@@ -171,11 +177,11 @@ $M_1$ is the machine $>PaR$, with a loop back to the print. It prints $\varepsil
 
 $$\varepsilon,\ a,\ aa,\ aaa,\ \ldots$$
 
-$M_2$ is a longer machine that prints, writes, walks, and prints again. The lecture’s trace is
+$M_2$ is $>PaP\square RaRaRaP\square P$, looping from the last $P$ back to the first $R$. Each pass writes three $a$s and prints, then erases the last $a$ and prints again. So it enumerates
 
 $$\varepsilon,\ a,\ aaa,\ aa,\ \ldots$$
 
-Same language, different order, and the tape may hold extra marks that the print step is allowed to ignore as long as the string being enumerated is the one the definition asks for. Enumeration does not require lexicographic order.
+Same language, different order. Enumeration does not require lexicographic order.
 
 ## SD and Turing Enumerable
 

@@ -263,11 +263,11 @@ So:
 
 English descriptions can look precise and still hide the membership question. The lecture’s square language is:
 
-$L=\{x\# y: x,y\in\{0,1,2,3,4,5,6,7,8,9\}^*\text{ and, when }x\text{ and }y\text{ are viewed as decimal numbers, }square(x)=y\}$
+$L=\{x\\\# y: x,y\in\{0,1,2,3,4,5,6,7,8,9\}^*\text{ and, when }x\text{ and }y\text{ are viewed as decimal numbers, }square(x)=y\}$
 
-- $3\#9$ and $12\#144$ are in L
-- $3\#8$, $12$, and $12\#12\#12$ are not in L
-- $\#$ is missing both numbers, so it is not in L either
+- $3\\\#9$ and $12\\\#144$ are in L
+- $3\\\#8$, $12$, and $12\\\#12\\\#12$ are not in L
+- $\\\#$ is missing both numbers, so it is not in L either
 
 The lecture also writes the empty language as $L=\{\}=\emptyset$, and the one-string language $L=\{\epsilon\}$.
 
@@ -648,10 +648,10 @@ L = { x * y = z such that integer_3 = int_1 x int_2 }. if int 1 times int 2 is n
 
 **Casting sorting as decision:** Transform sorting into examining a pair of lists.
 
-$L=\{w_1 \# w_2: \exists n\ge 1\ (w_1\text{ and }w_2\text{ are lists of }n\text{ integers, }w_2\text{ contains the same objects as }w_1,\text{ and }w_2\text{ is sorted})\}$
+$L=\{w_1 \\\# w_2: \exists n\ge 1\ (w_1\text{ and }w_2\text{ are lists of }n\text{ integers, }w_2\text{ contains the same objects as }w_1,\text{ and }w_2\text{ is sorted})\}$
 
-- $1,5,3,9,6\#1,3,5,6,9 \in L$
-- $1,5,3,9,6\#1,2,3,4,5,6,7 \notin L$
+- $1,5,3,9,6\\\#1,3,5,6,9 \in L$
+- $1,5,3,9,6\\\#1,2,3,4,5,6,7 \notin L$
 
 ### Traditional problems and language formulations are equivalent
 
@@ -672,7 +672,7 @@ The lecture hierarchy is nested:
 - **SD Languages:** Semi-Decidable Languages
 - **Turing Machines** sit across D and SD
 
-**Claim: Everything outside SD is impossible to say anything about it (Will be proved later)**
+For a language outside SD, no Turing machine can even semidecide it. We prove that such languages exist in [Decidable and Semidecidable Languages](Decidable%20and%20Semidecidable%20Languages.md).
 
 ![DiagramOfLanguagesAndMachines](assets/DiagramOfLanguagesAndMachines.png)
 
@@ -686,7 +686,7 @@ This FSM accepts strings of zero or more a’s followed by zero or more b’s, a
 
 The lecture then asks for an FSM that accepts $A^n B^n=\{a^n b^n: n\ge 0\}$ and does not draw one. An FSM has finite memory, so it cannot remember an arbitrary number of a’s in order to match the same number of b’s.
 
-A PDA can accept $A^n B^n$. It pushes an a for each a, then pops an a for each b. If the stack empties at the same time the input ends, the string is accepted. On `aaabb` the stack would still have unmatched a’s or extra b’s, so that string is rejected.
+A PDA can accept $A^n B^n$. It pushes an a for each a, then pops an a for each b. If the stack empties at the same time the input ends, the string is accepted. On `aaabb`, one a is left on the stack when the input ends, so that string is rejected.
 
 ![PushdownAutomataExample](assets/PushdownAutomataExample.png)
 
@@ -694,7 +694,7 @@ The PDA pushes a’s and then pops them against b’s, which is exactly the extr
 
 Another PDA language is **Bal**, the language of balanced parentheses.
 
-The lecture then tries a PDA for $A^n B^n C^n=\{a^n b^n c^n: n\ge 0\}$. A stack can match one pair of counts, so $A^n B^n C^n$ is the next language that leaves the PDA.
+Now try $A^n B^n C^n=\{a^n b^n c^n: n\ge 0\}$. Matching the b’s uses up the a’s on the stack, so nothing is left to match the c’s against. No PDA can accept this language.
 
 **Turing machines**
 - Turing machines have a tape that they can read and write stuff on by moving the head pointer (the arrow in this picture)
@@ -703,9 +703,11 @@ The lecture then tries a PDA for $A^n B^n C^n=\{a^n b^n c^n: n\ge 0\}$. A stack 
 
 The lecture tape for an $A^n B^n C^n$ machine holds the input symbols between blanks, and the finite-state controller can move the head and rewrite those cells.
 
-A Turing machine can accept $A^n B^n C^n$. It can also accept:
+A Turing machine can accept $A^n B^n C^n$. Even Turing machines have limits, though. Consider:
 
 $\{p: p\text{ is a Java program that halts on input }0\}$
+
+A Turing machine can run $p$ on 0 and accept if it halts. If $p$ keeps running, we never find out that it won't halt, so no machine can always answer yes or no.
 
 **Rule of Least Power:** Use the least powerful language suitable for the given problem.
 
@@ -719,7 +721,7 @@ If a finite-state machine is enough, we should use that instead of jumping to a 
 
 A grammar generates the strings of a language, and a machine accepts the strings of that language.
 
-The three computational issues on the last slide are:
+Three computational issues come up for every class of languages:
 
 - Decision procedures
 - Nondeterminism

@@ -14,8 +14,6 @@ A **decision problem** has yes-instances and no-instances. The matching **langua
 | Do TMs $M_a$ and $M_b$ accept the same languages? | $EqTMs = \{\langle M_a, M_b\rangle : L(M_a) = L(M_b)\}$ |
 | Is the language that TM $M$ accepts regular? | $TM_{REG} = \{\langle M\rangle : L(M) \text{ is regular}\}$ |
 
-Handwritten on that slide: answering the decision problem becomes solving the membership problem for the language, and the language contains those instances of which the answer is yes.
-
 ## Reduction
 
 A **reduction** is a way of turning one problem into another.
@@ -26,7 +24,7 @@ A **reduction** is a way of turning one problem into another.
 multiply(x, y) =
   1. answer := 0.
   2. For i := 1 to y do:
-       answer = sum(answer + x).
+       answer = sum(answer, x).
   3. Return answer.
 ```
 
@@ -66,8 +64,6 @@ $$
 
 If $L_1$ is not in D, then at least one antecedent is false. So if we actually built the reduction $L_1 \le L_2$, the false piece has to be "$L_2$ is in D." That is how a reduction shows undecidability: reduce a known hard language to the new one.
 
-"Harder" in the slides is allowed to mean equally hard. $H_\varepsilon$ will turn out to be as hard as $H$, even though the question looks smaller.
-
 ## Checklist for Writing a Reduction
 
 The slides give this checklist for showing that $L_2$ is not in D:
@@ -103,13 +99,13 @@ The slides write this as $L_1 \le_M L_2$.
 
 A mapping reduction is a special case of a Turing reduction. The composed machine is just $Oracle(f(x))$: map the instance, then hand it to the oracle. Sometimes that is not enough, and we need a Turing reduction that still computes after the oracle returns. The lecture's first examples are mapping reductions, and they still use the Turing-reduction proof style with $R$ and $C$.
 
-## $H_\varepsilon$
+## Hε: Halting on the Empty String
 
 $$
 H_\varepsilon = \{\langle M\rangle : \text{TM } M \text{ halts on } \varepsilon\}
 $$
 
-### $H_\varepsilon$ is in SD
+### Hε is in SD
 
 $T$ semidecides $H_\varepsilon$:
 
@@ -121,7 +117,7 @@ T(<M>) =
 
 $T$ accepts $\langle M\rangle$ exactly when $M$ halts on $\varepsilon$, so $T$ semidecides $H_\varepsilon$. If $M$ loops on $\varepsilon$, $T$ loops, which a semidecider is allowed to do.
 
-### $H_\varepsilon$ is not in D
+### Hε is not in D
 
 We reduce $H$ to $H_\varepsilon$.
 
@@ -140,34 +136,34 @@ R(<M, w>) =
   2. Return <M#>.
 ```
 
-If *Oracle* exists, $C = Oracle(R(\langle M, w\rangle))$ decides $H$. $C$ is correct: $M\#$ ignores its own input. It halts on everything or on nothing. So:
+If *Oracle* exists, $C = Oracle(R(\langle M, w\rangle))$ decides $H$. $C$ is correct: $M\\\#$ ignores its own input. It halts on everything or on nothing. So:
 
-- If $\langle M, w\rangle \in H$, then $M$ halts on $w$, so $M\#$ halts on everything. In particular, it halts on $\varepsilon$. *Oracle* accepts.
-- If $\langle M, w\rangle \notin H$, then $M$ does not halt on $w$, so $M\#$ halts on nothing and thus not on $\varepsilon$. *Oracle* rejects.
+- If $\langle M, w\rangle \in H$, then $M$ halts on $w$, so $M\\\#$ halts on everything. In particular, it halts on $\varepsilon$. *Oracle* accepts.
+- If $\langle M, w\rangle \notin H$, then $M$ does not halt on $w$, so $M\\\#$ halts on nothing and thus not on $\varepsilon$. *Oracle* rejects.
 
 But no machine that decides $H$ can exist, so neither does *Oracle*.
 
-### The block diagram of $C$
+### The block diagram of C
 
 The composed machine $C$ is the picture the lecture draws:
 
 ![HeReductionBlockDiagram](assets/HeReductionBlockDiagram.png)
 
-$C$ receives $\langle M, w\rangle$, $R$ builds $M\#$, and the oracle answers "Is $M\#$ in $H_\varepsilon$?" That answer is the answer to the original halting question.
+$C$ receives $\langle M, w\rangle$, $R$ builds $M\\\#$, and the oracle answers "Is $M\\\#$ in $H_\varepsilon$?" That answer is the answer to the original halting question.
 
-### $R$ as a Turing machine
+### R as a Turing machine
 
-$R$ has to construct $\langle M\#\rangle$ from $\langle M, w\rangle$. The lecture writes the constructed machine in macro form. Suppose $w = aba$. Then $M\#$ is:
+$R$ has to construct $\langle M\\\#\rangle$ from $\langle M, w\rangle$. The lecture writes the constructed machine in macro form. Suppose $w = aba$. Then $M\\\#$ is:
 
 ![HeMSharpConstruction](assets/HeMSharpConstruction.png)
 
-The machine starts by moving right, then loops while the current square is not blank. When it sees the blank, it goes down, writes $a$, moves right, writes $b$, moves right, writes $a$, moves left to the blank, and then starts $M$.
+The machine starts by moving right, then erases each square and moves right while the current square is not blank. When it sees the blank, it goes down, writes $a$, moves right, writes $b$, moves right, writes $a$, moves left to the blank, and then starts $M$.
 
 The construction procedure is mechanical:
 
-1. Write the erase/scan block: start, $>R$, loop on $\neg\square$, then $\square$ down.
+1. Write the erase/scan block: start, $>R$, on $\neg\square$ write $\square$ and loop back to $R$, then on $\square$ go down.
 2. For each character $x$ in $w$, write $x$, and if $x$ is not the last character, write $R$.
-3. Write $L\square M$.
+3. Write $L_\square M$.
 
 So $R$ can be implemented as a Turing machine. $C$ is correct, $H$ is undecidable, and therefore the oracle for $H_\varepsilon$ cannot exist.
 
@@ -181,13 +177,13 @@ The proof shows that $H_\varepsilon$ is "harder" than $H$. $H$ is also "harder" 
 
 For this reduction, the writeup needs the from/to languages, the description of $R$, the argument that $R$ is a TM, both correctness cases, and the conclusion that $H_\varepsilon$ is not in D.
 
-## $H_{ANY}$
+## H_ANY: Halting on Any String
 
 $$
 H_{ANY} = \{\langle M\rangle : \text{there exists at least one string on which TM } M \text{ halts}\}
 $$
 
-### $H_{ANY}$ is in SD
+### H_ANY is in SD
 
 Trying every string of $\Sigma^*$ one at a time until one halts fails. If the first string loops, the machine never reaches the later strings, even if one of those later strings would halt.
 
@@ -209,7 +205,7 @@ T(<M>) =
 
 $T$ accepts exactly when $M$ halts on at least one string, so $T$ semidecides $H_{ANY}$.
 
-### $H_{ANY}$ is not in D
+### H_ANY is not in D
 
 First reduction from $H$:
 
@@ -221,10 +217,10 @@ R(<M, w>) =
   2. Return <M#>.
 ```
 
-The only string on which $M\#$ can halt is $w$.
+The only string on which $M\\\#$ can halt is $w$.
 
-- If $\langle M, w\rangle \in H$, then $M$ halts on $w$, so $M\#$ halts on $w$. There is at least one string on which $M\#$ halts. *Oracle* accepts.
-- If $\langle M, w\rangle \notin H$, then $M$ does not halt on $w$, so neither does $M\#$. There is no string on which $M\#$ halts. *Oracle* rejects.
+- If $\langle M, w\rangle \in H$, then $M$ halts on $w$, so $M\\\#$ halts on $w$. There is at least one string on which $M\\\#$ halts. *Oracle* accepts.
+- If $\langle M, w\rangle \notin H$, then $M$ does not halt on $w$, so neither does $M\\\#$. There is no string on which $M\\\#$ halts. *Oracle* rejects.
 
 So an oracle for $H_{ANY}$ would decide $H$.
 
@@ -239,14 +235,14 @@ R(<M, w>) =
   2. Return <M#>.
 ```
 
-$M\#$ ignores its own input. It halts on everything or on nothing.
+$M\\\#$ ignores its own input. It halts on everything or on nothing.
 
-- If $\langle M, w\rangle \in H$, then $M\#$ halts on everything, so it halts on at least one string. *Oracle* accepts.
-- If $\langle M, w\rangle \notin H$, then $M\#$ halts on nothing. *Oracle* rejects.
+- If $\langle M, w\rangle \in H$, then $M\\\#$ halts on everything, so it halts on at least one string. *Oracle* accepts.
+- If $\langle M, w\rangle \notin H$, then $M\\\#$ halts on nothing. *Oracle* rejects.
 
 Either construction is enough. Both are implementable, and both make $C$ a decider for $H$ if the oracle exists.
 
-## $H_{ALL}$
+## H_ALL: Halting on All Strings
 
 $$
 H_{ALL} = \{\langle M\rangle : \text{TM } M \text{ halts on all inputs}\}
@@ -262,17 +258,17 @@ R(<M>) =
   2. Return <M#>.
 ```
 
-$M\#$ ignores its input and runs $M$ on the blank tape. It halts on everything or on nothing, depending on whether $M$ halts on $\varepsilon$.
+$M\\\#$ ignores its input and runs $M$ on the blank tape. It halts on everything or on nothing, depending on whether $M$ halts on $\varepsilon$.
 
-- If $\langle M\rangle \in H_\varepsilon$, then $M\#$ halts on all inputs. *Oracle* accepts.
-- If $\langle M\rangle \notin H_\varepsilon$, then $M\#$ halts on nothing. *Oracle* rejects.
+- If $\langle M\rangle \in H_\varepsilon$, then $M\\\#$ halts on all inputs. *Oracle* accepts.
+- If $\langle M\rangle \notin H_\varepsilon$, then $M\\\#$ halts on nothing. *Oracle* rejects.
 
 An oracle for $H_{ALL}$ would decide $H_\varepsilon$, and $H_\varepsilon$ is not in D.
 
-## The Membership Question $A$
+## The Membership Question A
 
 $$
-A = \{\langle M, w\rangle : M \text{ accepts } w\} = \{\langle M, w\rangle : w \in L(M)\}
+A = \{\langle M, w\rangle : M \text{ accepts } w\}
 $$
 
 $A$ is different from $H$, because $M$ can halt and reject. An alternative definition of $A$ is
@@ -293,14 +289,14 @@ R(<M, w>) =
   2. Return <M#, w>.
 ```
 
-$M\#$ accepts everything or nothing.
+$M\\\#$ accepts everything or nothing.
 
-- If $\langle M, w\rangle \in H$, then $M\#$ accepts everything, including $w$. *Oracle* accepts.
-- If $\langle M, w\rangle \notin H$, then $M\#$ gets stuck in step 1.3 and accepts nothing. *Oracle* rejects.
+- If $\langle M, w\rangle \in H$, then $M\\\#$ accepts everything, including $w$. *Oracle* accepts.
+- If $\langle M, w\rangle \notin H$, then $M\\\#$ gets stuck in step 1.3 and accepts nothing. *Oracle* rejects.
 
 An oracle that decides membership for TMs would decide halting.
 
-## $A_\varepsilon$, $A_{ANY}$, and $A_{ALL}$
+## Aε, A_ANY, and A_ALL
 
 The lecture states the acceptance versions and says the proofs match the halting versions.
 
@@ -339,10 +335,10 @@ R(<M>) =
   2. Return <M, M#>.
 ```
 
-$M\#$ accepts everything. So if $L(M) = L(M\#)$, then $M$ also accepts everything.
+$M\\\#$ accepts everything. So if $L(M) = L(M\\\#)$, then $M$ also accepts everything.
 
-- If $\langle M\rangle \in A_{ALL}$, then $L(M) = L(M\#)$. *Oracle* accepts.
-- If $\langle M\rangle \notin A_{ALL}$, then $L(M) \ne L(M\#)$. *Oracle* rejects.
+- If $\langle M\rangle \in A_{ALL}$, then $L(M) = L(M\\\#)$. *Oracle* accepts.
+- If $\langle M\rangle \notin A_{ALL}$, then $L(M) \ne L(M\\\#)$. *Oracle* rejects.
 
 An oracle for equality of TMs would decide $A_{ALL}$. This lecture concludes that EqTMs is not in D. The next lecture shows it is also not in SD.
 
@@ -354,7 +350,7 @@ $$
 L_2 = \{\langle M\rangle : M \text{ accepts no even length strings}\}.
 $$
 
-The natural $M\#$ is the same all-or-nothing machine:
+The natural $M\\\#$ is the same all-or-nothing machine:
 
 ```
 R(<M, w>) =
@@ -366,14 +362,14 @@ R(<M, w>) =
   2. Return <M#>.
 ```
 
-If $M$ halts on $w$, $M\#$ accepts everything, including even-length strings, so $\langle M\#\rangle \notin L_2$. If $M$ loops on $w$, $M\#$ accepts nothing, so $\langle M\#\rangle \in L_2$. Membership in $H$ and membership in $L_2$ are inverted, so this $R$ is not a mapping reduction. The fix is a Turing reduction that flips the oracle:
+If $M$ halts on $w$, $M\\\#$ accepts everything, including even-length strings, so $\langle M\\\#\rangle \notin L_2$. If $M$ loops on $w$, $M\\\#$ accepts nothing, so $\langle M\\\#\rangle \in L_2$. Membership in $H$ and membership in $L_2$ are inverted, so this $R$ is not a mapping reduction. The fix is a Turing reduction that flips the oracle:
 
 $$
 C(\langle M, w\rangle) = \neg Oracle(R(\langle M, w\rangle))
 $$
 
-- If $\langle M, w\rangle \in H$, $M\#$ accepts some even-length strings. *Oracle* rejects, so $C$ accepts.
-- If $\langle M, w\rangle \notin H$, $M\#$ accepts no even-length strings. *Oracle* accepts, so $C$ rejects.
+- If $\langle M, w\rangle \in H$, $M\\\#$ accepts some even-length strings. *Oracle* rejects, so $C$ accepts.
+- If $\langle M, w\rangle \notin H$, $M\\\#$ accepts no even-length strings. *Oracle* accepts, so $C$ rejects.
 
 Flipping is allowed because the oracle is a decider. A later lecture has to be careful with this, because a semidecider cannot be flipped.
 

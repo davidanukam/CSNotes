@@ -162,9 +162,9 @@ Tree 1 starts at Gini 0.500. The links question drops the weighted Gini to 0.167
 Average each feature across the trees, so every tree counts the same:
 
 $$
-\frac{67 + 56 + 0}{3} = 41\% \text{ links}, \quad
-\frac{33 + 44 + 36}{3} = 38\% \text{ marks}, \quad
-\frac{0 + 0 + 64}{3} = 21\% \text{ known sender}
+\frac{67 + 56 + 0}{3} = 41\\\% \text{ links}, \quad
+\frac{33 + 44 + 36}{3} = 38\\\% \text{ marks}, \quad
+\frac{0 + 0 + 64}{3} = 21\\\% \text{ known sender}
 $$
 
 Importance is computed after the forest is grown. Predictions never use it. It shows which features the forest uses. It does not show that a feature causes the label.

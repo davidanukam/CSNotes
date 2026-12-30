@@ -90,8 +90,8 @@ So besides the ordinary tape symbols, M' can write tuples like $(\square, 1, \sq
 The operation of M':
 1. Set up the multitrack tape.
 2. Simulate the computation of M until (if) M would halt:
-	2.1 Scan left and store in the state the k-tuple of characters under the read heads. Move back right.
-	2.2 Scan left and update each track as required by the transitions of M. If necessary, subdivide a new square into tracks. Move back right.
+	1. Scan left and store in the state the k-tuple of characters under the read heads. Move back right.
+	2. Scan left and update each track as required by the transitions of M. If necessary, subdivide a new square into tracks. Move back right.
 3. When M would halt, reformat the tape to throw away all but track 1, position the head correctly, then go to M's halt state.
 
 ### How Many Steps Does M' Take?
@@ -229,6 +229,8 @@ This is **iterative deepening**: depth-first search with a depth limit, then res
 
 ![IterativeDeepening](assets/IterativeDeepening.png)
 
+Each node is a configuration and each edge is one possible move. Every pass explores all of the paths down to the current depth limit, and the next pass goes one level deeper.
+
 ### Simulation
 
 M' uses three tapes:
@@ -292,15 +294,15 @@ The words have to be delimited because there is no bound on their length:
 1. Move the input string to tape 6.
 2. Initialize the program counter (tape 2) to 0.
 3. Loop:
-	3.1 Starting at the left of the nonblank portion of tape 1, scan right looking for an index that matches the contents of tape 2 (the program counter).
-	3.2 Copy the operation code to tape 5.
-	3.3 Copy the address to tape 3.
-	3.4 Add 1 to the value on tape 2.
-	3.5 Starting at the left again, scan right looking for the address stored on tape 3.
-	3.6 If the operation is Load, copy the operand to tape 4.
-	3.7 If the operation is Add, add the operand to the value on tape 4.
-	3.8 If the operation is Jump, copy the value on tape 3 to tape 2.
-	3.9 And so forth for the other operations.
+	1. Starting at the left of the nonblank portion of tape 1, scan right looking for an index that matches the contents of tape 2 (the program counter).
+	2. Copy the operation code to tape 5.
+	3. Copy the address to tape 3.
+	4. Add 1 to the value on tape 2.
+	5. Starting at the left again, scan right looking for the address stored on tape 3.
+	6. If the operation is Load, copy the operand to tape 4.
+	7. If the operation is Add, add the operand to the value on tape 4.
+	8. If the operation is Jump, copy the value on tape 3 to tape 2.
+	9. And so forth for the other operations.
 
 ## Alternative TM Definitions
 
@@ -346,10 +348,10 @@ Could we have gotten the power of a TM's tape just with **one** stack? **Nope**.
 
 ![TwoStackSimulationOfPDA](assets/TwoStackSimulationOfPDA.png)
 
-Stack 1 holds the tape to the **left** of the head, with the square next to the head on top. Stack 2 holds the **scanned square** on top, then the rest of the tape to the right. `#` marks each end.
+Stack 1 holds the **scanned square** on top, with the tape to the left of the head underneath it. Stack 2 holds the tape to the **right** of the head, with the square next to the head on top. `#` marks each end.
 
 - To move left: pop Stack 1 and push that symbol onto Stack 2.
 - To move right: pop Stack 2 and push that symbol onto Stack 1.
-- To write: replace the top of Stack 2.
+- To write: replace the top of Stack 1.
 
 So a PDA with two stacks can simulate a Turing Machine.

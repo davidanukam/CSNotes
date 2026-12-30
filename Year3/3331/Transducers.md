@@ -30,8 +30,6 @@ The extra piece is $D$. Everything else is the same shape as a DFSM. Acceptance 
 
 The machine cycles through green, yellow, and red. From $G$ it waits 70 seconds and moves to $Y$, then 10 seconds and moves to $R$, then 80 seconds and returns to $G$. The Moore output is the colour of the state the machine is sitting in: while it is in $G$, the light is green.
 
-The slide does not mark a start state. The cycle is the whole controller.
-
 ## Mealy Machines
 
 A **Mealy machine** is
@@ -47,15 +45,13 @@ $$
 - $A \subseteq K$ is the set of accepting states
 - $\delta : K \times \Sigma \rightarrow K \times O^{*}$ is the transition function
 
-There is no separate output function $D$. $M$ outputs each time it **takes a transition**. A transition is drawn as $\texttt{input}/\texttt{output}$: reading $c$ on that edge both moves the machine and writes the output string.
+There is no separate output function $D$. $M$ outputs each time it **takes a transition**. A transition is drawn as `input/output`. For example, $c/\alpha$ reads $c$, writes $\alpha$, and moves to the next state.
 
 On a string of length $n$, a Mealy machine produces $n$ pieces of output, one per symbol. As with a Moore machine, $M$ computes $f(w)$ when its output sequence on $w$ is $f(w)$.
 
-A handwritten sketch on the slide labels a transition $c/\alpha$: the machine reads $c$ and writes $\alpha$.
-
 ## An Odd Parity Generator
 
-The lecture asks: after every four bits, output a fifth bit so that each group of four bits has **odd parity**. The Mealy machine below echoes the input and inserts that parity bit.
+After every four input bits, insert a fifth bit so that each group has **odd parity**, meaning an odd number of 1s. The Mealy machine below echoes the input and inserts that parity bit.
 
 ![OddParityGenerator](assets/OddParityGenerator.png)
 
@@ -68,7 +64,7 @@ The first three bits of each group are copied: `0/0` or `1/1`. The fourth bit do
 
 Then the machine returns to the start and begins the next group.
 
-Lecture input:
+Input:
 
 $$
 0010 \quad 1100 \quad 0000 \quad 1111
@@ -91,16 +87,19 @@ This is a Mealy machine. Most transitions write $\epsilon$. The bit is emitted o
 - $\texttt{D}_1 \xrightarrow{B/\epsilon} \texttt{D}_1$ and $\texttt{D}_1 \xrightarrow{W/\epsilon} \texttt{D}_2$
 - $\texttt{D}_2 \xrightarrow{B/\epsilon} \texttt{D}_1$ and $\texttt{D}_2 \xrightarrow{W/\epsilon} \texttt{Start}$
 
-State `1B` means one black has been seen in the current bar. State `2B` means two blacks have been seen. $\texttt{D}_1$ and $\texttt{D}_2$ remember how many whites have been seen since the error. The slide does not mark accepting states: the useful result is the stream of 0s, 1s, and errors.
+State `1B` means one black has been seen in the current bar. State `2B` means two blacks have been seen. $\texttt{D}_1$ and $\texttt{D}_2$ remember how many whites have been seen since the error. No accepting states are marked, because the useful result is the stream of 0s, 1s, and errors.
 
 ## English Morphology
 
-The last example is a morphological analyser. The input is a word followed by the end marker `#`. Letter edges consume the next letter and write nothing. Tag edges write a morphological tag and usually consume nothing, which is why they are labelled $\epsilon$ on the input side.
+A transducer can also do morphological analysis. The input is a word followed by the end marker `#`. An edge labelled with just a letter reads that letter and outputs the same letter. Tag edges such as $\epsilon/\texttt{+N}$ write a tag without reading input. The tags are `+N` (noun), `+V` (verb), `+ADJ` (adjective), `+SG` (singular), `+PL` (plural), and `+3SG` (third person singular).
 
 ![EnglishMorphology](assets/EnglishMorphology.png)
 
-The shared prefix is `lea`. After `lear`, `#` produces `+N` then `+SG`: `lear` is a singular noun. After `leaf`, `s#` produces `+N` then `+PL`.
+Every path shares the prefix `lea`. The top two paths handle the noun `leaf` and its irregular plural:
 
-`leave` splits. As a noun it can be `leave#` with `+N +SG`, or `leaves` with `+N +PL`. As a verb it can be `leave#` with `+V` and an empty output on `#`, or `leaves` with `+V +3SG`.
+- `leaf#` gives `leaf+N+SG`
+- `leaves#` gives `leaf+N+PL`. The edge `v/f` turns the `v` back into the `f` of the root, and `e/+N` absorbs the extra `e`.
 
-`lean#` can be `+ADJ` or `+V`. `leans` is the verb form, tagged `+V +3SG`. Every terminal state on the slide is accepting.
+The middle path treats `leave` as a root of its own. As a noun it can be `leave#` with `+N +SG`, or `leaves` with `+N +PL`. As a verb it can be `leave#` with `+V` and an empty output on `#`, or `leaves` with `+V +3SG`.
+
+`lean#` can be `+ADJ` or `+V`. `leans` is the verb form, tagged `+V +3SG`. This machine is nondeterministic: `leaves#` can be analyzed in three different ways.

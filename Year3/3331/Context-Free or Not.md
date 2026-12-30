@@ -37,7 +37,7 @@ There is at least one language that is context-free and sits outside the regular
 
 A countable collection of languages is a tiny slice of all languages. So some languages fail to be context-free. The lecture’s example is $\{a^nb^nc^n : n \ge 0\}$.
 
-## Showing That $L$ Is Context-Free
+## Showing That a Language Is Context-Free
 
 Three techniques:
 
@@ -47,7 +47,7 @@ Three techniques:
 
 These are weaker than the matching tools for regular languages. Regular languages are closed under complement, intersection, and difference. Context-free languages drop those three, so closure arguments have fewer moves.
 
-## Showing That $L$ Is Not Context-Free
+## Showing That a Language Is Not Context-Free
 
 Remember the pumping argument for regular languages. A long enough accepted string has to reuse a state, and the loop in between can be repeated. The lecture draws a machine that reads $b$, then $a$, loops on $b$, then reads $a$, then $b$ into an accepting state.
 
@@ -148,13 +148,13 @@ $$
 
 The same middle derivation can be repeated, so $uv^2xy^2z$, $uv^3xy^3z$, $\ldots$ are all in $L(G)$. Thus $\forall q \ge 0$, $uv^qxy^qz \in L(G)$. Pumping in means $q \ge 2$. Pumping out means $q = 0$, which leaves $uxz$.
 
-### Why $vy \ne \varepsilon$
+### Why vy Cannot Be Empty
 
 **Proof.** If $vy = \varepsilon$, then the derivation $S \Rightarrow^* uXz \Rightarrow^* uxz$ would also yield $w$, and it would create a parse tree with fewer nodes. That contradicts the choice of a tree with the smallest possible number of nodes.
 
 So at least one of $v$ and $y$ is nonempty. One of them may still be $\varepsilon$. The expression example below has $v = \varepsilon$.
 
-### Why $|vxy| \le b^{n+1}$
+### Why the Length of vxy Is Bounded
 
 The height of the subtree rooted at $X[1]$ is at most $n+1$, because $X[1]$ and $X[2]$ are the bottommost repeated nonterminals. Below $X[2]$, no nonterminal repeats. The path from $X[1]$ down to a leaf is therefore at most $n+1$ edges, and the yield of that subtree is at most $b^{n+1}$. That yield is exactly $vxy$, so $|vxy| \le b^{n+1}$.
 
@@ -171,7 +171,7 @@ The lecture writes this as a lemma. The three bullets are the whole statement.
 > [!IMPORTANT]
 > The pumping theorem is a one-way tool. If $L$ is context-free, every long string in $L$ is pumpable. To show $L$ is not context-free, pick one string $w$ with $|w| \ge k$ and show that no split $w = uvxyz$ can satisfy all three bullets.
 
-## What Is $k$?
+## What Is the Pumping Constant k?
 
 $k$ serves two roles:
 
@@ -180,7 +180,7 @@ $k$ serves two roles:
 
 Let $n$ be the number of nonterminals in $G$. Let $b$ be the branching factor of $G$.
 
-### How Long Must $w$ Be?
+### How Long Must w Be?
 
 If $\mathrm{height}(T) > n$, then some nonterminal occurs more than once on some path, so $T$ is pumpable.
 
@@ -188,7 +188,7 @@ If $\mathrm{height}(T) \le n$, then $|uvxyz| \le b^n$.
 
 So if $|w| = |uvxyz| > b^n$, then $w = uvxyz$ must be pumpable. Length greater than $b^n$ forces the height above $n$.
 
-### What Is the Bound on $|vxy|$?
+### What Is the Bound on the Length of vxy?
 
 The bottommost two instances of a repeated nonterminal give a subtree at $X[1]$ of height at most $n+1$. The yield of that subtree has length at most $b^{n+1}$, so $|vxy| \le b^{n+1}$.
 
@@ -236,7 +236,7 @@ Check the three bullets:
 
 Pumping once gives $\mathrm{id} + \mathrm{id} * \mathrm{id} * \mathrm{id}$. Pumping out gives $\mathrm{id} + \mathrm{id}$. Both are expressions this grammar derives. $v = \varepsilon$ is allowed, because $y$ still pumps.
 
-## An Example of Pumping: $A^nB^nC^n$
+## An Example of Pumping: AnBnCn
 
 $$
 A^nB^nC^n = \{a^nb^nc^n : n \ge 0\}
@@ -268,7 +268,7 @@ Every legal split fails. So $A^nB^nC^n$ is not context-free.
 > [!TIP]
 > Write $w$ in terms of $k$. The constant $k$ is unknown, so a concrete string such as $aabbcc$ is not a pumping proof.
 
-## An Example of Pumping: $\{a^{n^2} : n \ge 0\}$
+## An Example of Pumping: Square Numbers of a's
 
 $$
 L = \{a^{n^2} : n \ge 0\}
@@ -298,7 +298,7 @@ To land on that next square, the pump would need $p = 2k^2 + 1$. But $p = |vy| \
 
 $\mathrm{PalEven} = \{ww^{R} : w \in \{a, b\}^{*}\}$ has nested matches: on $\mathtt{aabbaa}$ the inner $b$’s match first, then the surrounding $a$’s. $WW = \{ww : w \in \{a, b\}^{*}\}$ has cross-serial matches: on $\mathtt{aabaab}$ each letter in the first half matches the letter the same distance into the second half. Nested dependencies are context-free. Cross-serial dependencies are not.
 
-## Pumping $WW$
+## Pumping WW
 
 Let $k$ be the pumping constant, and choose
 
@@ -323,8 +323,8 @@ If only one block shrank, the matching block in the other half still has length 
 
 If two adjacent blocks shrank, one of these happens:
 
-- $A_1$ and $B_1$ shrank. Both halves still have shape $a^{+}b^{+}$, but the first half is shorter in $a$’s, or in $b$’s, or in both.
-- $B_1$ and $A_2$ shrank. The deletion sits across the old midpoint, so the new halves no longer split between the first $b$-block and the second $a$-block, and the two halves stop being equal.
+- $A_1$ and $B_1$ shrank. The first half is now shorter than the second in both $a$’s and $b$’s.
+- $B_1$ and $A_2$ shrank. The first half has fewer $b$’s than the second, and the second half has fewer $a$’s than the first.
 - $A_2$ and $B_2$ shrank. The second half is now the shorter $a^{+}b^{+}$ string.
 
 Every split fails for $q = 0$. So $WW$ is not context-free.
@@ -377,7 +377,7 @@ G = (V \cup \{S\}, \Sigma, R \cup \{S \to \varepsilon, S \to SS_1\}, S).
 $$
 
 - For $\varepsilon$, use $S \Rightarrow \varepsilon$.
-- For a nonempty concatenation, use $S \Rightarrow SS_1 \Rightarrow SSS_1S_1 \Rightarrow \cdots \Rightarrow SS_1S_1\ldots S_1 \Rightarrow S_1S_1\ldots S_1$, and then each $S_1$ derives one string of $L(G)$.
+- For a nonempty concatenation, use $S \Rightarrow SS_1 \Rightarrow SS_1S_1 \Rightarrow \cdots \Rightarrow SS_1S_1\ldots S_1 \Rightarrow S_1S_1\ldots S_1$, and then each $S_1$ derives one string of $L(G)$.
 
 ### Closure Under Reverse
 
@@ -467,7 +467,7 @@ Let $R = L(M_2)$, a deterministic FSM $= (K_2, \Sigma, \delta, s_2, A_2)$.
 Construct a new PDA $M_3$ that accepts $L \cap R$ by simulating the parallel execution of $M_1$ and $M_2$.
 
 $$
-M = (K_1 \times K_2, \Sigma, \Gamma_1, \Delta, (s_1, s_2), A_1 \times A_2).
+M_3 = (K_1 \times K_2, \Sigma, \Gamma_1, \Delta, (s_1, s_2), A_1 \times A_2).
 $$
 
 Insert into $\Delta$:
@@ -486,7 +486,7 @@ This works because one stack is enough. The FSM half of a state has no stack of 
 ## Using Intersection With a Regular Language
 
 $$
-L = \{w \in \{a, b, c\}^* : \#_a(w) = \#_b(w) = \#_c(w)\}
+L = \{w \in \{a, b, c\}^* : \\\#_a(w) = \\\#_b(w) = \\\#_c(w)\}
 $$
 
 This language allows the letters in any order, as long as the three counts match.

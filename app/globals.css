@@ -533,10 +533,24 @@ html[data-theme="light"] .theme-icon-moon {
   align-items: start;
 }
 
+.note-layout > article {
+  min-width: 0;
+}
+
 .markdown {
   min-width: 0;
   font-size: 1.05rem;
   padding-bottom: 40vh;
+  overflow-wrap: break-word;
+}
+
+.markdown :not(pre) > code,
+.markdown a {
+  overflow-wrap: anywhere;
+}
+
+.markdown pre {
+  overflow-wrap: normal;
 }
 
 .markdown :is(h1, h2, h3, h4, h5, h6) {
@@ -743,6 +757,22 @@ html:not([data-theme="light"]) .markdown .markdown-alert-caution {
   height: 0.75rem;
 }
 
+.md-table-wrap {
+  max-width: 100%;
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.md-table-wrap > table {
+  margin: 0;
+  overflow-wrap: normal;
+}
+
+.md-table-wrap :not(pre) > code,
+.md-table-wrap a {
+  overflow-wrap: break-word;
+}
+
 .markdown table {
   border-collapse: collapse;
   width: 100%;
@@ -757,10 +787,27 @@ html:not([data-theme="light"]) .markdown .markdown-alert-caution {
   text-align: left;
 }
 
+.markdown .katex {
+  overflow-wrap: normal;
+}
+
 .markdown .katex-display {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 0.4rem 0;
+}
+
+.markdown .katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
+.markdown .katex .base.md-math-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.15em 0.1em 0.25em;
+  vertical-align: middle;
 }
 
 .toc {
@@ -792,6 +839,7 @@ html:not([data-theme="light"]) .markdown .markdown-alert-caution {
   line-height: 1.35;
   padding: 0.28rem 0 0.28rem 0.75rem;
   border-left: 2px solid var(--line);
+  overflow-wrap: anywhere;
 }
 
 .toc a:hover,
@@ -831,7 +879,7 @@ html:not([data-theme="light"]) .markdown .markdown-alert-caution {
 
 @media (max-width: 960px) {
   .note-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .toc {
@@ -1213,6 +1261,20 @@ html[data-theme="light"] .hljs-deletion {
 
   .search-hints {
     display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .topbar-left,
+  .topbar-right {
+    gap: 0.4rem;
+  }
+
+  .back-btn,
+  .copy-btn {
+    padding-inline: 0.6rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
   }
 }
 

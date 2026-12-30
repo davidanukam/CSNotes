@@ -136,7 +136,7 @@ The cache starts empty. $B = 1$, $R = 4$, so the set index is the low 2 bits and
 | 4 | 0100 | 00 | 01 | hit |
 | 15 | 1111 | 11 | 11 | miss, evict Mem(3) |
 
-8 requests, 2 hits, 6 misses. Hit rate $2/8 = 25\%$.
+8 requests, 2 hits, 6 misses. Hit rate $2/8 = 25\\\%$.
 
 ## Bigger Blocks
 
@@ -144,7 +144,7 @@ Same addresses, but now the line holds two bytes, so $B = 2$ and the block offse
 
 Address 0 and address 1 sit in the same block. The miss on 0 brings in both, and the next access, 1, is a hit. The same thing happens for 2 and 3, and again for 3 and 4.
 
-8 requests, 4 hits, 4 misses. Hit rate $50\%$. Spatial locality paid for the wider line: the second byte of a block was already there when the program asked for it.
+8 requests, 4 hits, 4 misses. Hit rate $50\\\%$. Spatial locality paid for the wider line: the second byte of a block was already there when the program asked for it.
 
 A line can get too wide. For a fixed cache size, a bigger block means fewer blocks. Once the block is a large fraction of the cache, the miss rate goes up because capacity misses go up.
 

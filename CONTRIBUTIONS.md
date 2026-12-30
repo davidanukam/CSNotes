@@ -77,6 +77,7 @@ Some notes were originally written in [Notion](https://www.notion.so/) or [Obsid
 - **Obsidian image widths** — `![CommonSets|697](assets/Sets/CommonSets.png)` is supported on the site. GitHub shows the image at its normal size.
 - **Internal links** — Obsidian wiki-links like `[[Note Name]]` are not supported. Replace them with standard relative links: `[Note Name](../path/Note%20Name.md)`.
 - **LaTeX/Math** — Use `$...$` for inline math and `$$...$$` for display math.
+- **`#`, `%` and `&` in math** — GitHub drops the backslash from `\#`, `\%` and `\&`. Write three backslashes (`\\\#`, `\\\%`, `\\\&`), for example `$\\\#_{a}(w)$` and `$25\\\%$`. Both GitHub and the site render these correctly.
 - **Checkboxes and task lists** — Use standard GitHub syntax: `- [ ]` and `- [x]`.
 - **Clickable images** — On the site, clicking a note image opens a larger preview.
 

@@ -104,9 +104,13 @@ The lecture spends its time on the ones that need a construction.
 2. Complete the DFSM
 3. Flip accepting states to get a DFSM for $\neg L$
 
-The DFSM has to be deterministic **and** complete. If a missing transition dumped you off the machine, flipping accept and reject would accept strings the original machine never even finished reading.
+The machine has to be deterministic **and** complete. If a transition is missing, a string that needs it is rejected by the original machine, and it would still be rejected after the flip. Sending every missing transition to a trap state fixes that, because the trap state becomes accepting.
 
-The lecture's example is an NFA: the start state loops on $b$, then an $a$ can go toward an accepting state on the next $b$, or jump straight to a second accepting state. To complement it you still convert to a DFA, fill in a trap state if needed, then flip.
+Example: an NDFSM where state 1 loops on $b$, and on $a$ goes to either state 2 or accepting state 4. State 2 goes to accepting state 3 on $b$. This accepts $b^{*}a(b \cup \epsilon)$.
+
+1. Convert to a DFSM with states $\{1\}$, $\{2, 4\}$, and $\{3\}$. The last two are accepting.
+2. Complete it: $\{2, 4\}$ on $a$ and $\{3\}$ on $a$ or $b$ go to a trap state.
+3. Flip: now $\{1\}$ and the trap state are accepting, and $\{2, 4\}$ and $\{3\}$ reject.
 
 ### Intersection
 
@@ -219,7 +223,7 @@ $k$ is the pumping length. The first $k$ symbols of a long string in $L$ contain
 
 If you pump **out** ($q = 0$), the picture is just $x$ then $z$: skip the loop. If you pump **in**, you walk the $y$ loop extra times before reading $z$.
 
-### Example: $\{a^{n}b^{n}\}$ Is Not Regular
+### Example: AnBn Is Not Regular
 
 Let $L = \{a^{n}b^{n} : n \geq 0\}$. Suppose $L$ is regular, and let $k$ be the number from the Pumping Theorem.
 
@@ -236,7 +240,7 @@ for some $m \geq 0$ and $n \geq 1$.
 Pump in with $q = 2$:
 
 $$
-xy^{2}z = a^{k-m-n} a^{2n} a^{m} b^{k} = a^{k+n}b^{k}
+xy^{2}z = a^{m} a^{2n} a^{k-m-n} b^{k} = a^{k+n}b^{k}
 $$
 
 Now there are $k + n$ $a$'s and only $k$ $b$'s, and $n \geq 1$, so $xy^{2}z \notin L$.
@@ -325,11 +329,11 @@ The reverse of that string is $a^{k}bba^{k+p}$. The pumped string starts with $k
 
 Therefore PalEven is not regular.
 
-### $a^{n}b^{m}$ with $n > m$
+### More a's Than b's
 
 Let $L = \{a^{n}b^{m} : n > m\}$. (The exponents are the usual $n, m \geq 0$, with the inequality $n > m$.)
 
-This language is only barely stricter than the regular language $a^{*}b^{*}$. The extra requirement is a comparison of the two counts, and an FSM cannot keep that comparison for unbounded $n$ and $m$.
+This looks like the regular language $a^{*}b^{*}$, but the extra requirement is a comparison of the two counts, and an FSM cannot keep that comparison for unbounded $n$ and $m$.
 
 Choose a string that is **barely** in $L$:
 
@@ -349,7 +353,7 @@ Now the number of $a$'s is $k + 1 - p \leq k$, and the number of $b$'s is still 
 
 Pumping in would add even more $a$'s and keep the string in $L$, which is why $q = 0$ is the useful choice here. Therefore $L$ is not regular.
 
-### $a^{n}$ with $n$ Prime
+### A Prime Number of a's
 
 $$
 L = \{a^{n} : n \text{ is prime}\} = \{w = a^{n} : n \text{ is prime}\}
@@ -366,11 +370,13 @@ Write $w = xyz$ with $|xy| \leq k$ and $y \neq \epsilon$. Every pumped string is
 
 We have $xy^{q}z \in L$ for any $q$. Choose $q = |x| + |z|$. Then the length of $xy^{q}z$ is
 
+$$
 \begin{align*}
 |x| + |z| + q|y|
 &= |x| + |z| + (|x| + |z|)|y| \\
 &= (|x| + |z|)(1 + |y|)
 \end{align*}
+$$
 
 Both factors are integers greater than 1: $|x| + |z| = |w| - |y| \geq j - k > 1$, and $1 + |y| \geq 2$ because $y \neq \epsilon$. So $(|x| + |z|)(1 + |y|)$ is **not** prime, and $xy^{q}z \notin L$. Contradiction. Therefore $L$ is not regular.
 
@@ -403,10 +409,10 @@ How to use them: assume a language $L$ is regular and then
 
 If the assumption produces a language we already proved nonregular, the assumption is false.
 
-### Equal Numbers of $a$'s and $b$'s
+### Equal Numbers of a's and b's
 
 $$
-L = \{w \in \{a, b\}^{*} : \#_{a}(w) = \#_{b}(w)\}
+L = \{w \in \{a, b\}^{*} : \\\#_{a}(w) = \\\#_{b}(w)\}
 $$
 
 If $L$ were regular, then
@@ -419,13 +425,13 @@ would also be regular, because $a^{*}b^{*}$ is regular and regular languages are
 
 Intersecting with $a^{*}b^{*}$ throws away every mixed string such as $abab$ and leaves only the matched runs, which is the hard part of $L$.
 
-### $a^{i}b^{j}$ with $i \neq j$
+### Unequal Numbers of a's and b's
 
 $$
 L = \{a^{i}b^{j} : i, j \geq 0 \text{ and } i \neq j\}
 $$
 
-Try to use the Pumping Theorem by letting $w = a^{k+1}b^{k}$. That string is in $L$, but it is a bad choice. The first $k$ symbols are $a$'s, so $y = a^{p}$ with $p \geq 1$. If $p = 1$, pumping changes the $a$ count by $1$ each time and the counts stay unequal. If $p > 1$, pumping can still leave $i \neq j$. This $w$ is pumpable, so it does not prove anything.
+Try to use the Pumping Theorem by letting $w = a^{k+1}b^{k}$. That string is in $L$, but it is a bad choice. The first $k$ symbols are $a$'s, so $y = a^{p}$ with $p \geq 1$. If $p = 1$, then $q = 0$ gives $a^{k}b^{k} \notin L$. But if $p > 1$, $q = 0$ overshoots to fewer $a$'s than $b$'s, and any $q \geq 2$ adds even more $a$'s. No choice of $q$ makes the counts equal, so this $w$ does not work.
 
 A pumping proof that works: let
 
