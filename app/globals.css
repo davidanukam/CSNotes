@@ -1145,6 +1145,144 @@ html:not([data-theme="light"]) .markdown .markdown-alert-caution {
   vertical-align: middle;
 }
 
+/* Colored text (<red>) and highlights (<hl-red>), each with a light and dark variant. */
+:root {
+  --md-red: #ff7b7b;
+  --md-red-hl: #6b2430;
+  --md-orange: #ff9f57;
+  --md-orange-hl: #6a3a14;
+  --md-yellow: #f5d04c;
+  --md-yellow-hl: #5c4a0e;
+  --md-green: #5fd68a;
+  --md-green-hl: #1c4d30;
+  --md-teal: #4fd1c5;
+  --md-teal-hl: #134b4a;
+  --md-blue: #6cb2ff;
+  --md-blue-hl: #1d3f6e;
+  --md-purple: #c4a1ff;
+  --md-purple-hl: #46307a;
+  --md-pink: #ff8cc8;
+  --md-pink-hl: #6a2550;
+  --md-gray: #a3a9bd;
+  --md-gray-hl: #383d4f;
+}
+
+html[data-theme="light"] {
+  --md-red: #c0262d;
+  --md-red-hl: #ffc9c9;
+  --md-orange: #b04a00;
+  --md-orange-hl: #ffd3ad;
+  --md-yellow: #8a6400;
+  --md-yellow-hl: #ffec8a;
+  --md-green: #1a7a3e;
+  --md-green-hl: #bdecc8;
+  --md-teal: #0b7470;
+  --md-teal-hl: #b3ebe5;
+  --md-blue: #1a5fc4;
+  --md-blue-hl: #c2dcff;
+  --md-purple: #7a3fd6;
+  --md-purple-hl: #e0d0ff;
+  --md-pink: #b8246f;
+  --md-pink-hl: #ffc9e6;
+  --md-gray: #5f6472;
+  --md-gray-hl: #dcdde2;
+}
+
+.md-color.md-color-red {
+  --md-ink: var(--md-red);
+}
+
+.md-highlight.md-color-red {
+  --md-fill: var(--md-red-hl);
+}
+
+.md-color.md-color-orange {
+  --md-ink: var(--md-orange);
+}
+
+.md-highlight.md-color-orange {
+  --md-fill: var(--md-orange-hl);
+}
+
+.md-color.md-color-yellow {
+  --md-ink: var(--md-yellow);
+}
+
+.md-highlight.md-color-yellow {
+  --md-fill: var(--md-yellow-hl);
+}
+
+.md-color.md-color-green {
+  --md-ink: var(--md-green);
+}
+
+.md-highlight.md-color-green {
+  --md-fill: var(--md-green-hl);
+}
+
+.md-color.md-color-teal {
+  --md-ink: var(--md-teal);
+}
+
+.md-highlight.md-color-teal {
+  --md-fill: var(--md-teal-hl);
+}
+
+.md-color.md-color-blue {
+  --md-ink: var(--md-blue);
+}
+
+.md-highlight.md-color-blue {
+  --md-fill: var(--md-blue-hl);
+}
+
+.md-color.md-color-purple {
+  --md-ink: var(--md-purple);
+}
+
+.md-highlight.md-color-purple {
+  --md-fill: var(--md-purple-hl);
+}
+
+.md-color.md-color-pink {
+  --md-ink: var(--md-pink);
+}
+
+.md-highlight.md-color-pink {
+  --md-fill: var(--md-pink-hl);
+}
+
+.md-color.md-color-gray {
+  --md-ink: var(--md-gray);
+}
+
+.md-highlight.md-color-gray {
+  --md-fill: var(--md-gray-hl);
+}
+
+.markdown .md-color {
+  color: var(--md-ink);
+}
+
+.markdown .md-highlight {
+  padding: 0.1em 0.25em;
+  border-radius: 4px;
+  background: var(--md-fill);
+  color: var(--text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Keep colored text readable when it is combined with a highlight. */
+.markdown .md-highlight .md-color,
+.markdown .md-color .md-highlight {
+  color: color-mix(in srgb, var(--md-ink) 70%, var(--text));
+}
+
+.markdown :is(.md-color, .md-highlight) code {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+}
 .toc {
   position: sticky;
   top: calc(var(--header-h) + 1rem);

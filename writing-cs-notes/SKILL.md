@@ -54,6 +54,14 @@ Use:
 - Inline math `$...$` and display math `$$...$$`.
 - For a literal `#`, `%` or `&` inside math, write `\\\#`, `\\\%` or `\\\&` (for example `$M\\\#$` or `$25\\\%$`). GitHub drops the backslash from `\#`, `\%` and `\&`. The site accepts both forms.
 
+## Colored and highlighted text
+
+`<red>text</red>` colors the text and `<hl-yellow>text</hl-yellow>` highlights it. Available colors: `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink`, `gray`. The site picks a matching shade for the light and dark themes, and GitHub hides the tags and shows plain text.
+
+- Tags work inside paragraphs, list items, headings, table cells and alerts. Open and close each tag in the same one.
+- Bold, italics, inline code and inline math can go inside a tag. Nest tags to combine them: `<hl-yellow><red>text</red></hl-yellow>`.
+- Use color sparingly and give each color a consistent meaning within a note, such as green for correct and red for wrong. Do not rely on color alone to carry meaning, because GitHub readers do not see it.
+
 ## Screenshots
 
 Use a screenshot when the picture is the explanation: a state diagram, a pipeline, a plot whose shape is the point, a slide table that is painful to retype and still clearer as an image.

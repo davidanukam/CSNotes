@@ -8,12 +8,13 @@ import remarkMath from "remark-math";
 import { rehypeMathEscapes } from "@/lib/rehypeMathEscapes";
 import { rehypeWrapMath } from "@/lib/rehypeWrapMath";
 import { remarkGithubAlerts } from "@/lib/remarkAlerts";
+import { remarkColors } from "@/lib/remarkColors";
 import { MarkdownHashScroll, MarkdownLink } from "./MarkdownLink";
 import { MarkdownImage } from "./MarkdownImage";
 import { MarkdownMathScroll } from "./MarkdownMathScroll";
 import "highlight.js/styles/github-dark.css";
 
-const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkMath, remarkGithubAlerts];
+const remarkPlugins: Options["remarkPlugins"] = [remarkGfm, remarkMath, remarkGithubAlerts, remarkColors];
 const rehypePlugins: Options["rehypePlugins"] = [
   rehypeSlug,
   rehypeMathEscapes,

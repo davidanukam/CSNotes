@@ -78,6 +78,7 @@ Some notes were originally written in [Notion](https://www.notion.so/) or [Obsid
 - **Internal links** — Obsidian wiki-links like `[[Note Name]]` are not supported. Replace them with standard relative links: `[Note Name](../path/Note%20Name.md)`.
 - **LaTeX/Math** — Use `$...$` for inline math and `$$...$$` for display math.
 - **`#`, `%` and `&` in math** — GitHub drops the backslash from `\#`, `\%` and `\&`. Write three backslashes (`\\\#`, `\\\%`, `\\\&`), for example `$\\\#_{a}(w)$` and `$25\\\%$`. Both GitHub and the site render these correctly.
+- **Colored and highlighted text** — Wrap words in a color tag to color them (`<red>wrong</red>`) or in an `hl-` tag to highlight them (`<hl-yellow>key idea</hl-yellow>`). The colors are `red`, `orange`, `yellow`, `green`, `teal`, `blue`, `purple`, `pink` and `gray`, and each one adapts to the light and dark themes. Tags can hold **bold**, *italics*, `code` and math, and can be nested (`<hl-yellow><red>both</red></hl-yellow>`). Keep the opening and closing tags in the same paragraph, list item, heading or table cell. GitHub hides the tags and shows the text inside as normal markdown.
 - **Checkboxes and task lists** — Use standard GitHub syntax: `- [ ]` and `- [x]`.
 - **Clickable images** — On the site, clicking a note image opens a larger preview.
 

@@ -24,7 +24,7 @@ Four families, on the same 14 labeled points:
 
 Each word is a feature, valued by its count in the review. A weight is learned from labeled reviews: positive for praise, negative for complaints, 0 for a word like "the". The score is the weighted sum of the counts, the same running total as a Chapter 2 prediction.
 
-Review: "Chicken shawarma was awesome, the food was good, but the service was terrible."
+Review: "Chicken shawarma was <hl-green>awesome</hl-green>, the food was <hl-blue>good</hl-blue>, but the service was <hl-red>terrible</hl-red>."
 
 $$
 z = 2.1 + 1.0 - 2.7 = 0.40 > 0

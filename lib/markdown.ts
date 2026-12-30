@@ -1,5 +1,6 @@
 import GithubSlugger, { slug as githubSlug } from "github-slugger";
 import type { Heading } from "./content";
+import { stripColorTags } from "./remarkColors";
 
 export function headingIdFromFragment(fragment: string): string {
   const raw = fragment.startsWith("#") ? fragment.slice(1) : fragment;
@@ -27,7 +28,7 @@ export function extractHeadings(markdown: string): Heading[] {
     const match = line.match(/^(#{1,6})\s+(.+)$/);
     if (!match) continue;
 
-    const text = match[2]
+    const text = stripColorTags(match[2])
       .replace(/`([^`]+)`/g, "$1")
       .replace(/\*\*([^*]+)\*\*/g, "$1")
       .replace(/\*([^*]+)\*/g, "$1")
