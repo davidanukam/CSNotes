@@ -1,11 +1,13 @@
 import { notFound } from "next/navigation";
 import { MarkdownBody } from "@/components/MarkdownBody";
+import { NoteNav } from "@/components/NoteNav";
 import { OnThisPage } from "@/components/OnThisPage";
 import { TopBar } from "@/components/TopBar";
 import { CourseCardGrid, EntryCardGrid } from "@/components/LinkCards";
 import {
   decodeParam,
   getCourse,
+  getNoteNeighbors,
   getYear,
   getYears,
   hrefFor,
@@ -185,16 +187,19 @@ function NotePage({
 }) {
   const markdown = rewriteMarkdown(note.markdown, note.relDir);
   const headings = extractHeadings(note.markdown);
+  const neighbors = getNoteNeighbors(note.course, note.meta);
 
   return (
     <>
       <TopBar backHref={note.parentHref} markdown={note.markdown} />
       <main className="note-layout">
         <article>
+          <NoteNav neighbors={neighbors} placement="top" />
           <div className="toc-mobile">
             <OnThisPage headings={headings} />
           </div>
           <MarkdownBody markdown={markdown} />
+          <NoteNav neighbors={neighbors} placement="bottom" />
         </article>
         <OnThisPage headings={headings} />
       </main>

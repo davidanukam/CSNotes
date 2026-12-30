@@ -192,6 +192,15 @@ function containsNote(entries: DirEntry[]): boolean {
   return entries.some((entry) => entry.kind === "note" || containsNote(entry.entries));
 }
 
+/** Number of notes inside `entries`, including notes in nested folders. */
+export function countNotes(entries: DirEntry[]): number {
+  return entries.reduce((total, entry) => total + (entry.kind === "note" ? 1 : countNotes(entry.entries)), 0);
+}
+
+export function noteCountLabel(count: number): string {
+  return `${count} ${count === 1 ? "note" : "notes"}`;
+}
+
 function noteSnippet(markdown: string): string {
   const lines = markdown.replace(/^\uFEFF/, "").split(/\r?\n/);
   const kept: string[] = [];
@@ -511,6 +520,56 @@ export function resolveCourseEntry(
   }
 
   return undefined;
+}
+
+export type NoteLink = {
+  title: string;
+  href: string;
+  /** Name of the folder (or course) holding the note, set only when it differs from the current one. */
+  folder?: string;
+};
+
+export type NoteNeighbors = {
+  previous?: NoteLink;
+  next?: NoteLink;
+  /** 1-based position of the current note in the course. */
+  position: number;
+  total: number;
+};
+
+type SequenceItem = { note: NoteMeta; folders: FolderMeta[] };
+
+function flattenNotes(entries: DirEntry[], folders: FolderMeta[], out: SequenceItem[]) {
+  for (const entry of entries) {
+    if (entry.kind === "note") out.push({ note: entry, folders });
+    else flattenNotes(entry.entries, [...folders, entry], out);
+  }
+}
+
+/** Previous and next notes in course reading order, continuing through nested folders. */
+export function getNoteNeighbors(course: CourseMeta, note: NoteMeta): NoteNeighbors {
+  const sequence: SequenceItem[] = [];
+  flattenNotes(course.entries, [], sequence);
+  const index = sequence.findIndex((item) => item.note.dir === note.dir && item.note.slug === note.slug);
+  if (index < 0) return { position: 0, total: sequence.length };
+
+  const toLink = (item: SequenceItem | undefined): NoteLink | undefined => {
+    if (!item) return undefined;
+    const parent = item.folders[item.folders.length - 1];
+    return {
+      title: item.note.title,
+      href: hrefFor(course.year, course.folder, ...item.folders.map((folder) => folder.slug), item.note.slug),
+      folder:
+        item.note.dir === note.dir ? undefined : (parent?.title ?? `${course.code} main notes`),
+    };
+  };
+
+  return {
+    previous: toLink(sequence[index - 1]),
+    next: toLink(sequence[index + 1]),
+    position: index + 1,
+    total: sequence.length,
+  };
 }
 
 export function hrefFor(...parts: string[]): string {

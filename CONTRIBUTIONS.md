@@ -163,7 +163,7 @@ Put an `ORDER.md` in:
 - each course folder
 - each nested folder that contains notes or further subfolders
 
-Write a numbered list. `1.` is first, then `2.`, `3.`, and so on. The site shows those cards left to right and top to bottom. Use the file or folder name. Leave off the `.md` extension.
+Write a numbered list. `1.` is first, then `2.`, `3.`, and so on. The site shows those cards left to right and top to bottom. The Previous and Next buttons on note pages follow the same order and continue through every note inside a subfolder before moving on. Use the file or folder name. Leave off the `.md` extension.
 
 **Year folder example** (`Year3/ORDER.md`):
 
