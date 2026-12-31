@@ -65,6 +65,8 @@ Use:
 
 ## Screenshots
 
+Include slide screenshots where needed to help conceptualize things.
+
 Use a screenshot when the picture is the explanation: a state diagram, a pipeline, a plot whose shape is the point, a slide table that is painful to retype and still clearer as an image.
 
 - Do not screenshot a slide that is only a definition. Write the definition.
@@ -120,7 +122,7 @@ In these notes, a `TIP` is also the right place for "this figure still needs to 
 - [ ] Headings are nested and readable in the table of contents
 - [ ] Formulas use the lecture's notation
 - [ ] Each hard idea has an example, or an alert saying the example still needs an upload
-- [ ] Screenshots, if any, are from the current slides and have a sentence underneath
+- [ ] Slide screenshots are included where they help conceptualize the idea, come from the current slides, and have a sentence underneath
 - [ ] At most one or two alerts, not stacked
 - [ ] The course README links the note
 - [ ] The folder `ORDER.md` lists the note or subfolder in study order
