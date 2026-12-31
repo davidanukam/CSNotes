@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="CSNotesLogo.png" alt="logo" width="200" height="auto" />
+  <img src="CSNotesLogo.png" alt="logo" width="200" height="auto" style="border-radius: 16px;" />
 
   <h1><a href="https://cs-notes-uwo.vercel.app/" target="_blank">CSNotes</a></h1>
 
@@ -31,35 +31,42 @@
 </div
 
 ## Year 1
+
 I will add this during my free time :)
 
 ...or someone could always help me out!
 
 ## Year 2
+
 - [2212 - Introduction To Software Engineering](Year2/2212)
 - [2214 - Discrete Structures for Computing](Year2/2214)
 
 ## Year 3
+
 - [3000 - Introduction to Machine Learning](Year3/3000)
 - [3307 - Object Oriented Design and Analysis](Year3/3307)
 - [3331 - Theory of Computing](Year3/3331)
 - [3350 - Computer Organization](Year3/3350)
 
 ## Year 4
+
 Coming Soon
 
 ---
 
 ## Setup
+
 See [Setup Guide](SETUP.md) for all the help you need!
 
 ---
 
 ## Contributing
+
 Want to help improve these notes?
 Check out the [Contribution Guide](CONTRIBUTIONS.md) to get started!
 
 ---
 
 ## License
+
 These notes are licensed under [CC BY-SA 4.0](LICENSE). You may share and adapt them with attribution, as long as you distribute your adaptations under the same license.
