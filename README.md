@@ -28,7 +28,7 @@
         <img src="https://img.shields.io/github/license/davidanukam/CSNotes" alt="license" />
     </a>
   </p>
-</div
+</div>
 
 ## Year 1
 
