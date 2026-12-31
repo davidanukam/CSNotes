@@ -32,9 +32,9 @@
 
 ## Year 1
 
-I will add this during my free time :)
-
-...or someone could always help me out!
+> [!NOTE]
+> I will add this during my free time :)
+> ...or someone could always help me out!
 
 ## Year 2
 
