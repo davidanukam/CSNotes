@@ -24,6 +24,10 @@ We can answer the membership question by running an FSM.
 
 We must be careful. Take this NDFSM, which starts in $q_0$:
 
+![MembershipEpsilonCycleNdfsm](assets/MembershipEpsilonCycleNdfsm.png)
+
+The $\epsilon$ arrows cycle between $q_0$ and $q_1$. The slide also writes $a$ under $q_0$ and $b$ under $q_2$, with no loop arrow drawn.
+
 | From | Read | To |
 | --- | --- | --- |
 | $q_0$ | $\epsilon$ | $q_1$ |

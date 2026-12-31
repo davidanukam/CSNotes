@@ -67,6 +67,10 @@ $$
 
 In 360 rolls the slides record 61 sums of 7, a relative frequency of $61/360 = 0.169$. The **probability mass function** gives the probability of each value. Count the pairs that give each sum and divide by 36. The eleven probabilities add to 1, and the tallest bar is the sum 7.
 
+![TwoDiceProbabilityMass](assets/TwoDiceProbabilityMass.png)
+
+Six of the 36 pairs add to 7, so that bar is the tallest. The other sums have fewer pairs, and the bars get shorter toward 2 and 12.
+
 ### The cumulative distribution
 
 The **cumulative distribution function** is the running total of the mass function: every bar at or below a value, added up.
@@ -76,6 +80,10 @@ F(x) = P(X \le x)
 $$
 
 For two dice, $P(X = 8)$ is one bar. $P(X \le 8)$ is the bars for 2 through 8, added. Twenty coin flips are the same idea with a longer list of bars.
+
+![PmfAndCumulativeDistribution](assets/PmfAndCumulativeDistribution.png)
+
+The left chart is one bar per sum. The right chart adds those bars from the left, so the height at 8 is everything up to a sum of 8.
 
 ### Continuous heights
 
@@ -133,6 +141,10 @@ The same four questions, asked of two continuous measurements on 500 students: h
 - The row from 70 to 75 marks holds 65 students. Across all students the mean mark is 65 and the standard deviation is 10.
 - The 33 students who studied 8.5 to 9.5 hours have marks with mean 74.0 and standard deviation 7.9. Knowing the hours changed the distribution of the marks.
 
+![JointMarginalConditional](assets/JointMarginalConditional.png)
+
+The box is a joint slice of hours and marks. The strip on the right is the marks alone, the marginal. The tall strip keeps only the students in one band of hours, the conditional.
+
 ## The likelihood
 
 The data stay fixed and the parameter varies. The **likelihood** scores each parameter value by how probable it makes the observed data. The best value is the one with the largest score.
@@ -153,6 +165,10 @@ Three guesses:
 
 The rolls showed 10 sixes. The die with $p = 0.3$ expects 9, close. The die with $p = 0.5$ expects 15, too many. The die with $p = 0.3$ explains the rolls best, and it is 11 times as likely as the fair die.
 
+![LikelihoodOfADie](assets/LikelihoodOfADie.png)
+
+The rolls stay fixed. Each guess about $p$ is scored by how probable those same 30 rolls are. The guess that expects about 9 sixes explains 10 sixes better than a fair die does.
+
 Score every $p$ from 0 to 1 on the same 30 rolls. The scores rise, then fall. The top sits at
 
 $$
@@ -160,6 +176,10 @@ $$
 $$
 
 and that die is 11.8 times as likely as the fair die. The maximum likelihood estimate is the fraction of sixes, $k/m$. The hidden die at 0.35 scores 11.6. Thirty rolls cannot tell 0.33 and 0.35 apart.
+
+![MaximumLikelihoodCurve](assets/MaximumLikelihoodCurve.png)
+
+Score every $p$ on the same rolls. The curve rises to 0.33 and falls after that. Dies near the top are hard to tell apart from 30 rolls.
 
 A coin is the same recipe with two outcomes. Seven heads in 10 flips gives $\hat{p} = 0.7$.
 
@@ -200,6 +220,10 @@ $$
 $$
 
 so $\hat{\sigma} = 4$. The variance estimate divides the sum of squared deviations by $m$, not by $m - 1$.
+
+![NormalSampleEstimates](assets/NormalSampleEstimates.png)
+
+Hold the spread and the best center is the average of the heights. Let both knobs move and the fitted curve sits on that same center, with the sample spread.
 
 ## Least squares is maximum likelihood
 

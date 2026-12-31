@@ -79,6 +79,10 @@ $J$ is the within-cluster sum of squares. scikit-learn calls it `inertia_`. Assi
 
 The same 12 customers and the same $K = 3$ can stop in two different places. Start A, at customers 9, 10 and 11, falls $332.81 \to 39.29 \to 23.65 \to 17.13$. Start B, at customers 1, 2 and 3, falls $470.43 \to 103.87 \to 98.75$ and stops there. The same customers allow $J = 17.13$. `KMeans(n_clusters=3, n_init=10)` tries 10 starts and keeps the lowest $J$.
 
+![StartingCenters](assets/StartingCenters.png)
+
+Start A lands on the three segments, with $J = 17.13$. Start B stops at $98.75$ and splits the frequent shoppers. The same customers allow the lower score, so the run keeps the best of several starts.
+
 ### $k$-means++
 
 $k$-means++ chooses the starting centers so they are spread out. The first center is a random customer. Each later center is drawn with probability proportional to its squared distance from the nearest center already chosen.
@@ -100,6 +104,10 @@ z = \frac{x - \bar{x}}{s}
 $$
 
 After scaling, customer 2 rejoins customers 1, 3 and 4, and all 12 land with their segment. Min-max scaling, which rescales each column to run from 0 to 1, is the other common choice. Scale, then cluster.
+
+![ScaleTheFeatures](assets/ScaleTheFeatures.png)
+
+Dollars stretch the plot, so a shopper with many visits is pulled toward the light shoppers. After standardizing, the same customer sits with the frequent shoppers.
 
 ### When $k$-means fails
 
@@ -132,6 +140,10 @@ Customer 1: $a = 1.23$, $b = 5.91$, so $s = 0.79$. Customer 12: $a = 3.37$, $b =
 ### Elbow and silhouette together
 
 $J$ falls at every $K$, from 252.6 at $K = 1$ to 4.6 at $K = 6$. The drop shrinks after $K = 3$: the fall into $K = 3$ is large, and the next fall is 7.8. That bend is the **elbow**. The silhouette is defined from $K = 2$ and peaks at $K = 3$, at 0.717. Here both choose $K = 3$, where $J = 17.1$.
+
+![ElbowAndSilhouette](assets/ElbowAndSilhouette.png)
+
+$J$ keeps falling after $K = 3$, but the drops get small. The silhouette is highest at $K = 3$. Both pictures pick the same number of clusters.
 
 ## Gaussian mixtures
 
@@ -169,6 +181,10 @@ The distance between two clusters depends on the **linkage**. For the frequent s
 
 Cut the tree where the merge distances jump. Average linkage on the 12 customers jumps from 3.37 to 6.61. Cutting in that gap leaves 3 clusters, the same three segments.
 
+![HierarchicalDendrogram](assets/HierarchicalDendrogram.png)
+
+Each merge joins the two closest clusters, and the height of the join is that distance. The tall gap near the top is where a cut leaves the three segments.
+
 ## Why many features cause trouble
 
 Each new feature multiplies the cells a table can fall into: 10, then 100, then 1,000. Ten points fill 10 of 10 cells, then 18 of 100, then 20 of 1,000. The points spread out, and "nearest" and "farthest" become almost the same distance. A box holding 10% of the data has to grow toward the whole range. Distances stop telling points apart.
@@ -184,6 +200,10 @@ $$
 $$
 
 The correlation is $86.22 / \sqrt{78.27 \times 102.50} = 0.96$. Height and arm span rise together, so one number carries most of what the two columns say.
+
+![PcaCompression](assets/PcaCompression.png)
+
+Keeping height or keeping arm span leaves a large rebuild error. The diagonal through the cloud has the smallest error, 29.83, so that one number is the first principal component.
 
 **Principal component analysis** finds the directions along which the data varies most.
 
@@ -222,6 +242,10 @@ PC1 and PC2 keep only 28.5%, yet the 0s, 6s and 4s stand apart on that plot. The
 
 Rebuild a 3 from its first 21 scores and the mean squared pixel error is 1.99. Dropping the other 43 components drops mostly noise. The rebuilt image still looks like a 3, and each image is stored as 21 numbers instead of 64.
 
+![PrincipalComponentsDigits](assets/PrincipalComponentsDigits.png)
+
+Two components keep only 28.5% of the pixel variance, and the digit clouds still separate. The component images are the shapes those two axes add and subtract.
+
 PCA may see every image when the goal is only to describe the data. Inside a model it must see the training rows only. On the digit split, $k$-nearest neighbors scores validation 0.986 and test 0.969 on the 64 pixels, and 0.983 and 0.964 on the 21 scores. The compression costs a little accuracy.
 
 ### Beyond straight lines
@@ -229,6 +253,10 @@ PCA may see every image when the goal is only to describe the data. Inside a mod
 PCA rotates the axes and projects. **t-SNE** matches the chance that two points are neighbors, between the original space and the 2-D map. **UMAP** lays out a nearest-neighbor graph, and it is faster on big data. Of each image's 5 nearest dots on the map, the share showing the same digit is 57% for PCA and 97% for t-SNE.
 
 Those maps are for looking. Island sizes and the gaps between islands mean little. A new point cannot be projected by a formula the way PCA projects it. Other nonlinear options named on the slide are kernel PCA and autoencoders.
+
+![TsneAndUmap](assets/TsneAndUmap.png)
+
+PCA leaves the digits in one mixed cloud. t-SNE pulls the same digits into islands, and neighbors on that map are much more often the same digit. The gaps between islands are for looking, not for measuring.
 
 > [!TIP]
 > Standardize before $k$-means whenever the columns use different units. On the store data, switching items to dollars drops the raw clustering from 12 of 12 to 9 of 12, and standardizing puts all 12 back.

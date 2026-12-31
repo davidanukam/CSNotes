@@ -24,6 +24,10 @@ $$
 
 The unit leans toward 0. Raise the bias to 1 and the same input gives $a = 0.77$ and output 0.68, a lean toward 1. The pre-activation and the post-activation are different numbers. Report which one you mean.
 
+![OneUnitWeights](assets/OneUnitWeights.png)
+
+The unit multiplies each input by its weight, adds the bias, and passes $-0.23$ through the sigmoid. The output 0.44 is a lean, not yet a label.
+
 ## What one unit can separate
 
 A **perceptron** uses a step: output 1 when the pre-activation is at least 0, else 0. The step is a linear classifier. Its boundary is the line $a = 0$.
@@ -37,6 +41,10 @@ $$
 and the perceptron gets 4 of the 4 rows right.
 
 XOR is 1 when the inputs differ. The 1s sit on opposite corners, and no straight line puts all four rows on the correct side. Trying every weight on a grid of 41 values each is $41 \times 41 \times 41 = 68{,}921$ lines, and none of them works.
+
+![XorNoSingleLine](assets/XorNoSingleLine.png)
+
+The two 1s of XOR sit on opposite corners. Every line that separates one pair puts another pair on the wrong side.
 
 ### A hidden layer
 
@@ -55,6 +63,10 @@ $$
 $$
 
 $h_1$ asks whether at least one input is 1. $h_2$ asks whether both are 1. The output is 1 when the first is true and the second is not. The four inputs become $(0, 0)$, $(1, 0)$, $(1, 0)$ and $(1, 1)$ in the hidden layer, and the output gets 4 of 4 right.
+
+![HiddenLayerSolvesXor](assets/HiddenLayerSolvesXor.png)
+
+$h_1$ is 1 when at least one input is 1. $h_2$ is 1 only when both inputs are 1. The output is 1 when the first is true and the second is not, and the table gets 4 of 4.
 
 ### Counting parameters
 
@@ -79,6 +91,10 @@ $$
 $$
 
 Put a ReLU between them and the function bends, at $x = -0.5$. Without a nonlinear activation, extra layers do not add a bend.
+
+![HiddenUnitAddsABend](assets/HiddenUnitAddsABend.png)
+
+Each hidden ReLU unit adds one bend. With 4 units the largest miss on this curve is 0.07. More units can follow the curve more closely.
 
 ## How a network learns
 
@@ -124,6 +140,10 @@ The same rule holds at every layer. The gradient of a weight is the error arrivi
 
 On the 2-2-1 network the output is 0.5383 and the target is 1, so the output error is $0.538 - 1 = -0.462$. That error, passed back through the hidden units, gives gradients $-0.065$ and $+0.046$ on the two weights that see $x_1 = 1$. The weights that see $x_2 = 0$ get gradient 0. One update with $\alpha = 0.1$ raises the prediction from 0.538 to 0.547.
 
+![BackpropThroughHidden](assets/BackpropThroughHidden.png)
+
+The output error $-0.462$ is sent back through the hidden units. The two weights that see $x_1 = 1$ get gradients $-0.065$ and $+0.046$. A weight that sees $x_2 = 0$ gets gradient 0.
+
 ## Training in practice
 
 ### Inputs
@@ -150,10 +170,22 @@ A full batch uses all 1,000 rows and makes 1 exact update per epoch. A mini-batc
 
 On 150 training digits the training loss falls toward 0 while the validation loss, on 360 new digits, falls and then rises. The weights at that point have memorized the training digits.
 
+![OverfittingTrainingCurves](assets/OverfittingTrainingCurves.png)
+
+Training loss keeps falling. Validation loss falls, then rises. The gap between the curves is the network memorizing the training digits.
+
 - **Early stopping.** Keep the weights of the epoch with the lowest validation loss. On the slide that is epoch 64, validation loss 0.245, rather than the later 0.378. Wait a **patience** of 10 epochs with no new low, then go back. The loss can stall and fall again: here it stalls at epochs 47 to 51, and a patience of 5 would stop at 51 and miss the later drop. Training stops at epoch 74 and returns to epoch 64.
 - **L2 penalty.** Large weights cost extra. The largest weight is 0.79 rather than 2.62, and the validation loss is 0.269 rather than 0.378.
 - **Dropout.** During training, each hidden unit is set to 0 with probability $p$. The kept units are multiplied by $1/(1-p)$ so the next layer sees the same total. With 12 hidden units and $p = 0.5$, 6 units stay on and each is doubled, and the next unit still receives 12. At prediction every unit is on. Validation loss falls to 0.220.
+
+![DropoutPredictionScale](assets/DropoutPredictionScale.png)
+
+Training drops half the units and doubles the ones that stay, so the next layer still receives 12. At prediction every unit is on and nothing is scaled.
 - **Data augmentation.** Shift a training image of a 3 by one pixel. The label stays 3. Four shifts make four new training examples and collect nothing. Do not turn a 6 by 180 degrees: it reads as a 9, and the label still says 6. Augmentation brings the validation loss from 0.378 to 0.308.
+
+![DataAugmentationShifts](assets/DataAugmentationShifts.png)
+
+A one-pixel shift of a 3 is still a 3, so the label stays. Turning a 6 by 180 degrees makes a 9 while the label still says 6, and that example teaches the wrong thing.
 
 > [!WARNING]
 > A 180 degree turn of a 6 produces an image that reads as 9 while the label still says 6. An augmentation is allowed only when the label stays true.
@@ -161,6 +193,10 @@ On 150 training digits the training loss falls toward 0 while the validation los
 ## Digits
 
 An 8 by 8 digit has pixel values from 0 to 16. Flatten the rows end to end: 64 inputs. A color image would have three numbers per pixel.
+
+![ImageAsGridOfNumbers](assets/ImageAsGridOfNumbers.png)
+
+Each pixel is one number. Flattening the 8 rows gives 64 inputs. Neighbors that touched in the picture sit 8 places apart in the vector, so the network has to learn that they belong together.
 
 The network on the slides is 64 inputs, 32 hidden ReLU units, and 10 softmax outputs.
 

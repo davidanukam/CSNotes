@@ -177,6 +177,10 @@ $$
 
 The steps get shorter on their own as the ground flattens, because the gradient itself shrinks.
 
+![GradientOneSlopePerWeight](assets/GradientOneSlopePerWeight.png)
+
+Each weight has its own slope through the current point. Stack those slopes and you have the gradient. Descent steps the opposite way, toward the bottom.
+
 ### Why iterate, and when to stop
 
 Least squares has a formula. Three reasons to iterate anyway:
@@ -193,6 +197,10 @@ $$
 
 The left side is the square root of the sum of the squared slopes. `tol` is chosen before the run, often $0.001$. On the slide's example, $\mathrm{tol} = 0.20$ and the loop stops at step 7.
 
+![GradientDescentStop](assets/GradientDescentStop.png)
+
+The loop length keeps falling and crosses 0.20 at step 7. Descent gets closer on every step. The stop is a tolerance, not an exact landing.
+
 ### Local minima and saddle points
 
 Descent stops where the gradient is zero.
@@ -202,6 +210,10 @@ Descent stops where the gradient is zero.
 - **One bowl.** Every slice curves up. That is what **convex** means.
 
 Squared error with a linear model is convex. A neural network's loss is not. The practical check is to run descent from several random starts and compare the answers.
+
+![LocalMinimaAndSaddle](assets/LocalMinimaAndSaddle.png)
+
+A local minimum is a dip that is not the deepest. A saddle is flat and is still not a bottom. One bowl has only one place the walk can stop.
 
 ### Standardize before you descend
 
@@ -233,6 +245,10 @@ A **loss** takes one prediction and the true value and returns a number for that
 - **L2, squared error.** An error of 200 costs four times an error of 100. $L = (y - \hat{y})^2$.
 
 **Huber** loss is a parabola near 0 and a straight line once the miss gets past a threshold $\delta$. With $\delta = 1$ and a miss of 2.4, squared error charges 5.76, absolute error charges 2.40, and Huber charges 1.90.
+
+![SquaredAbsoluteHuberLoss](assets/SquaredAbsoluteHuberLoss.png)
+
+Squared error bends up fastest, so a miss of 2.4 costs four times a miss of 1.2. Absolute error stays a straight line. Huber follows the parabola only inside $\delta$.
 
 Eleven points stay put and one point is dragged off the cloud. Squared error follows the outlier: the slope moves from about the cloud's slope to 0.65. Absolute error stays put, slope 1.10. Squaring makes the fit solve for the **mean** of the errors. Absolute value makes it solve for the **median**.
 

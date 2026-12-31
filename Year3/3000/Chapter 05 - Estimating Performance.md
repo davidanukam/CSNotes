@@ -14,6 +14,10 @@ Polynomials of degree 1 to 9 are fitted to 11 training points and scored on 20 p
 
 Training error keeps falling. Test error falls, then rises. Using the same data twice, once to fit the weights and once to score them, is **double dipping**. The weights were chosen to fit those points, noise included, so the score flatters the model. Hold a test set back from every fit.
 
+![UnderfittingAndOverfitting](assets/UnderfittingAndOverfitting.png)
+
+Degree 1 misses the curve. Degree 3 follows it. Degree 9 chases the training points and leaves the held-back points behind. Training error alone would pick the last one.
+
 ## Bias, variance, and noise
 
 Each dart is one fit, trained on its own training set and aimed at the truth.
@@ -22,7 +26,15 @@ Each dart is one fit, trained on its own training set and aimed at the truth.
 - **Variance** is how widely the darts scatter around their own average. A degree-9 polynomial has high variance. It **overfits**.
 - **Irreducible noise** is the scatter in $y$ itself, with mean 0. No model, however well chosen, has an expected test error below that noise.
 
+![ThreeSourcesOfError](assets/ThreeSourcesOfError.png)
+
+The straight line is wrong on average: that miss is bias. The wiggly fit moves when the training set changes: that movement is variance. The points still scatter around the truth, and that scatter is the noise.
+
 A more flexible model moves toward lower bias and higher variance at the same time. The expected test error is bias squared, plus variance, plus the noise variance. Stacked against complexity, that sum is a U. The bottom of the U is the best degree. Training error keeps falling, below the noise floor, so it always favors the most flexible model.
+
+![BiasVarianceTradeoff](assets/BiasVarianceTradeoff.png)
+
+Bias falls and variance rises as the model gets more flexible. Their sum is the U. Training error keeps falling past the bottom, so it cannot choose the degree.
 
 More data cures variance, not bias. With 110 points per training set, the degree-1 bias squared is still 2.63.
 
@@ -108,6 +120,10 @@ $$
 
 and the error falls from 2.57 to 0.15. Least squares never looks inside a column. It fits the numbers 1, 4, 9, 16, 25, 36 like any other feature. Plotted against $x$, the same fit is a curve.
 
+![BasisFunctionsCurve](assets/BasisFunctionsCurve.png)
+
+The model is still linear in its weights. Because one column is $x^2$, the same fit drawn against $x$ is a curve, and it follows the growing steps.
+
 ### Reshaping a skewed column
 
 A skewed column can be raised to a power $\lambda$, the **Box-Cox** transformation. The raw column is 300 delivery times, skewness 1.34, a long right tail. After the transform the skewness is $-0.01$. Box-Cox chooses $\lambda$ from the training data. Here $\lambda = 0.3$. The log over-corrects. The column must be positive. **Yeo-Johnson** does the same for columns with zeros or negative values.
@@ -158,6 +174,10 @@ Least squares on nine polynomial features passes through all ten noisy points, a
 - **Elastic net** mixes the two. In scikit-learn the mix is `l1_ratio`: 0 is ridge, 1 is lasso. The penalty strength is `alpha`.
 
 Ridge's pull fades as a weight approaches 0, so the weight stops short of zero. Lasso's pull stays constant, so the weight can land on zero. Drawn as a budget, ridge's allowed region is a circle and lasso's is a diamond. The lasso solution often sits on a corner, where one weight is 0.
+
+![LassoGeometryZero](assets/LassoGeometryZero.png)
+
+The error ellipses grow until they touch the budget. Ridge touches the round edge, so both weights stay. Lasso touches a corner, so one weight is exactly 0.
 
 On 30 simulated house sales and eight standardized features, four features affect the price and four do not. Ridge leaves all 8 weights non-zero. Lasso leaves the 4 that matter. Use lasso when only a few features matter. Use ridge when many features each matter a little. For both, a larger penalty lowers the variance and raises the bias.
 

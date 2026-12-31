@@ -21,6 +21,10 @@ Those are two different uncertainties.
 
 More data removes the second. It does not remove the first.
 
+![TwoKindsOfUncertainty](assets/TwoKindsOfUncertainty.png)
+
+The scatter of eruptions around the line stays wide as the sample grows. The fitted lines themselves pull closer together. More data shrinks only the second spread.
+
 ## Standard deviation and standard error
 
 The **standard deviation** is how far one eruption usually lies from the mean. The **standard error** is how far a sample mean usually lies from the population mean. The standard error shrinks as the sample grows.
@@ -89,6 +93,10 @@ The median of the 272 is 4.000. The bootstrap interval for the median is $[3.833
 
 One resample of the slide drew 170 distinct eruptions, left 102 never drawn, and drew one eruption 4 times. The method costs 1,000 recomputations, and it is unreliable for a very small sample. Another seed moves the ends slightly. More resamples move them less.
 
+![BootstrapResample](assets/BootstrapResample.png)
+
+A resample draws the same eruptions again, with repeats. Each draw gives a new median. The middle 95% of those medians is the bootstrap interval.
+
 ### A band around a model
 
 Refit the model on 200 bootstrap samples of the first 40 eruptions. At each duration, the middle 95% of the 200 predictions is a confidence band for the fitted curve. The band is narrow where the data are, and it widens past the last eruption, at 4.83 min. The band is about the fitted curve. Single eruptions still scatter by about 5.9 min, and 26 of the 40 eruptions fall outside the band.
@@ -127,6 +135,10 @@ Equal accuracy hid an unequal true positive rate.
 - **Equal opportunity.** The two groups have the same true positive rate. Here they do not: 0.75 against 0.50.
 - **Equalized odds.** The two groups have the same true positive rate and the same false positive rate.
 - **Disparate impact.** The ratio of approval rates. $0.25 / 0.58 = 0.43$. The four-fifths rule asks for a ratio of at least 0.8. This rule fails it.
+
+![FairnessMetrics](assets/FairnessMetrics.png)
+
+Both groups have accuracy 0.75. Group B's true positive rate is 0.50 against group A's 0.75, so equal accuracy hid the unequal catch of people who would repay.
 
 ### The metrics conflict
 
@@ -174,6 +186,10 @@ A store sent a coupon to 1,000 customers and 200 bought, 20%. Of 1,000 customers
 
 The two groups were not alike. The coupon group was 900 loyal customers and 100 new ones. The no-coupon group was 100 loyal and 900 new. Loyal customers buy more often either way. Of the 200 purchases, 180 would have happened without the coupon. The coupon caused 20, not 100. Within each type the coupon adds 1 point for loyal customers and 11 points for new ones. For the 1,000 coupon customers the comparison is 200 against 180, a factor of 1.11, not 2.
 
+![ConfoundingCoupon](assets/ConfoundingCoupon.png)
+
+The coupon group is mostly loyal customers, who buy more either way. Compare like with like and the coupon's effect is 20 purchases, not the raw gap of 100.
+
 ### A randomized trial
 
 A coin decides who gets the coupon. 2,000 customers, half loyal and half new, split 50 : 50 into coupon and no coupon.
@@ -204,7 +220,15 @@ $$
 
 extra purchases. Sent to 1,000 new customers, they cause $1{,}000 \times 0.11 = 110$, which is 5.5 times as many. Send the coupon where it changes the outcome.
 
+![UpliftModeling](assets/UpliftModeling.png)
+
+Both kinds of customer buy at 0.20 with the coupon. The loyal customer was already at 0.19 without it, so the coupon adds 0.01. The new customer was at 0.09, so the coupon adds 0.11.
+
 An **S-learner** fits one model with the coupon as a second input, predicts once with the coupon set to 1 and once with it set to 0, and subtracts. With more inputs, age or past purchases, the same code gives each customer an uplift of their own.
+
+![FourKindsOfCustomer](assets/FourKindsOfCustomer.png)
+
+A persuadable customer buys only if the coupon arrives. A sure thing buys either way. Spend the coupon on the persuadable customers, not on everyone with a high chance of buying.
 
 > [!IMPORTANT]
 > A 95% confidence interval does not say that this one interval has a 95% chance of containing $\mu$. The mean is fixed. The claim is that 95% of intervals built this way cover it. And a gap between two groups of customers is the coupon's effect only after the groups have been made comparable, by a randomized trial or by accounting for the confounder.

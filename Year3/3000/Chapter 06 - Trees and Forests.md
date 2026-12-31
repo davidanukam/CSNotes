@@ -35,6 +35,10 @@ A new email $Q$ has 3 links, 4 exclamation marks, and an unknown sender. Links $
 
 Each question cuts the plane of the two counts into boxes. A leaf is one box.
 
+![QuestionCutsThePlane](assets/QuestionCutsThePlane.png)
+
+"Links $\ge 4$?" is a vertical cut. "Exclamation marks $\ge 5$?" then cuts the left side. Email $Q$ lands in the not-junk box, so that leaf's majority is the prediction.
+
 ## Choosing the questions
 
 A tree scores how mixed a group is. **Gini impurity** is the chance that two labels drawn from the group differ.
@@ -94,6 +98,10 @@ On 100 emails split 60 / 20 / 20, with 9 training labels flipped as noise:
 
 The full tree overfits. A smaller maximum depth, or a minimum number of emails in a leaf, is the fix. A box at the maximum depth stops even if it is still mixed.
 
+![DeepTreesOverfit](assets/DeepTreesOverfit.png)
+
+Training accuracy keeps rising with depth. Validation accuracy peaks and then falls. The depth to keep is the validation peak, not the deepest tree.
+
 ## A tree that predicts a number
 
 A **regression tree** uses the same questions. Each leaf predicts the mean of its rows. The best split makes the squared errors smallest.
@@ -124,6 +132,10 @@ A new student at 2.5 hours takes the no branch and is predicted 56.
 
 Remove email 6 and grow the tree again. With all ten emails the root asks "Links $\ge 4$?". Without email 6 the root asks "Exclamation marks $\ge 3$?", because that cut's weighted Gini, 0.178, beats 0.185 for "Links $\ge 4$?". One row changed the whole tree.
 
+![OneTreeUnstable](assets/OneTreeUnstable.png)
+
+Dropping one email changes the first question, and the boxes on the plane change with it. One tree is easy to read and easy to knock over.
+
 ## Bagging
 
 Three models, each right on 8 of 10 emails, can vote and get 10 of 10, if their mistakes fall on different emails.
@@ -131,6 +143,10 @@ Three models, each right on 8 of 10 emails, can vote and get 10 of 10, if their 
 Different models need different training sets, and we have one. The **bootstrap** makes new ones: draw ten emails from the ten, putting each draw back. A row can appear twice. The rows never drawn are **out of bag**. On the slide's first sample, emails 3, 4 and 6 were drawn twice or more, and emails 1, 2, 5 and 10 were never drawn. About 1 row in 3 is out of bag: 35% for 10 rows, and about 37% for a large table.
 
 **Bagging** grows one tree on each bootstrap sample and combines them by a vote, or by an average for a number. On email $Q$, two of the three bagged trees say not junk and one says junk, so bagging predicts not junk.
+
+![BaggingBootstrapVote](assets/BaggingBootstrapVote.png)
+
+Each tree sees a bootstrap sample, so some emails are drawn twice and some are left out. On email $Q$ the three trees vote 2 to 1 for not junk.
 
 On the six students, one tree's prediction at 2.5 hours jumps around from one training set to the next. A bag of 50 trees moves much less. Over 30 training sets both have center 60.0. The single tree's standard deviation is 8.2, and the bag's is 5.5. The truth on that slide is $\text{score} = 40 + 8 \times \text{hours}$, so 2.5 hours means 60.
 
@@ -148,6 +164,10 @@ A **random forest** is bagging plus a random draw of features at every split, so
 With three features, drawing all three would ask "Links $\ge 4$?" at the root, the same question bagging asks. Drawing two lets a split ask about exclamation marks even when links would have won. The usual default is to draw about the square root of the number of features for classification. Here the three-tree forest draws 2.
 
 On email $Q$, the three forest trees ask different first questions, and the forest predicts junk, 2 to 1. Bagging had asked about links first in 2 of the 3 trees.
+
+![RandomForestVotes](assets/RandomForestVotes.png)
+
+The three forest trees start with different questions, because each split may use only a random draw of features. Their vote on $Q$ is 2 to 1 for junk.
 
 ### The out-of-bag score
 
@@ -222,6 +242,10 @@ $$
 $$
 
 The name comes from the slope. For student 6 the actual score is 94. At the prediction 68 the residual is $+26$ and the slope of the squared error is $-26$. Each tree steps against that slope.
+
+![GradientBoostingResiduals](assets/GradientBoostingResiduals.png)
+
+The first prediction is the mean. Each later tree is fit to what is still left over, and only a fraction of that tree is added, so the residuals get shorter.
 
 ### Learning rate and number of trees
 

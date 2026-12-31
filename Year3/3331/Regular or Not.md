@@ -108,6 +108,10 @@ The machine has to be deterministic **and** complete. If a transition is missing
 
 Example: an NDFSM where state 1 loops on $b$, and on $a$ goes to either state 2 or accepting state 4. State 2 goes to accepting state 3 on $b$. This accepts $b^{*}a(b \cup \epsilon)$.
 
+![ComplementNdfsmExample](assets/ComplementNdfsmExample.png)
+
+State 1 can stay on $b$, or read $a$ and split to state 2 or accepting state 4. State 2 reaches accepting state 3 on $b$.
+
 1. Convert to a DFSM with states $\{1\}$, $\{2, 4\}$, and $\{3\}$. The last two are accepting.
 2. Complete it: $\{2, 4\}$ on $a$ and $\{3\}$ on $a$ or $b$ go to a trap state.
 3. Flip: now $\{1\}$ and the trap state are accepting, and $\{2, 4\}$ and $\{3\}$ reject.
@@ -124,6 +128,10 @@ $$
 
 Complement, union, complement again. The Venn picture is the shaded overlap of the two circles.
 
+![RegularIntersectionVenn](assets/RegularIntersectionVenn.png)
+
+The shaded lens is $L_1 \cap L_2$: strings that sit in both circles.
+
 You can also build a product machine that tracks a state of $M_1$ and a state of $M_2$ at the same time, and accept only when both components accept. Same theorem, different construction.
 
 ### Difference
@@ -135,6 +143,10 @@ L_1 - L_2 = L_1 \cap \neg L_2
 $$
 
 If both languages are regular, the complement of $L_2$ is regular, and then the intersection is regular. The shaded region is $L_1$ with the $L_2$ circle cut out of it.
+
+![RegularDifferenceVenn](assets/RegularDifferenceVenn.png)
+
+The red hatching is the left crescent: strings in $L_1$ that are not in $L_2$. The blue hatching marks the complement of $L_2$.
 
 ### Reverse
 
@@ -220,6 +232,10 @@ A DFSM reads one symbol per step. A string of length $|K|$ visits $|K| + 1$ stat
 $k$ is the pumping length. The first $k$ symbols of a long string in $L$ contain a nonempty piece $y$ that you can pump: drop it ($q = 0$), keep it once (the original string), or repeat it $q$ times. Every one of those strings is still in $L$.
 
 **Proof sketch:** choose $k = |K|$ for a DFSM that accepts $L$. Reading the first $k$ symbols visits $k + 1$ states, so some state $t$ is used twice. Let $x$ be the prefix that first reaches $t$, let $y$ be the nonempty string read on the loop back to $t$, and let $z$ be the rest of $w$. Then $|xy| \leq k$, $y \neq \epsilon$, and looping $q$ times still ends in the same accepting state, so $xy^{q}z \in L$.
+
+![RegularPumpingLoop](assets/RegularPumpingLoop.png)
+
+The prefix $x$ first reaches $t$, the loop $y$ returns to $t$, and the suffix $z$ leaves $t$ for the accepting state.
 
 If you pump **out** ($q = 0$), the picture is just $x$ then $z$: skip the loop. If you pump **in**, you walk the $y$ loop extra times before reading $z$.
 

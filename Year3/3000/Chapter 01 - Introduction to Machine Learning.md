@@ -118,6 +118,10 @@ There is no file and no answer column. There is a world you can act in, and ever
 
 This course does not teach reinforcement learning. It is here so you can recognize one and rule it out. A project that needs a live environment to act in will not fit in a term.
 
+![ReinforcementLearningGrid](assets/ReinforcementLearningGrid.png)
+
+The agent only records what happened after it moved. Each row is a state, an action, and a reward, and the +20 at the exit is what the earlier steps were aiming at.
+
 ## From data to a result you trust
 
 ### Should this be machine learning at all?
@@ -215,6 +219,10 @@ The predicted demand is a starting value, plus so much per degree.
 
 Demand is highest in the cold and falls as it warms, mostly. The reading at −10.9 °C is the highest of all five, which is the wrong way round, so no straight line passes through all five points. That is what the method assumes: a line, plus something it cannot explain.
 
+![TemperatureAndDemand](assets/TemperatureAndDemand.png)
+
+The five points fall as temperature rises, except the reading at −10.9 °C. A straight line can follow the trend. It cannot pass through every point.
+
 ### Residual sum of squares
 
 Two numbers to choose. The **residual** on one row is what happened, minus what the line said. Square each residual, add them up, and that total is the **residual sum of squares**, RSS. It is the number that decides which line wins.
@@ -294,6 +302,10 @@ Join any two points on the curve with a straight line.
 - **Neither.** Above for one pair, below for another. Several stationary points, and solving does not say which one you found.
 
 The usable test is the second derivative: $f''(x) \ge 0$ everywhere means convex. The RSS of a linear model is convex, so today's search cannot get stuck. A neural network's cost is the third case in millions of dimensions.
+
+![ConvexConcaveNeither](assets/ConvexConcaveNeither.png)
+
+On the convex curve every chord lies above the curve, so its one stationary point is a minimum. The third curve has chords above it and below it, so finding a flat slope does not say which valley you landed in.
 
 ### Set each slope to zero
 
@@ -399,6 +411,10 @@ On a 20% test split with `random_state=0`:
 - $R^2 = 0.376$ on the rows it was fitted to, and $0.191$ on the 89 it was not
 
 Two parameters cannot memorize 353 rows, so the gap is a small test set, not a model that memorized the training rows. The score you report is the second one.
+
+![SameFitThreePictures](assets/SameFitThreePictures.png)
+
+`bmi` wins the ranking at 0.59. The line is drawn through rows it was not fitted to, and predicted against actual the cloud is wide: $R^2$ is 0.191. Both the fit and that held-out score belong in the report.
 
 ## Take these away
 

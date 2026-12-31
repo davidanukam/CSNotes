@@ -247,6 +247,10 @@ We say that a game **halts** iff it reaches some stable configuration.
 
 The slide draws a blinker next to a still plus-shape. The blinker is a live vertical triple that becomes a horizontal triple and then comes back, so that configuration does not halt. A still life, or an empty grid, does halt.
 
+![GameOfLifeBlinkerAndPlus](assets/GameOfLifeBlinkerAndPlus.png)
+
+The vertical triple on the left is the blinker. The plus on the right is a still life, so that pattern has already halted.
+
 The lecture lists Game of Life as an equivalent formalism. With the right initial pattern it can simulate a Turing machine, so "did this Life game halt?" is as hard as the questions we ask about Turing machines.
 
 ## Elementary Cellular Automata
@@ -259,6 +263,10 @@ A **one-dimensional cellular automaton** is a line of cells. Each cell looks at 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Next | 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 |
 
-Reading those next-bits as a binary number gives $01101110_2 = 110$, which is why it is Rule 110. The slide also draws one starting row, black-white-black-white-black-white, so you can apply the table by hand and watch the next row appear.
+Reading those next-bits as a binary number gives $01101110_2 = 110$, which is why it is Rule 110. The slide also draws one starting row, white-black-white-white-black-white, so you can apply the table by hand and watch the next row appear.
+
+![Rule110StartingRow](assets/Rule110StartingRow.png)
+
+Each cell looks at itself and its two neighbors. The two black cells are not neighbors, so the next row depends on which neighborhoods those blacks create.
 
 Rule 110 is a tiny local rule, and it is still as powerful as a Turing machine once the program and the input are encoded in the first row. That is the cellular-automaton version of the thesis: even this model lands on the same class of computations.

@@ -20,6 +20,10 @@ Four families, on the same 14 labeled points:
 - A **tree** asks questions in order. The slide's path is $x_1 > 0.43$, then $x_2 \le 0.74$, and the leaf says class 1.
 - **$k$-nearest neighbors** lets the nearest stored points vote. The 3 nearest vote 2 to 1 for class 1.
 
+![ClassifierFamilies](assets/ClassifierFamilies.png)
+
+The same 14 points, four decisions. Nearest neighbors vote, a probability model returns a number, a margin keeps the widest street, and a tree asks yes-or-no questions.
+
 ## A score from word counts
 
 Each word is a feature, valued by its count in the review. A weight is learned from labeled reviews: positive for praise, negative for complaints, 0 for a word like "the". The score is the weighted sum of the counts, the same running total as a Chapter 2 prediction.
@@ -101,6 +105,10 @@ On the slide, three separating lines have margins 0.26, 0.20 and 0.17. The SVM's
 
 The street widens until its edges touch the nearest points. Those are the **support vectors**. Only they decide the line.
 
+![SvmWidestMargin](assets/SvmWidestMargin.png)
+
+Lines A, B and C all separate the classes. The SVM line is a new line, and its margin 0.55 is wider than any of those three. The ringed points are the support vectors.
+
 The margin is a distance, so the feature with the larger numbers decides the line. Standardize the features, fit again, and the street changes. Before scaling the margin is 0.30 and three support vectors hold it. After scaling the margin is 0.55 and two support vectors hold it. $k$-nearest neighbors needs the same scaling, because it also rests on distances.
 
 ### Soft margin
@@ -115,9 +123,17 @@ Two outliers sit deep among the other class, so no line separates the classes. A
 
 $C$ is a **hyperparameter**: chosen before training, not learned. A larger $C$ charges violations more, so the street gets narrower and allows fewer of them. The SVM charges each violation by how far it goes, not by the count. On this slide the narrow street's violation cost is 7.04, against 6.23 for the street it actually picks, so it never chooses the narrow one. With a soft margin, every point on an edge of the street, inside the street, or on the wrong side is a support vector.
 
+![SoftMarginAndC](assets/SoftMarginAndC.png)
+
+Small $C$ keeps a wide street and allows many violations. Large $C$ narrows the street. The chosen setting sits between them, and the street with only 2 violations is not the one it picks.
+
 ### A curved boundary
 
 When no straight line separates the classes, add polynomial features, powers of the features already there. A straight line in the new features is a curved boundary in the original ones. On the slide, a height of 1.44 separates one class below from the other above, and a second boundary puts one class between two curves and the other class outside.
+
+![PolynomialBoundary](assets/PolynomialBoundary.png)
+
+The new feature $x^2$ lifts the outer points. A flat cut at 1.44 comes back as two thresholds on $x$, so the boundary in the original picture is curved.
 
 A **kernel** scores how similar two points are. The SVM needs only these scores, never the new columns. That is the kernel trick. The **radial basis function** kernel, scikit-learn's default, scores by distance: 1 for the same point, near 0 for distant points. Each support vector pulls its neighborhood toward its own class.
 
@@ -131,9 +147,13 @@ $k$-nearest neighbors labels a new point by the majority vote of the $k$ stored 
 
 With $k = 3$ and 2 classes the vote cannot tie, which is why $k$ is odd. On the slide, 2 blue and 1 orange predicts 1.
 
+![KnnVote](assets/KnnVote.png)
+
+The ringed neighbors are the 3 nearest stored points. Two are blue and one is orange, so the new point is predicted 1. Repeating that vote on a grid draws the boundary.
+
 $k$ and the distance are hyperparameters. Both change the boundary. Standardize first.
 
-The distance can change the vote. At distance 1 from the center, Euclidean distance gives 2 of 3 blue and predicts 1, while Manhattan or Chebyshev gives 1 of 3 blue and predicts 0. Chebyshev distance is the largest coordinate gap, $\max(3, 4) = 4$.
+The **type** of distance can change the vote. At distance 1 from the center, Euclidean distance gives 2 of 3 blue and predicts 1, while Manhattan or Chebyshev gives 1 of 3 blue and predicts 0. Chebyshev distance is the largest coordinate gap, $\max(3, 4) = 4$.
 
 Other distances the slide names: cosine, for text; Mahalanobis, for correlated features; and a count of coordinates that differ, for categories. Two of five coordinates differing is a distance of $2/5$.
 
@@ -196,7 +216,15 @@ The **F1-score** is the harmonic mean of the two. It is high only when both are 
 
 Each threshold gives one point: false positive rate across, true positive rate up. Sweeping the threshold from 1 down to 0 traces the **receiver operating characteristic** curve. The closer it runs to the top-left corner, the better.
 
+![RocCurve](assets/RocCurve.png)
+
+At threshold 0.50 the true positive rate is 6/8 and the false positive rate is 1/12. That pair is one point on the curve. Moving the threshold traces the rest of it.
+
 The **area under the curve** sums the curve up in one number, from 0.5 for guessing to 1 for a perfect classifier. On the slide, AUC $= 0.896$: 86 of the 96 cells lie under the curve. Pick one positive review and one negative review at random. The AUC is the chance the positive one has the higher probability. One pair on the slide is backwards: the negative review has 0.66 and the positive one has 0.62. The AUC uses no threshold, only the order of the probabilities.
+
+![AreaUnderRoc](assets/AreaUnderRoc.png)
+
+86 of the 96 cells lie under the curve, so the AUC is 0.896. The one backwards pair is the negative review at 0.66 ranked above the positive review at 0.62.
 
 ## The same classifiers in code
 

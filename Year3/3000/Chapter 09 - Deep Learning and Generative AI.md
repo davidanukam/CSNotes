@@ -28,6 +28,10 @@ $$
 
 $z > 0$ means a top edge: ink below, white above. A negative value marks the opposite edge.
 
+![OneConvolution](assets/OneConvolution.png)
+
+The filter sits on one patch of the 3. The bottom of that patch is ink and the top is blank, so the nine products add to 39. That 39 means a top edge.
+
 ### The feature map
 
 An 8 by 8 image and a 3 by 3 filter give $8 - 3 + 1 = 6$ positions per row, a 6 by 6 map. The 39 sits at row 6, column 3 of that map. Move the patch one pixel right and the 39 moves one column right. **Weight sharing** means the same 9 weights and 1 bias are used everywhere: 10 parameters, for an image of any size.
@@ -45,6 +49,10 @@ The full map of this filter on the 3 is
 
 ReLU sets the negative values to 0. Eight learned filters produce 8 maps. Each filter has 9 weights and 1 bias, so the layer has $8 \times 10 = 80$ parameters.
 
+![SlidingTheFilter](assets/SlidingTheFilter.png)
+
+The same 9 weights slide across the image. The 39 moves with the patch, and the map records where that top edge was found.
+
 ### Padding, stride, pooling
 
 **Padding** adds a ring of zeros around the image so the filter can sit on the edge pixels. With padding 1, an 8 by 8 image and a 3 by 3 filter keep an 8 by 8 map: $8 + 2 - 3 + 1 = 8$.
@@ -52,6 +60,10 @@ ReLU sets the negative values to 0. Eight learned filters produce 8 maps. Each f
 **Stride** is how far the filter moves. Stride 1 moves one pixel and gives 6 positions per row. Stride 2 jumps two pixels and gives 3 positions per row, 9 numbers instead of 36. Stride 2 never visits the patch that produced the 39, so that 39 is lost. A reduction that keeps the largest value can keep it.
 
 **Max pooling** splits the map into 2 by 2 blocks and keeps the largest value in each block. The 6 by 6 map becomes 3 by 3. The 39 stays. Mean pooling of one block on the slide is $94 / 4 = 23.5$. Pooling has no parameters.
+
+![StrideAndPooling](assets/StrideAndPooling.png)
+
+Max pooling keeps the largest value in each 2 by 2 block. The 39 stays in the smaller map, so the top edge is still found. Mean pooling of that same block is 23.5.
 
 A layer-1 unit sees 3 by 3 pixels. A second 3 by 3 layer sees 5 by 5 of the image. A 2 by 2 pool between them doubles what every later layer sees. The dense layer at the end sees all 64 pixels.
 
@@ -70,6 +82,10 @@ $$
 $$
 
 Trained on the same 1,077 digits as the Chapter 7 network, it reads 350 of 360 test images, accuracy 0.972. Move the test images by 1 pixel and the dense network suffers more: 38 of the 64 pixels change value, and a dense unit treats each pixel as a separate input. The convolution sees the same edge one pixel over.
+
+![WholeConvolutionalNetwork](assets/WholeConvolutionalNetwork.png)
+
+The digit goes through two convolutions and two pools, then a dense layer turns the last maps into 10 scores. Each pool halves the map, and the filter count doubles.
 
 A color image has 3 channels. A 5 by 5 filter on a 7 by 7 color image has $5 \times 5 \times 3 = 75$ weights and 1 bias, 76 parameters, and $7 - 5 + 1 = 3$ positions per row. Twenty such filters have $20 \times 76 = 1{,}520$ parameters.
 
@@ -99,6 +115,10 @@ The error signal that trains an early step is multiplied once per later step. A 
 
 A **transformer** stacks attention blocks. The original transformer stacks each block 6 times. An encoder reads the input. A decoder writes the output, and while it writes it looks back at the encoder's words. The translation on the slide is "J'aime la science des données".
 
+![TransformerAttention](assets/TransformerAttention.png)
+
+The encoder reads the whole input with attention. The decoder writes one token at a time and looks back at the encoder while it writes.
+
 ## Generative models
 
 A **discriminative** model answers a question about an input: $P(3 \mid x)$. A **generative** model learns what the data looks like, and it can create a new example. The boundary of a classifier is where $P = 0.5$. A generative model of the digit 3 puts high density on the images that look like a 3, and a new point drawn from that density is a new 3.
@@ -108,6 +128,14 @@ A **discriminative** model answers a question about an input: $P(3 \mid x)$. A *
 An **autoencoder** compresses an input and rebuilds it. The encoder squeezes 64 pixels into 2 numbers. The decoder rebuilds the 64 pixels. The loss is the squared difference between the input and the rebuild. No labels are used. A code of 2 numbers forces the network to keep what the digits have in common.
 
 The handwritten 3 on the slide has code $z = (-9.66,\ -8.81)$. The rebuild's loss on that slide is $1.22 / 64 = 0.019$. A nearby code, $(-6.59,\ -7.30)$, has a nearest test image that is a 3, at distance 0.17. Decode a point of your choosing and the decoder draws a digit that was not in the training set.
+
+![AutoencoderSqueeze](assets/AutoencoderSqueeze.png)
+
+The encoder squeezes 64 pixels into 2 numbers. The decoder rebuilds the pixels from those 2 numbers. The loss compares the rebuild with the original, and no label is used.
+
+![LatentSpaceDigits](assets/LatentSpaceDigits.png)
+
+Each digit becomes a point in the 2-number code. A point between the training codes decodes to a digit that was not in the training set.
 
 The trained 64-32-2-32-64 autoencoder has 4,354 parameters and a test mean squared error of 0.038. PCA down to 2 numbers scores 0.053 on the same comparison. The autoencoder's reconstruction is a little better, and unlike PCA it can decode a new code.
 

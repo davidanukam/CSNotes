@@ -261,6 +261,10 @@ Compare this with $L_q$ in [Undecidability](Undecidability.md). $L_q$ only asks 
 
 There are uncountably many non-SD languages and only countably infinitely many TMs, so only countably many SD languages. The class of non-SD languages is therefore much bigger than SD. Regular languages sit inside context-free languages, which sit inside D, which sits inside SD. Everything outside SD is non-SD.
 
+![DiagramOfLanguagesAndMachines](assets/DiagramOfLanguagesAndMachines.png)
+
+The nested rings stop at SD. Turing machines fill the SD ring, including the D ring inside it, and every language outside that outer ring is non-SD.
+
 Non-SD languages usually involve either an **infinite search** or **knowing that a TM will loop forever**:
 
 - $\neg H = \{\langle M, w\rangle : \text{TM } M \text{ does not halt on } w\}$ requires knowing that $M$ loops.
