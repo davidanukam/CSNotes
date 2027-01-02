@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 export function CopyMarkdownButton({ markdown }: { markdown: string }) {
   const [copied, setCopied] = useState(false);
@@ -12,8 +13,8 @@ export function CopyMarkdownButton({ markdown }: { markdown: string }) {
   }
 
   return (
-    <button className="copy-btn" type="button" onClick={copy}>
+    <Button className="copy-btn" type="button" variant="outline" onClick={copy}>
       {copied ? "Copied" : "Copy markdown"}
-    </button>
+    </Button>
   );
 }

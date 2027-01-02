@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { FolderIcon, PageIcon } from "@/components/KindIcon";
+import { Button } from "@/components/ui/button";
 import {
   filterSearchEntries,
   highlightParts,
@@ -362,8 +363,10 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         </kbd>
       ) : null}
       <span className="search-divider" aria-hidden="true" />
-      <button
+      <Button
         type="button"
+        variant="ghost"
+        size="icon-xs"
         className="search-toggle"
         aria-pressed={matchCase}
         aria-label="Match Case"
@@ -372,9 +375,11 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         onClick={toggleCase}
       >
         Aa
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
+        variant="ghost"
+        size="icon-xs"
         className="search-toggle search-toggle-word"
         aria-pressed={wholeWord}
         aria-label="Match Whole Word"
@@ -383,9 +388,11 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         onClick={toggleWord}
       >
         ab
-      </button>
-      <button
+      </Button>
+      <Button
         type="button"
+        variant="ghost"
+        size="icon-xs"
         className="search-glass"
         aria-label="Search"
         onMouseDown={holdFocus}
@@ -395,7 +402,7 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         }}
       >
         <SearchIcon />
-      </button>
+      </Button>
       <div className="sr-only" aria-live="polite">
         {open ? (results.length === 0 ? "No results" : `${results.length} results`) : ""}
       </div>

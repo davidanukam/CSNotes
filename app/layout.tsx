@@ -52,8 +52,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const dataTheme = theme === "light" ? "light" : "dark";
 
   return (
-    <html lang="en" data-theme={dataTheme} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${inter.variable} ${inter.className}`} suppressHydrationWarning>
+    <html lang="en" data-theme={dataTheme} data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
+      <body className={inter.className} suppressHydrationWarning>
         {children}
       </body>
     </html>
