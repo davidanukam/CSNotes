@@ -2,13 +2,67 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { ExplorerFolderIcon } from "@/components/FileIcons";
 
-export function ExplorerNav({
-  years,
-}: {
-  years: { slug: string; label: string }[];
-}) {
+export type NavNode = {
+  href: string;
+  label: string;
+  title?: string;
+  children?: NavNode[];
+};
+
+function pathActive(pathname: string, href: string) {
+  if (href === "/") return true;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function NavBranch({ node, depth, pathname }: { node: NavNode; depth: number; pathname: string }) {
+  const children = node.children ?? [];
+  const current = pathname === node.href;
+  const inPath = pathActive(pathname, node.href);
+  const [open, setOpen] = useState(inPath);
+
+  useEffect(() => {
+    if (inPath) setOpen(true);
+  }, [inPath]);
+
+  return (
+    <div className="explorer-nav-branch">
+      <div className={`explorer-nav-row${current ? " is-current" : ""}`} style={{ paddingLeft: `${0.2 + depth * 0.85}rem` }}>
+        {children.length > 0 ? (
+          <button
+            className="explorer-nav-twist"
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? `Collapse ${node.label}` : `Expand ${node.label}`}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "▾" : "▸"}
+          </button>
+        ) : (
+          <span className="explorer-nav-twist-spacer" />
+        )}
+        <Link
+          className="explorer-nav-item"
+          href={node.href}
+          title={node.title ?? node.label}
+          onClick={() => {
+            if (children.length > 0) setOpen(true);
+          }}
+        >
+          <ExplorerFolderIcon />
+          <span>{node.label}</span>
+        </Link>
+      </div>
+      {open
+        ? children.map((child) => <NavBranch key={child.href} node={child} depth={depth + 1} pathname={pathname} />)
+        : null}
+    </div>
+  );
+}
+
+export function ExplorerNav({ tree }: { tree: NavNode[] }) {
   const pathname = usePathname() || "/";
 
   return (
@@ -17,20 +71,7 @@ export function ExplorerNav({
         <span className="nav-label-windows">This PC</span>
         <span className="nav-label-mac">Favorites</span>
       </p>
-      <Link className={`explorer-nav-item${pathname === "/" ? " is-current" : ""}`} href="/">
-        <ExplorerFolderIcon />
-        CSNotes
-      </Link>
-      {years.map((year) => {
-        const href = `/${year.slug}`;
-        const current = pathname === href || pathname.startsWith(`${href}/`);
-        return (
-          <Link key={year.slug} className={`explorer-nav-item${current ? " is-current" : ""}`} href={href}>
-            <ExplorerFolderIcon />
-            {year.label}
-          </Link>
-        );
-      })}
+      <NavBranch node={{ href: "/", label: "CSNotes", children: tree }} depth={0} pathname={pathname} />
     </nav>
   );
 }

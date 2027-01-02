@@ -3,13 +3,29 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import type { Heading } from "@/lib/content";
 
-const TOP_OFFSET = 96;
+function noteScroller() {
+  const scroller = document.querySelector(".note-scroll");
+  return scroller instanceof HTMLElement ? scroller : null;
+}
+
+function scrollToHeading(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const scroller = noteScroller();
+  if (!scroller) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    return;
+  }
+  const top = el.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 12;
+  scroller.scrollTo({ top, behavior: "smooth" });
+}
 
 export function OnThisPage({ headings }: { headings: Heading[] }) {
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
     if (headings.length === 0) return;
+    const scroller = noteScroller();
 
     function headingNodes() {
       return headings.flatMap((heading) => {
@@ -21,12 +37,15 @@ export function OnThisPage({ headings }: { headings: Heading[] }) {
     function computeActive() {
       const items = headingNodes();
       if (items.length === 0) return;
-
+      const root = noteScroller();
+      const rootTop = root ? root.getBoundingClientRect().top : 0;
+      const rootBottom = root ? root.getBoundingClientRect().bottom : window.innerHeight;
       const last = items[items.length - 1];
-      const lastTop = last.el.getBoundingClientRect().top;
-      const scrolledToEnd =
-        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
-      const lastVisible = lastTop < window.innerHeight && last.el.getBoundingClientRect().bottom > 0;
+      const scrolledToEnd = root
+        ? root.scrollTop + root.clientHeight >= root.scrollHeight - 24
+        : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      const lastBox = last.el.getBoundingClientRect();
+      const lastVisible = lastBox.top < rootBottom && lastBox.bottom > rootTop;
 
       if (scrolledToEnd && lastVisible) {
         setActiveId(last.id);
@@ -35,46 +54,32 @@ export function OnThisPage({ headings }: { headings: Heading[] }) {
 
       let current = items[0].id;
       for (const item of items) {
-        if (item.el.getBoundingClientRect().top <= TOP_OFFSET) current = item.id;
+        if (item.el.getBoundingClientRect().top <= rootTop + 28) current = item.id;
       }
       setActiveId(current);
     }
 
     computeActive();
-    window.addEventListener("scroll", computeActive, { passive: true });
+    const target: HTMLElement | Window = scroller ?? window;
+    target.addEventListener("scroll", computeActive, { passive: true });
     window.addEventListener("hashchange", computeActive);
     window.addEventListener("resize", computeActive);
+    if (window.location.hash) scrollToHeading(decodeURIComponent(window.location.hash.slice(1)));
     return () => {
-      window.removeEventListener("scroll", computeActive);
+      target.removeEventListener("scroll", computeActive);
       window.removeEventListener("hashchange", computeActive);
       window.removeEventListener("resize", computeActive);
     };
   }, [headings]);
 
-  function handleClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
-      return;
-    }
-
-    const el = document.getElementById(id);
-    if (!el) return;
-
-    event.preventDefault();
-    const hash = `#${id}`;
-    if (window.location.hash !== hash) {
-      history.pushState(null, "", hash);
-    }
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
   if (headings.length === 0) return null;
 
   function onHeadingClick(event: MouseEvent<HTMLAnchorElement>, id: string) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    const el = document.getElementById(id);
-    if (!el) return;
-    window.history.replaceState(null, "", `#${id}`);
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const hash = `#${id}`;
+    if (window.location.hash !== hash) history.pushState(null, "", hash);
+    scrollToHeading(id);
   }
 
   return (

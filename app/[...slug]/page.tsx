@@ -193,7 +193,7 @@ function NotePage({
     <>
       <ExplorerFrame backHref={note.parentHref} markdown={note.markdown} status={note.meta.title}>
       <main className="note-layout">
-        <article>
+        <article className="note-scroll">
           <NoteNav neighbors={neighbors} placement="top" />
           <div className="toc-mobile">
             <OnThisPage headings={headings} />
