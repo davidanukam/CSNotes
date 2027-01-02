@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { MarkdownBody } from "@/components/MarkdownBody";
 import { NoteNav } from "@/components/NoteNav";
 import { OnThisPage } from "@/components/OnThisPage";
-import { TopBar } from "@/components/TopBar";
+import { ExplorerFrame } from "@/components/ExplorerFrame";
 import { CourseCardGrid, EntryCardGrid } from "@/components/LinkCards";
 import {
   decodeParam,
@@ -75,17 +75,18 @@ function YearPage({ yearSlug }: { yearSlug: string }) {
 
   return (
     <>
-      <TopBar backHref="/" />
-      <main className="shell">
-        <div className="page-heading">
-          <h1>{year.label}</h1>
-        </div>
-        {year.comingSoon ? (
-          <p className="muted">Coming Soon</p>
-        ) : (
-          <CourseCardGrid yearSlug={year.slug} courses={year.courses} />
-        )}
-      </main>
+      <ExplorerFrame
+        backHref="/"
+        status={
+          year.comingSoon
+            ? "Coming Soon"
+            : `${year.courses.length} ${year.courses.length === 1 ? "item" : "items"}`
+        }
+      >
+        <main className="shell">
+          {year.comingSoon ? <p className="muted">Coming Soon</p> : <CourseCardGrid yearSlug={year.slug} courses={year.courses} />}
+        </main>
+      </ExplorerFrame>
     </>
   );
 }
@@ -96,23 +97,22 @@ function CoursePage({ yearSlug, courseCode }: { yearSlug: string; courseCode: st
 
   return (
     <>
-      <TopBar backHref={hrefFor(yearSlug)} />
-      <main className="shell">
-        <div className="page-heading">
-          <span className="code">{course.code}</span>
-          <h1>{course.comingSoon ? "Coming Soon" : course.title}</h1>
-        </div>
-        {course.comingSoon ? (
-          <p className="muted">Notes for this course have not been added yet.</p>
-        ) : (
-          <EntryCardGrid
-            yearSlug={yearSlug}
-            courseFolder={course.folder}
-            segments={[]}
-            entries={course.entries}
-          />
-        )}
-      </main>
+      <ExplorerFrame
+        backHref={hrefFor(yearSlug)}
+        status={
+          course.comingSoon
+            ? "Coming Soon"
+            : `${course.entries.length} ${course.entries.length === 1 ? "item" : "items"}`
+        }
+      >
+        <main className="shell">
+          {course.comingSoon ? (
+            <p className="muted">Notes for this course have not been added yet.</p>
+          ) : (
+            <EntryCardGrid yearSlug={yearSlug} courseFolder={course.folder} segments={[]} entries={course.entries} />
+          )}
+        </main>
+      </ExplorerFrame>
     </>
   );
 }
@@ -163,19 +163,19 @@ function FolderPage({
 }) {
   return (
     <>
-      <TopBar backHref={backHref} />
-      <main className="shell">
-        <div className="page-heading">
-          <span className="code">{code}</span>
-          <h1>{title}</h1>
-        </div>
-        <EntryCardGrid
-          yearSlug={yearSlug}
-          courseFolder={courseFolder}
-          segments={segments}
-          entries={entries}
-        />
-      </main>
+      <ExplorerFrame
+        backHref={backHref}
+        status={`${entries.length} ${entries.length === 1 ? "item" : "items"}`}
+      >
+        <main className="shell">
+          <EntryCardGrid
+            yearSlug={yearSlug}
+            courseFolder={courseFolder}
+            segments={segments}
+            entries={entries}
+          />
+        </main>
+      </ExplorerFrame>
     </>
   );
 }
@@ -191,7 +191,7 @@ function NotePage({
 
   return (
     <>
-      <TopBar backHref={note.parentHref} markdown={note.markdown} />
+      <ExplorerFrame backHref={note.parentHref} markdown={note.markdown} status={note.meta.title}>
       <main className="note-layout">
         <article>
           <NoteNav neighbors={neighbors} placement="top" />
@@ -203,6 +203,7 @@ function NotePage({
         </article>
         <OnThisPage headings={headings} />
       </main>
+      </ExplorerFrame>
     </>
   );
 }

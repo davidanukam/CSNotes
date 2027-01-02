@@ -48,11 +48,14 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const theme = (await cookies()).get("theme")?.value;
+  const cookieStore = await cookies();
+  const theme = cookieStore.get("theme")?.value;
+  const os = cookieStore.get("os")?.value;
   const dataTheme = theme === "light" ? "light" : "dark";
+  const dataOs = os === "mac" ? "mac" : "windows";
 
   return (
-    <html lang="en" data-theme={dataTheme} data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
+    <html lang="en" data-theme={dataTheme} data-os={dataOs} data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
       <body className={inter.className} suppressHydrationWarning>
         {children}
       </body>
