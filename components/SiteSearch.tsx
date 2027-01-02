@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { FolderIcon, PageIcon } from "@/components/KindIcon";
 import { Button } from "@/components/ui/button";
@@ -117,9 +117,38 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
     };
   }, [open]);
 
+  useLayoutEffect(() => {
+    if (!open) return;
+    function place() {
+      let bottom = 0;
+      document.querySelectorAll(".os-titlebar, .topbar, .topbar *").forEach((node) => {
+        if (!(node instanceof HTMLElement)) return;
+        const style = getComputedStyle(node);
+        if (style.display === "none" || style.visibility === "hidden") return;
+        const rect = node.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        bottom = Math.max(bottom, rect.bottom);
+      });
+      if (bottom === 0) bottom = 96;
+      document.documentElement.style.setProperty("--search-top", `${Math.ceil(bottom + 8)}px`);
+    }
+    place();
+    window.addEventListener("resize", place);
+    return () => {
+      window.removeEventListener("resize", place);
+      document.documentElement.style.removeProperty("--search-top");
+    };
+  }, [open]);
+
   useEffect(() => {
     if (!open || selected < 0) return;
-    document.getElementById(`${listId}-opt-${selected}`)?.scrollIntoView({ block: "nearest" });
+    const option = document.getElementById(`${listId}-opt-${selected}`);
+    const list = option?.closest(".search-list");
+    if (!(option instanceof HTMLElement) || !(list instanceof HTMLElement)) return;
+    const listBox = list.getBoundingClientRect();
+    const optionBox = option.getBoundingClientRect();
+    if (optionBox.top < listBox.top) list.scrollTop -= listBox.top - optionBox.top;
+    else if (optionBox.bottom > listBox.bottom) list.scrollTop += optionBox.bottom - listBox.bottom;
   }, [open, selected, listId, results]);
 
   function dismiss() {

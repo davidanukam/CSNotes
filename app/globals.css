@@ -7,6 +7,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
+  --font-sans: "Segoe UI Variable", "Segoe UI", sans-serif;
   --desktop: #0f0f0f;
   --bg: #202020;
   --bg-raised: #2b2b2b;
@@ -98,6 +99,7 @@ html[data-theme="light"] {
 }
 
 html[data-os="mac"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
   --desktop: #111113;
   --bg: #1e1e1e;
   --bg-raised: #2c2c2e;
@@ -149,13 +151,16 @@ body {
   color: var(--text);
 }
 
-body {
-  font-family: "Segoe UI", "Segoe UI Variable", var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  line-height: 1.5;
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
 }
 
-html[data-os="mac"] body {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", var(--font-sans), sans-serif;
+body {
+  line-height: 1.5;
 }
 
 a {
@@ -1600,12 +1605,15 @@ html[data-theme="light"] {
   position: fixed;
   z-index: 35;
   left: 50%;
-  top: calc(var(--header-h) + (100vh - var(--header-h)) / 2);
-  transform: translate(-50%, -50%);
+  top: var(--search-top, 6.5rem);
+  bottom: 0.75rem;
+  transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   width: min(44rem, calc(100vw - 1.5rem));
-  max-height: calc(100vh - var(--header-h) - 2rem);
+  height: fit-content;
+  max-height: calc(100dvh - var(--search-top, 6.5rem) - 0.75rem);
+  margin-block: auto;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -1618,10 +1626,10 @@ html[data-theme="light"] {
   list-style: none;
   margin: 0;
   padding: 0.4rem;
+  flex: 1 1 auto;
   overflow-y: auto;
   overscroll-behavior: contain;
   min-height: 0;
-  max-height: calc(100vh - var(--header-h) - 6rem);
 }
 
 .search-hit {
@@ -1695,6 +1703,7 @@ html[data-theme="light"] {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  flex: none;
   flex-wrap: wrap;
   padding: 0.5rem 0.85rem;
   border-top: 1px solid var(--line);
@@ -1723,11 +1732,11 @@ html[data-theme="light"] {
 @keyframes search-pop {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + 8px));
+    transform: translate(-50%, 8px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, 0);
   }
 }
 

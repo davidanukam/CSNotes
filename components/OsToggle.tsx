@@ -17,7 +17,12 @@ export function OsToggle() {
   useEffect(() => {
     try {
       const stored = localStorage.getItem("os");
-      if (stored === "windows" || stored === "mac") persistOs(stored);
+      if (stored === "windows" || stored === "mac") {
+        persistOs(stored);
+        return;
+      }
+      const detected = /Mac|iPhone|iPad|iPod/.test(navigator.userAgent) ? "mac" : "windows";
+      persistOs(detected);
     } catch {
       /* ignore */
     }

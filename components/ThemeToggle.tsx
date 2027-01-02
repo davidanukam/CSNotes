@@ -18,6 +18,7 @@ export function ThemeToggle() {
     try {
       const stored = localStorage.getItem("theme");
       if (stored === "light" || stored === "dark") persistTheme(stored);
+      else persistTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
     } catch {
       /* ignore */
     }
