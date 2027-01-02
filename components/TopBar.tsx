@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getSearchIndex } from "@/lib/content";
 import { BackButton } from "./BackButton";
 import { CopyMarkdownButton } from "./CopyMarkdownButton";
+import { FeedbackButton } from "./FeedbackButton";
 import { SiteSearch } from "./SiteSearch";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -32,6 +33,7 @@ export function TopBar({
       </div>
       <div className="topbar-right">
         {markdown ? <CopyMarkdownButton markdown={markdown} /> : null}
+        <FeedbackButton />
         <ThemeToggle />
       </div>
     </header>

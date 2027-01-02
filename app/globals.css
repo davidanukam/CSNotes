@@ -126,8 +126,9 @@ html[data-theme="light"] .nav-pill {
 .brand {
   display: inline-flex;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 50%;
   line-height: 0;
+  overflow: hidden;
 }
 
 .brand:hover {
@@ -138,7 +139,7 @@ html[data-theme="light"] .nav-pill {
   width: 2.35rem;
   height: 2.35rem;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 50%;
   transition: transform 160ms ease;
 }
 
@@ -1707,6 +1708,115 @@ html[data-theme="light"] .hljs-deletion {
     opacity: 1;
     transform: translate(-50%, -50%);
   }
+}
+
+.feedback-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: var(--lightbox-bg);
+}
+
+.feedback-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(32rem, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  padding: 1.1rem 1.15rem 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-raised);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.feedback-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.feedback-close {
+  padding: 0.3rem 0.75rem;
+}
+
+.feedback-lead,
+.feedback-sent,
+.feedback-error {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+}
+
+.feedback-error {
+  color: #e07070;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 0.75rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 0.2rem;
+}
+
+.feedback-kinds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.feedback-kinds legend,
+.feedback-field {
+  font-size: 0.92rem;
+}
+
+.feedback-kinds label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.feedback-field {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.feedback-field textarea,
+.feedback-field input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+}
+
+.feedback-field textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+
+.feedback-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 0 1rem;
+  background: var(--bg-raised);
 }
 
 @media (max-width: 760px) {
