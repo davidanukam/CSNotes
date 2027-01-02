@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { HoverTip } from "@/components/HoverTip";
+import { BackIcon } from "@/components/ToolbarIcons";
 import { Button } from "@/components/ui/button";
 
 export function BackButton({ href }: { href: string }) {
   return (
-    <Button className="back-btn" variant="outline" asChild>
-      <Link href={href} aria-label="Back">
-        <span aria-hidden="true">←</span>
-        <span className="back-label">Back</span>
-      </Link>
-    </Button>
+    <HoverTip label="Back">
+      <Button className="icon-btn back-btn" variant="outline" size="icon" asChild>
+        <Link href={href} aria-label="Back">
+          <BackIcon />
+        </Link>
+      </Button>
+    </HoverTip>
   );
 }

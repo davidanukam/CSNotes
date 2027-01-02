@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, FormEvent, useContext, useEffect, useId, useMemo, useRef, useState } from "react";
+import { HoverTip } from "@/components/HoverTip";
+import { FeedbackIcon } from "@/components/ToolbarIcons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -55,16 +57,20 @@ export function FeedbackButton() {
   const { open, setOpen } = useFeedback();
 
   return (
-    <Button
-      className="copy-btn feedback-btn"
-      type="button"
-      variant="outline"
-      aria-expanded={open}
-      aria-controls="feedback-pane"
-      onClick={() => setOpen(!open)}
-    >
-      Feedback
-    </Button>
+    <HoverTip label="Feedback">
+      <Button
+        className="icon-btn copy-btn feedback-btn"
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Feedback"
+        aria-expanded={open}
+        aria-controls="feedback-pane"
+        onClick={() => setOpen(!open)}
+      >
+        <FeedbackIcon />
+      </Button>
+    </HoverTip>
   );
 }
 

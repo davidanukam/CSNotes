@@ -252,12 +252,13 @@ html:not([data-theme="light"]) .brand-logo {
 .os-toggle {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   border: 1px solid var(--line);
   background: var(--bg-raised);
   color: var(--text);
   border-radius: var(--ui-radius);
-  padding: 0.32rem 0.7rem;
+  padding: 0;
   font: inherit;
   font-size: 0.86rem;
   cursor: pointer;
@@ -266,17 +267,71 @@ html:not([data-theme="light"]) .brand-logo {
 
 .icon-btn:hover,
 .copy-btn:hover,
-.back-btn:hover {
+.back-btn:hover,
+.os-toggle:hover {
   border-color: var(--accent-strong);
   color: var(--accent);
   text-decoration: none;
 }
 
+.icon-btn,
+.copy-btn,
+.back-btn,
+.os-toggle,
 .theme-toggle {
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.15rem;
+  height: 2.15rem;
   padding: 0;
   justify-content: center;
+}
+
+.hover-tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.hover-tip-label {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  left: 50%;
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: 0.28rem 0.48rem;
+  border: 1px solid var(--line);
+  border-radius: var(--ui-radius);
+  background: var(--bg-raised);
+  color: var(--text);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.ui-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.ui-icon-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+html[data-os="mac"] .ui-icon {
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.os-toggle-windows,
+.os-toggle-mac {
+  display: inline-flex;
 }
 
 .theme-icon {
@@ -1496,11 +1551,16 @@ html[data-theme="light"] {
   gap: 0.12rem;
   flex: 1;
   min-width: 0;
-  height: 2.4rem;
-  padding: 0 0.3rem 0 0.8rem;
+  height: 2rem;
+  padding: 0 0.28rem 0 0.7rem;
   border: 1px solid var(--line);
   border-radius: var(--ui-radius);
   background: var(--bg);
+}
+
+html[data-os="mac"] .nav-search {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, var(--bg-raised));
 }
 
 .nav-search.is-open,
@@ -1968,11 +2028,14 @@ html[data-theme="light"] {
   background: var(--bg-raised);
 }
 
-@media (max-width: 760px) {
-  :root {
-    --header-h: 7.75rem;
+@media (max-width: 860px) {
+  :root,
+  html[data-os="mac"] {
+    --header-h: 5.4rem;
   }
+}
 
+@media (max-width: 760px) {
   .topbar {
     gap: 0.45rem;
     padding: 0.45rem 0.55rem;
@@ -1997,17 +2060,20 @@ html[data-theme="light"] {
   }
 }
 
+@media (max-width: 520px) {
+  .explorer-crumb:not(:first-child):not(:last-child) {
+    display: none;
+  }
+}
+
 @media (max-width: 360px) {
   .topbar-left,
   .topbar-right {
     gap: 0.4rem;
   }
 
-  .back-btn,
-  .copy-btn {
-    padding-inline: 0.6rem;
-    font-size: 0.82rem;
-    white-space: nowrap;
+  .topbar-right {
+    gap: 0.3rem;
   }
 }
 
@@ -2098,12 +2164,19 @@ html[data-os="mac"] .os-window {
 .os-titlebar {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.45rem;
   min-height: 2.15rem;
-  padding: 0 0.7rem;
+  padding: 0 0 0 0.7rem;
   background: var(--header-bg);
   border-bottom: 1px solid var(--line);
+  border-radius: 7px 7px 0 0;
   user-select: none;
+}
+
+html[data-os="mac"] .os-titlebar {
+  padding-right: 0.7rem;
+  border-radius: 11px 11px 0 0;
 }
 
 .os-title-link {
@@ -2157,6 +2230,10 @@ html:not([data-theme="light"]) .os-title-icon {
   stroke-linecap: square;
 }
 
+.os-caption-close {
+  border-top-right-radius: 7px;
+}
+
 .os-caption-close:hover {
   background: #c42b1c;
   color: #fff;
@@ -2199,6 +2276,7 @@ html[data-os="mac"] .os-title {
   position: relative;
   top: auto;
   display: grid;
+  flex-shrink: 0;
   grid-template-columns: auto minmax(8rem, 1fr) minmax(10rem, 16rem) auto;
   align-items: center;
   gap: 0.55rem;
@@ -2224,6 +2302,13 @@ html[data-os="mac"] .os-title {
   display: inline-flex;
   align-items: center;
   min-width: 0;
+  flex: none;
+}
+
+.explorer-crumb:last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .explorer-crumb a,
@@ -2231,6 +2316,14 @@ html[data-os="mac"] .os-title {
   color: var(--text);
   font-size: 0.82rem;
   text-decoration: none;
+}
+
+.explorer-crumb-current {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .explorer-crumb a:hover {
@@ -2258,8 +2351,9 @@ html[data-os="mac"] .os-title {
   width: 2rem;
 }
 
-.back-btn {
-  padding-inline: 0.55rem;
+.back-btn .ui-icon {
+  width: 1.05rem;
+  height: 1.05rem;
 }
 
 .os-toggle-mac,
@@ -2320,14 +2414,14 @@ html[data-os="mac"] .icon-mac {
 .explorer-nav-twist,
 .explorer-nav-twist-spacer {
   flex: none;
-  width: 1.05rem;
-  height: 1.35rem;
+  width: 1.45rem;
+  height: 1.55rem;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 1.26rem;
   line-height: 1;
 }
 
@@ -2391,6 +2485,7 @@ html[data-os="mac"] .icon-mac {
 }
 
 .os-status {
+  flex-shrink: 0;
   padding: 0.28rem 0.75rem;
   border-top: 1px solid var(--line);
   background: var(--bg-raised);
@@ -2534,6 +2629,12 @@ html[data-theme="light"] .file-icon-note path:nth-of-type(3) {
     border-radius: 0;
   }
 
+  .os-titlebar,
+  html[data-os="mac"] .os-titlebar,
+  .os-caption-close {
+    border-radius: 0;
+  }
+
   .os-body,
   .os-body:has(.feedback-pane) {
     position: relative;
@@ -2574,14 +2675,39 @@ html[data-theme="light"] .file-icon-note path:nth-of-type(3) {
 
   .topbar {
     grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "back path actions"
+      "search search search";
+    gap: 0.4rem;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .topbar-left,
+  .topbar-right {
+    flex: 0 0 auto;
+    min-width: auto;
+  }
+
+  .topbar-left {
+    grid-area: back;
   }
 
   .explorer-path {
-    grid-column: 1 / -1;
+    grid-area: path;
   }
 
   .nav-pill {
-    grid-column: 1 / -1;
+    grid-area: search;
+    width: 100%;
+  }
+
+  .explorer-path {
+    padding: 0 0.5rem;
+  }
+
+  .topbar-right {
+    grid-area: actions;
+    gap: 0.3rem;
   }
 
   .explorer-nav-item {

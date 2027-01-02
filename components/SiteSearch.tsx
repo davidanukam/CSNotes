@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { HoverTip } from "@/components/HoverTip";
 import { FolderIcon, PageIcon } from "@/components/KindIcon";
 import { Button } from "@/components/ui/button";
 import {
@@ -62,15 +63,6 @@ function Highlight({
     ) : (
       <span key={index}>{part.text}</span>
     ),
-  );
-}
-
-function SearchIcon() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <circle cx="10.5" cy="10.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M15 15.2 19.2 19.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
   );
 }
 
@@ -392,46 +384,34 @@ export function SiteSearch({ entries }: { entries: SearchEntry[] }) {
         </kbd>
       ) : null}
       <span className="search-divider" aria-hidden="true" />
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        className="search-toggle"
-        aria-pressed={matchCase}
-        aria-label="Match Case"
-        title="Match Case (Alt+C)"
-        onMouseDown={holdFocus}
-        onClick={toggleCase}
-      >
-        Aa
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        className="search-toggle search-toggle-word"
-        aria-pressed={wholeWord}
-        aria-label="Match Whole Word"
-        title="Match Whole Word (Alt+W)"
-        onMouseDown={holdFocus}
-        onClick={toggleWord}
-      >
-        ab
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon-xs"
-        className="search-glass"
-        aria-label="Search"
-        onMouseDown={holdFocus}
-        onClick={() => {
-          setOpen(true);
-          inputRef.current?.focus();
-        }}
-      >
-        <SearchIcon />
-      </Button>
+      <HoverTip label="Match case">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          className="search-toggle"
+          aria-pressed={matchCase}
+          aria-label="Match Case"
+          onMouseDown={holdFocus}
+          onClick={toggleCase}
+        >
+          Aa
+        </Button>
+      </HoverTip>
+      <HoverTip label="Match whole word">
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-xs"
+          className="search-toggle search-toggle-word"
+          aria-pressed={wholeWord}
+          aria-label="Match Whole Word"
+          onMouseDown={holdFocus}
+          onClick={toggleWord}
+        >
+          ab
+        </Button>
+      </HoverTip>
       <div className="sr-only" aria-live="polite">
         {open ? (results.length === 0 ? "No results" : `${results.length} results`) : ""}
       </div>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { HoverTip } from "@/components/HoverTip";
+import { MacIcon, WindowsIcon } from "@/components/ToolbarIcons";
 import { Button } from "@/components/ui/button";
 
 function persistOs(os: "windows" | "mac") {
@@ -34,16 +36,22 @@ export function OsToggle() {
   }
 
   return (
-    <Button
-      className="os-toggle"
-      type="button"
-      variant="outline"
-      aria-label="Switch between Windows and macOS appearance"
-      title="Switch between Windows and macOS appearance"
-      onClick={toggle}
-    >
-      <span className="os-toggle-windows">macOS</span>
-      <span className="os-toggle-mac">Windows</span>
-    </Button>
+    <HoverTip label="Switch Windows and macOS appearance">
+      <Button
+        className="icon-btn os-toggle"
+        type="button"
+        variant="outline"
+        size="icon"
+        aria-label="Switch between Windows and macOS appearance"
+        onClick={toggle}
+      >
+        <span className="os-toggle-windows">
+          <MacIcon />
+        </span>
+        <span className="os-toggle-mac">
+          <WindowsIcon />
+        </span>
+      </Button>
+    </HoverTip>
   );
 }
