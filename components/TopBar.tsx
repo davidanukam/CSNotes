@@ -4,6 +4,7 @@ import { CopyMarkdownButton } from "./CopyMarkdownButton";
 import { ExplorerPath } from "./ExplorerPath";
 import { FeedbackButton } from "./FeedbackButton";
 import { OsToggle } from "./OsToggle";
+import { SidebarToggle } from "./SidebarToggle";
 import { SiteSearch } from "./SiteSearch";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -24,6 +25,7 @@ export function TopBar({
         <SiteSearch entries={entries} />
       </div>
       <div className="topbar-right">
+        <SidebarToggle />
         {markdown ? <CopyMarkdownButton markdown={markdown} /> : null}
         <FeedbackButton />
         <OsToggle />

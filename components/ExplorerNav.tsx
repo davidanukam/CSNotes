@@ -17,7 +17,17 @@ function pathActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
-function NavBranch({ node, depth, pathname }: { node: NavNode; depth: number; pathname: string }) {
+function NavBranch({
+  node,
+  depth,
+  pathname,
+  onNavigate,
+}: {
+  node: NavNode;
+  depth: number;
+  pathname: string;
+  onNavigate?: () => void;
+}) {
   const children = node.children ?? [];
   const current = pathname === node.href;
   const inPath = pathActive(pathname, node.href);
@@ -49,6 +59,7 @@ function NavBranch({ node, depth, pathname }: { node: NavNode; depth: number; pa
           title={node.title ?? node.label}
           onClick={() => {
             if (children.length > 0) setOpen(true);
+            onNavigate?.();
           }}
         >
           <ExplorerFolderIcon />
@@ -56,22 +67,41 @@ function NavBranch({ node, depth, pathname }: { node: NavNode; depth: number; pa
         </Link>
       </div>
       {open
-        ? children.map((child) => <NavBranch key={child.href} node={child} depth={depth + 1} pathname={pathname} />)
+        ? children.map((child) => (
+            <NavBranch key={child.href} node={child} depth={depth + 1} pathname={pathname} onNavigate={onNavigate} />
+          ))
         : null}
     </div>
   );
 }
 
-export function ExplorerNav({ tree }: { tree: NavNode[] }) {
+export function ExplorerNav({
+  tree,
+  className,
+  onNavigate,
+}: {
+  tree: NavNode[];
+  className?: string;
+  onNavigate?: () => void;
+}) {
   const pathname = usePathname() || "/";
 
   return (
-    <nav className="explorer-nav" aria-label="Folders">
+    <nav
+      id={className ? undefined : "explorer-sidebar"}
+      className={className ? `explorer-nav ${className}` : "explorer-nav"}
+      aria-label="Folders"
+    >
       <p className="explorer-nav-label">
         <span className="nav-label-windows">This PC</span>
         <span className="nav-label-mac">Favorites</span>
       </p>
-      <NavBranch node={{ href: "/", label: "CSNotes", children: tree }} depth={0} pathname={pathname} />
+      <NavBranch
+        node={{ href: "/", label: "CSNotes", children: tree }}
+        depth={0}
+        pathname={pathname}
+        onNavigate={onNavigate}
+      />
     </nav>
   );
 }

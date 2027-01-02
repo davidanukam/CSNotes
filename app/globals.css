@@ -332,6 +332,8 @@ html[data-os="mac"] .ui-icon {
 .os-toggle-windows,
 .os-toggle-mac {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .theme-icon {
@@ -976,61 +978,59 @@ a.note-nav-link:is(:hover, :focus-visible) .note-nav-title {
   justify-self: center;
 }
 
-@media (max-width: 640px) {
-  .note-nav-top {
+@media (max-width: 860px) {
+  .note-nav-top,
+  .note-nav-bottom {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
+  }
+
+  .note-nav-top {
     margin-bottom: 1.25rem;
   }
 
-  .note-nav-top .note-nav-count {
+  .note-nav-top .note-nav-count,
+  .note-nav-bottom .note-nav-count {
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
     line-height: 1.2;
   }
 
-  .note-nav-top .note-nav-link {
-    position: relative;
-    align-items: flex-start;
-    padding: 0.5rem 0.65rem;
+  .note-nav-link,
+  .note-nav-bottom .note-nav-link {
+    align-items: center;
+    min-height: 4.35rem;
+    gap: 0.45rem;
+    padding: 0.55rem 0.65rem;
   }
 
-  .note-nav-top .note-nav-arrow {
-    position: absolute;
-    top: 0.48rem;
-    left: 0.6rem;
-    width: 0.95rem;
-    height: 0.95rem;
+  .note-nav-title,
+  .note-nav-bottom .note-nav-title,
+  .note-nav-folder-name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -webkit-line-clamp: unset;
   }
 
-  .note-nav-top .is-next .note-nav-arrow {
-    left: auto;
-    right: 0.6rem;
+  .note-nav-title,
+  .note-nav-bottom .note-nav-title {
+    font-size: 0.82rem;
   }
 
-  .note-nav-top .note-nav-label {
-    padding-left: 1.2rem;
-  }
-
-  .note-nav-top .is-next .note-nav-label {
-    padding-left: 0;
-    padding-right: 1.2rem;
-  }
-
-  .note-nav-top .note-nav-title {
-    -webkit-line-clamp: 3;
-    font-size: 0.8rem;
+  .note-nav-folder {
+    flex-wrap: nowrap;
   }
 
   .note-nav-bottom {
-    grid-template-columns: minmax(0, 1fr);
     margin-top: 2.25rem;
-    padding-bottom: 0;
+    padding-bottom: 0.5rem;
   }
 
   .note-nav-bottom .note-nav-link.is-disabled {
-    display: none;
+    display: flex;
   }
 }
 
@@ -1518,6 +1518,126 @@ html[data-theme="light"] {
 .toc-mobile {
   display: none;
   margin: 0 0 1.5rem;
+}
+
+.os-body {
+  position: relative;
+}
+
+.mobile-chrome {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.mobile-fabs,
+.mobile-sheet,
+.mobile-sheet-backdrop {
+  pointer-events: auto;
+}
+
+.mobile-fabs {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-fab {
+  width: 2.45rem;
+  height: 2.45rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transition: transform 240ms ease;
+}
+
+.mobile-fabs.is-away {
+  pointer-events: none;
+}
+
+.mobile-fabs.is-away .mobile-fab {
+  transform: translateX(calc(100% + 1.1rem));
+}
+
+.mobile-fabs.is-away .mobile-fab[aria-label="Back to top"] {
+  transform: translateY(calc(100% + 1.2rem));
+}
+
+.mobile-fabs.is-away .mobile-fab:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+.mobile-fabs.is-away .mobile-fab:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.mobile-fabs:not(.is-away) .mobile-fab:nth-child(1) {
+  transition-delay: 160ms;
+}
+
+.mobile-fabs:not(.is-away) .mobile-fab:nth-child(2) {
+  transition-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-fab {
+    transition: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .mobile-chrome {
+    left: 16rem;
+  }
+
+  .os-body:has(.feedback-pane) .mobile-chrome {
+    right: 19rem;
+  }
+
+  .mobile-fab-panel,
+  .mobile-sheet,
+  .mobile-sheet-backdrop {
+    display: none;
+  }
+
+  .os-body:has(.note-layout .toc) .mobile-fabs {
+    right: calc(var(--toc) + 2.15rem);
+  }
+}
+
+@media (min-width: 861px) and (max-width: 960px) {
+  .os-body:has(.note-layout .toc) .mobile-fabs {
+    right: 0.75rem;
+  }
+}
+
+.sidebar-toggle {
+  display: none;
+}
+
+@media (min-width: 861px) {
+  .sidebar-toggle {
+    display: inline-flex;
+  }
+
+  html[data-sidebar="collapsed"] .os-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  html[data-sidebar="collapsed"] .os-body:has(.feedback-pane) {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  html[data-sidebar="collapsed"] .os-body > .explorer-nav {
+    display: none;
+  }
+
+  html[data-sidebar="collapsed"] .mobile-chrome {
+    left: 0;
+  }
 }
 
 @media (max-width: 960px) {
@@ -2175,6 +2295,7 @@ html[data-os="mac"] .os-window {
 }
 
 html[data-os="mac"] .os-titlebar {
+  position: relative;
   padding-right: 0.7rem;
   border-radius: 11px 11px 0 0;
 }
@@ -2265,7 +2386,11 @@ html[data-os="mac"] .os-title-icon {
 }
 
 html[data-os="mac"] .os-title-link {
-  margin: 0 auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
 }
 
 html[data-os="mac"] .os-title {
@@ -2368,9 +2493,18 @@ html[data-os="mac"] .icon-windows {
   display: none;
 }
 
-html[data-os="mac"] .os-toggle-mac,
+html[data-os="mac"] .os-toggle-mac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 html[data-os="mac"] .nav-label-mac,
 html[data-os="mac"] .icon-mac {
+  display: block;
+}
+
+.os-toggle svg {
   display: block;
 }
 
@@ -2639,7 +2773,7 @@ html[data-theme="light"] .file-icon-note path:nth-of-type(3) {
   .os-body:has(.feedback-pane) {
     position: relative;
     grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
     align-content: start;
   }
 
@@ -2661,7 +2795,7 @@ html[data-theme="light"] .file-icon-note path:nth-of-type(3) {
   .feedback-pane {
     position: absolute;
     inset: 0 0 0 auto;
-    z-index: 5;
+    z-index: 7;
     width: min(19rem, 100%);
   }
 
@@ -2712,5 +2846,118 @@ html[data-theme="light"] .file-icon-note path:nth-of-type(3) {
 
   .explorer-nav-item {
     flex: none;
+  }
+
+  .os-body > .explorer-nav,
+  .toc-mobile {
+    display: none;
+  }
+
+  .mobile-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(0, 0, 0, 0.38);
+  }
+
+  .mobile-sheet {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: min(72vh, 34rem);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 16px 16px 0 0;
+    background: var(--bg-raised);
+    box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.28);
+    transform: translateY(110%);
+    transition: transform 220ms ease;
+    visibility: hidden;
+  }
+
+  .mobile-sheet.is-open {
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .mobile-sheet-handle {
+    width: 2.4rem;
+    height: 0.28rem;
+    margin: 0.55rem auto 0.15rem;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .mobile-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.35rem 0.85rem 0.55rem;
+  }
+
+  .mobile-sheet-head h2 {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mobile-sheet-close {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .mobile-sheet-body,
+  .mobile-sheet .explorer-nav-sheet {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-sheet .explorer-nav-sheet {
+    display: flex;
+    flex-direction: column;
+    max-height: none;
+    padding: 0.15rem 0.55rem 1rem;
+    border: 0;
+    background: transparent;
+  }
+
+  .mobile-sheet .explorer-nav-branch {
+    display: block;
+  }
+
+  .mobile-sheet .explorer-nav-item {
+    flex: 1 1 auto;
+  }
+
+  .mobile-sheet .explorer-nav-label {
+    display: none;
+  }
+
+  .mobile-sheet .toc {
+    display: block;
+    position: static;
+    height: auto;
+    max-height: none;
+    padding: 0.15rem 0.95rem 1.1rem;
+    overflow: visible;
+  }
+
+  .mobile-sheet .toc h2 {
+    display: none;
+  }
+
+  .os-body.has-mobile-sheet .note-scroll,
+  .os-body.has-mobile-sheet .os-content {
+    overflow: hidden;
   }
 }

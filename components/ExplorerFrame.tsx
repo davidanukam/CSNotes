@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { getYears, hrefFor, type DirEntry } from "@/lib/content";
+import { getYears, hrefFor, type DirEntry, type Heading } from "@/lib/content";
 import { ExplorerNav, type NavNode } from "@/components/ExplorerNav";
 import { FeedbackProvider } from "@/components/FeedbackButton";
 import { FeedbackSlot } from "@/components/FeedbackSlot";
+import { MobileChrome } from "@/components/MobileChrome";
 import { TopBar } from "@/components/TopBar";
 
 function folderNodes(yearSlug: string, courseFolder: string, segments: string[], entries: DirEntry[]): NavNode[] {
@@ -39,11 +40,13 @@ function navTree(): NavNode[] {
 export function ExplorerFrame({
   backHref,
   markdown,
+  headings,
   status,
   children,
 }: {
   backHref?: string;
   markdown?: string;
+  headings?: Heading[];
   status?: string;
   children: React.ReactNode;
 }) {
@@ -84,6 +87,7 @@ export function ExplorerFrame({
             <ExplorerNav tree={navTree()} />
             <div className="os-content">{children}</div>
             <FeedbackSlot />
+            <MobileChrome tree={navTree()} headings={headings} />
           </div>
           <div className="os-status">{status ?? "CSNotes"}</div>
         </div>

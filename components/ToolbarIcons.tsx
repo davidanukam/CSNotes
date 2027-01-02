@@ -45,6 +45,45 @@ export function WindowsIcon() {
   );
 }
 
+export function SidebarIcon() {
+  return (
+    <svg className="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="14" rx="1.7" />
+      <path d="M9 5v14" />
+    </svg>
+  );
+}
+
+export function ToTopIcon() {
+  return (
+    <svg className="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 19V6" />
+      <path d="M6.5 11.5 12 6l5.5 5.5" />
+    </svg>
+  );
+}
+
+export function FoldersIcon() {
+  return (
+    <svg className="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3.5 7.2A1.7 1.7 0 0 1 5.2 5.5h4.1l1.7 1.8h7.8a1.7 1.7 0 0 1 1.7 1.7v8.3a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V7.2z" />
+    </svg>
+  );
+}
+
+export function TocIcon() {
+  return (
+    <svg className="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 7h11" />
+      <path d="M8 12h11" />
+      <path d="M8 17h11" />
+      <path d="M5 7h.01" />
+      <path d="M5 12h.01" />
+      <path d="M5 17h.01" />
+    </svg>
+  );
+}
+
 export function MacIcon() {
   return (
     <svg className="ui-icon ui-icon-fill" viewBox="0 0 24 24" aria-hidden="true">

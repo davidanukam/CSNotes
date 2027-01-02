@@ -20,7 +20,13 @@ function scrollToHeading(id: string) {
   scroller.scrollTo({ top, behavior: "smooth" });
 }
 
-export function OnThisPage({ headings }: { headings: Heading[] }) {
+export function OnThisPage({
+  headings,
+  onNavigate,
+}: {
+  headings: Heading[];
+  onNavigate?: () => void;
+}) {
   const [activeId, setActiveId] = useState("");
 
   useEffect(() => {
@@ -80,6 +86,7 @@ export function OnThisPage({ headings }: { headings: Heading[] }) {
     const hash = `#${id}`;
     if (window.location.hash !== hash) history.pushState(null, "", hash);
     scrollToHeading(id);
+    onNavigate?.();
   }
 
   return (
