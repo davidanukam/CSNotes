@@ -1,6 +1,6 @@
-import type { CourseMeta, DirEntry, FolderMeta, NoteMeta, YearMeta } from "@/lib/content";
+import type { CourseMeta, DirEntry, NoteMeta, YearMeta } from "@/lib/content";
 import { countNotes, hrefFor, noteCountLabel } from "@/lib/content";
-import { EntryKindIcon, FolderIcon, PageIcon } from "@/components/KindIcon";
+import { FolderIcon, PageIcon } from "@/components/KindIcon";
 import { NotePreview } from "@/components/NotePreview";
 import { rewriteMarkdown } from "@/lib/markdown";
 
@@ -26,21 +26,53 @@ function NoteCard({ href, note }: { href: string; note: NoteMeta }) {
   );
 }
 
-function FolderCard({ href, folder }: { href: string; folder: FolderMeta }) {
-  const overflow = folder.entries.length > FOLDER_ROWS;
-  const shown = overflow ? folder.entries.slice(0, FOLDER_ROWS - 1) : folder.entries;
-  const hidden = folder.entries.length - shown.length;
+type FolderRow = {
+  key: string;
+  kind: "folder" | "note";
+  title: string;
+};
+
+function courseCountLabel(count: number) {
+  return `${count} ${count === 1 ? "course" : "courses"}`;
+}
+
+function entryRows(entries: DirEntry[]): FolderRow[] {
+  return entries.map((entry) => ({
+    key: `${entry.kind}:${entry.slug}`,
+    kind: entry.kind,
+    title: entry.title,
+  }));
+}
+
+function FolderCard({
+  href,
+  title,
+  tab,
+  rows,
+  code,
+  muted,
+}: {
+  href: string;
+  title: string;
+  tab: string;
+  rows: FolderRow[];
+  code?: string;
+  muted?: boolean;
+}) {
+  const overflow = rows.length > FOLDER_ROWS;
+  const shown = overflow ? rows.slice(0, FOLDER_ROWS - 1) : rows;
+  const hidden = rows.length - shown.length;
 
   return (
-    <a href={href} className="entry-card preview-card folder-card">
+    <a href={href} className={`entry-card preview-card folder-card${muted ? " muted" : ""}`}>
       <span className="folder-card-tab">
         <FolderIcon />
-        Folder · {noteCountLabel(countNotes(folder.entries))}
+        {tab}
       </span>
       <span className="folder-card-body">
         <span className="folder-card-list" aria-hidden="true">
           {shown.map((entry) => (
-            <span key={`${entry.kind}:${entry.slug}`} className="folder-card-row">
+            <span key={entry.key} className="folder-card-row">
               {entry.kind === "folder" ? <FolderIcon /> : <PageIcon />}
               <span className="folder-card-row-title">{entry.title}</span>
             </span>
@@ -48,7 +80,10 @@ function FolderCard({ href, folder }: { href: string; folder: FolderMeta }) {
           {hidden > 0 ? <span className="folder-card-more">+{hidden} more</span> : null}
         </span>
         <span className="preview-footer">
-          <span className="entry-card-title">{folder.title}</span>
+          <span className="folder-card-heading">
+            {code ? <span className="entry-card-code">{code}</span> : null}
+            <span className="entry-card-title">{title}</span>
+          </span>
           <span className="folder-card-open" aria-hidden="true">
             →
           </span>
@@ -63,13 +98,17 @@ export function YearCardGrid({ years }: { years: YearMeta[] }) {
     <ul className="card-grid">
       {years.map((year) => (
         <li key={year.slug}>
-          <a
+          <FolderCard
             href={hrefFor(year.slug)}
-            className={`entry-card year-card${year.comingSoon ? " muted" : ""}`}
-          >
-            <EntryKindIcon kind="folder" />
-            <span className="entry-card-title">{year.label}</span>
-          </a>
+            title={year.label}
+            tab={`Folder · ${courseCountLabel(year.courses.length)}`}
+            rows={year.courses.map((course) => ({
+              key: course.folder,
+              kind: "folder",
+              title: course.comingSoon ? `${course.code} · Coming Soon` : `${course.code} · ${course.title}`,
+            }))}
+            muted={year.comingSoon}
+          />
         </li>
       ))}
     </ul>
@@ -87,16 +126,14 @@ export function CourseCardGrid({
     <ul className="card-grid">
       {courses.map((course) => (
         <li key={course.folder}>
-          <a
+          <FolderCard
             href={hrefFor(yearSlug, course.folder)}
-            className={`entry-card${course.comingSoon ? " muted" : ""}`}
-          >
-            <EntryKindIcon kind="folder" />
-            <span className="entry-card-code">{course.code}</span>
-            <span className="entry-card-title">
-              {course.comingSoon ? "Coming Soon" : course.title}
-            </span>
-          </a>
+            title={course.comingSoon ? "Coming Soon" : course.title}
+            tab={course.comingSoon ? "Folder · Coming Soon" : `Folder · ${noteCountLabel(countNotes(course.entries))}`}
+            rows={entryRows(course.entries)}
+            code={course.code}
+            muted={course.comingSoon}
+          />
         </li>
       ))}
     </ul>
@@ -123,7 +160,12 @@ export function EntryCardGrid({
             {entry.kind === "note" ? (
               <NoteCard href={href} note={entry} />
             ) : (
-              <FolderCard href={href} folder={entry} />
+              <FolderCard
+                href={href}
+                title={entry.title}
+                tab={`Folder · ${noteCountLabel(countNotes(entry.entries))}`}
+                rows={entryRows(entry.entries)}
+              />
             )}
           </li>
         );

@@ -15,6 +15,7 @@ type KindId = (typeof KINDS)[number]["id"];
 
 export function FeedbackButton() {
   const titleId = useId();
+  const formId = useId();
   const messageId = useId();
   const replyId = useId();
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -104,7 +105,7 @@ export function FeedbackButton() {
                 <p className="feedback-lead">
                   Say what you would like added, changed, or improved. Sending opens your email app.
                 </p>
-                <form className="feedback-form" onSubmit={onSubmit}>
+                <form id={formId} className="feedback-form" onSubmit={onSubmit}>
                   <fieldset className="feedback-kinds">
                     <legend>What is this about?</legend>
                     {KINDS.map((item) => (
@@ -147,12 +148,12 @@ export function FeedbackButton() {
                       If your email app did not open, write to {FEEDBACK_EMAIL}.
                     </p>
                   ) : null}
-                  <div className="feedback-actions">
-                    <button className="copy-btn" type="submit">
-                      Send by email
-                    </button>
-                  </div>
                 </form>
+                <div className="feedback-actions">
+                  <button className="copy-btn" type="submit" form={formId}>
+                    Send by email
+                  </button>
+                </div>
               </div>
             </div>,
             document.body,

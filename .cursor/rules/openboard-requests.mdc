@@ -1,0 +1,24 @@
+---
+description: Add an OpenBoard card for each CSNotes request and keep the board current
+alwaysApply: true
+---
+
+# Track CSNotes requests on OpenBoard
+
+When the user asks for something on this project, check the **CSNotes** module of the **Projects** project in OpenBoard first.
+
+- If no card exists for that request, add one in the CSNotes module before starting.
+- Move the card to In Progress when the work starts.
+- Move it to Done only after the work is finished and verified.
+- Monitor the board during the job: read open CSNotes tasks, and do not leave a finished card in another lane.
+
+Use the OpenBoard CLI at `C:\Users\david\Downloads\OpenBoard-0.3.0-windows-x64\bin\openboard.exe`. If it has moved, look for `openboard` on PATH or another `OpenBoard-*` folder in Downloads.
+
+```powershell
+Set-Alias ob C:\Users\david\Downloads\OpenBoard-0.3.0-windows-x64\bin\openboard.exe
+ob tasks PRO --module CSNotes
+ob search "short phrase"
+ob add PRO "Title" --module CSNotes --type improvement --status doing --notes "..."
+ob move PRO-8 "In Progress"
+ob done PRO-8
+```
